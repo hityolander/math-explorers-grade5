@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="五年级数学复习闯关游戏。按新版人教教材复习，自动记错题，按薄弱知识点出复测试卷。">
+<meta property="og:title" content="数学探险队 · 五年级上册">
+<meta property="og:description" content="闯关复习、自动记错题、按薄弱知识点出卷。手机和平板都能玩。">
+<title>数学探险队 · 五年级上册</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f8f7f0;--paper:#fffdf8;--ink:#212823;--sub:#515d53;
+  --line:#dfdfd1;--green:#1e533f;--softgreen:#e7f2e9;--gold:#f7dc80;
+  --red:#883a33;--softred:#fbede6;--font:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font)}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button,a,input,summary{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,label:has(input:focus-visible){outline:3px solid #27684e;outline-offset:4px}
+:focus:not(:focus-visible){outline:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.24;letter-spacing:-.035em}
+a{color:inherit}
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top-inner{max-width:1168px;min-height:74px;margin:auto;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;border:0;background:none;font-weight:800;color:var(--ink);padding:5px 0;white-space:nowrap}
+.brandmark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--green);color:white;font:800 16px/1 system-ui}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav button{border:0;border-radius:10px;padding:9px 13px;min-height:44px;background:transparent;color:var(--sub);font-weight:700;font-size:.93rem}
+.nav button[aria-current=page],.nav button:hover{background:var(--softgreen);color:var(--green)}
+.badge{display:inline-grid;place-items:center;min-width:21px;padding:0 5px;margin-left:4px;line-height:21px;background:#f5ded5;color:var(--red);font-size:.75rem;border-radius:20px}
+main{max-width:1168px;margin:0 auto;padding:30px 26px 0}
+.page{animation:enter .16s ease-out both}
+@keyframes enter{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);min-height:304px;align-items:center;overflow:hidden;border:1px solid #e7cf7d;border-radius:24px;background:#f9e8aa;position:relative}
+.hero-copy{padding:34px 0 36px 37px;position:relative;z-index:1}
+.eyebrow{color:var(--green);font-size:.84rem;font-weight:800;letter-spacing:.045em}
+.hero h1{font-size:clamp(2.4rem,5.3vw,4.3rem);margin:10px 0 12px;letter-spacing:-.07em}
+.hero-copy p:not(.eyebrow){color:#424a39;max-width:34em}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:1px solid #dadccd;border-radius:10px;min-height:46px;padding:10px 17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:760;color:var(--ink);background:var(--paper);transition:background .13s,transform .13s,border-color .13s}
+.btn.primary{color:#fff;background:var(--green);border-color:var(--green)}
+.btn.secondary{background:transparent}
+.btn:hover{border-color:#8ba68c;background:#f2f6ed}
+.btn.primary:hover{background:#2a654d;color:white}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.985)}
+.btn:disabled{opacity:.56}
+.art{min-height:100%;align-self:stretch;position:relative;overflow:hidden;background-image:linear-gradient(#ad8b2c27 1px,transparent 1px),linear-gradient(90deg,#ad8b2c27 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.art-route{position:absolute;inset:18% 14% 16% 19%;border:2px dashed #715e40;border-radius:44% 28% 45% 32%;transform:rotate(-13deg);opacity:.65}
+.art-tile{width:clamp(52px,8vw,100px);aspect-ratio:1;display:grid;place-items:center;position:absolute;font:bold clamp(34px,5vw,64px)/1 system-ui;border:1.7px solid #253527;border-radius:20%;box-shadow:5px 6px 0 #26382926}
+.art-tile:nth-child(2){left:24%;top:17%;background:#4b8062;color:#fff;transform:rotate(-12deg)}
+.art-tile:nth-child(3){left:59%;top:20%;background:#f5a98c;color:#222b23;transform:rotate(12deg)}
+.art-tile:nth-child(4){left:41%;top:53%;background:#fff9de;color:#2c563f;transform:rotate(6deg)}
+.art-tile:nth-child(5){left:72%;top:59%;width:clamp(40px,6vw,67px);font-size:clamp(28px,4vw,43px);background:#f2cc5c;color:#2f3a2a;transform:rotate(-14deg)}
+.art-star{position:absolute;color:#3c6048;font:800 28px/1 system-ui;left:16%;top:65%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--paper);border-radius:16px;margin:15px 0 32px}
+.stat{padding:11px 20px;display:flex;gap:9px;align-items:baseline;color:var(--sub);min-width:0}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat strong{font:800 clamp(18px,2.6vw,25px)/1.3 system-ui;color:var(--green);white-space:nowrap}
+.stat span{font-size:.87rem}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
+.section-head h2{font-size:1.55rem}
+.section-head p{font-size:.9rem;color:var(--sub)}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.stop{min-height:118px;display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);transition:background .13s,border-color .13s}
+.stop:hover{border-color:#7b9f82;background:#fcfcf3}
+.stop:active{background:#edf4e9}
+.stop.recommended{border-color:#82a28a}
+.stop-symbol{background:var(--tone,#e7f0e1);color:var(--symbol,#325e45);width:48px;height:48px;display:grid;place-items:center;line-height:1;font-weight:850;font-size:1.65rem;border-radius:12px}
+.stop-title{font-weight:800;line-height:1.28;display:block;margin:3px 0 4px}
+.stop-order,.stop-meter{font-size:.79rem;color:var(--sub);display:block}
+.stop-arrow{color:var(--green);font-size:1.12rem;font-weight:800}
+footer{max-width:1168px;margin:0 auto;padding:27px 26px;color:var(--sub);font-size:.81rem}
+footer a{text-underline-offset:3px}
+.notice{border:1px solid #d2b46b;background:#fff0c9;padding:10px 15px;margin-bottom:16px;border-radius:12px}
+.narrow{max-width:820px;margin:0 auto}
+.view-head{margin:6px 0 18px}
+.view-head h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:5px 0 7px}
+.view-head p:not(.eyebrow){color:var(--sub)}
+.back{display:inline-flex;margin-bottom:12px;border:0;background:none;padding:5px 0;color:var(--green);font-weight:760;min-height:37px;align-items:center}
+.panel,.question,.mistake,.exam-question{background:var(--paper);border:1px solid var(--line);border-radius:17px}
+.panel{padding:22px}
+.unit-guide{margin:0 0 14px}
+.lab{margin:0 0 14px;padding:12px 16px}
+.lab p{color:var(--sub);font-size:.9rem}
+.lab-board{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:9px 0}
+.lab-grid{display:grid;grid-template-columns:repeat(2,43px);gap:3px}
+.lab-cell{min-height:42px;border:1px solid #b0c6b2;border-radius:7px;background:#e7f0e1;color:#254c39;font-weight:800}
+.lab-cell:hover{border-color:var(--green);background:#d9eadc}
+.lab-dice{color:var(--green);font-weight:800}
+.lab-bars{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));align-items:end;gap:3px;margin-top:12px;text-align:center}
+.lab-bar{min-width:0;font-size:.74rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.lab-bar b{display:block;color:var(--green)}
+.lab-bar i{display:block;min-height:2px;background:#79a283;border-radius:3px 3px 0 0}
+
+details summary{cursor:pointer;color:var(--green);font-weight:760}
+details[open] summary{margin-bottom:9px}
+.unit-guide ul,.plain-list{margin:0;padding-left:23px}
+.unit-guide li + li{margin-top:8px}
+.progress-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--sub);font-size:.9rem;margin-bottom:6px}
+progress{display:block;appearance:none;width:100%;height:9px;border:0;border-radius:30px;background:#e5e9df;overflow:hidden;accent-color:#3f7655}
+progress::-webkit-progress-bar{background:#e5e9df;border-radius:30px}
+progress::-webkit-progress-value{background:#3f7655;border-radius:30px}
+progress::-moz-progress-bar{background:#3f7655;border-radius:30px}
+.question{padding:clamp(17px,4vw,29px);margin-top:15px}
+.question h2,.exam-question h2{font-size:clamp(1.12rem,3.3vw,1.55rem);line-height:1.48;letter-spacing:0;white-space:pre-line}
+.question .eyebrow{margin-bottom:5px}
+.hint{margin-top:11px;padding:10px 13px;background:#f1f4ec;border-radius:9px;font-size:.92rem}
+.hint summary{margin-bottom:0}
+.answer-set{border:0;margin:16px 0 0;padding:0;min-inline-size:0}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.choice{background:#fbfbf4;border:1px solid var(--line);border-radius:11px;min-height:51px;display:flex;align-items:center;gap:9px;padding:8px 10px;cursor:pointer;overflow-wrap:anywhere}
+.choice:has(input:checked){border-color:#3b7655;background:var(--softgreen);box-shadow:inset 0 0 0 1px #3b7655}
+.choice.wrongpick{border-color:#a95043!important;background:var(--softred)!important;box-shadow:none!important}
+.choice.rightpick{border-color:#3b7655;background:var(--softgreen)}
+.choice input{width:16px;height:16px;flex:0 0 auto;accent-color:var(--green);margin:0}
+.letter{display:inline-grid;place-items:center;min-width:25px;height:25px;font-weight:800;font-size:.84rem;background:#ebece1;border-radius:5px;color:#3b5142}
+.number{display:block;width:min(100%,320px);border:1px solid #a9b3a4;border-radius:10px;padding:10px 12px;min-height:47px;color:var(--ink);background:#fff}
+.number-caption{display:block;margin-bottom:4px;font-size:.88rem;color:var(--sub)}
+.error{color:var(--red);margin-top:8px;font-size:.92rem}
+.error:empty{display:none}
+.feedback{margin-top:17px;padding:13px 15px;border-radius:11px;background:var(--softgreen);border:1px solid #bdd5bf}
+.feedback.wrong,.feedback .wrong{background:var(--softred);border-color:#e7bdb0}
+.feedback strong{display:block;margin-bottom:3px}
+.feedback strong span{font-weight:600}
+.gridfigure{margin:12px 0 0;display:block;max-width:100%;overflow-x:auto}
+.gridfigure figcaption{font-size:.85rem;color:var(--sub);margin-top:4px}
+.drawing{display:grid;gap:2px;width:max-content;padding:2px;background:#bfcbbd;border-radius:3px}
+.cell{display:grid;place-items:center;width:clamp(26px,6vw,37px);height:clamp(26px,6vw,37px);background:#f4f2e9;font-weight:800;font-size:.9rem}
+.cell.filled{background:#d6ead8;color:#244734}
+.mistake-list,.exam-list{display:grid;gap:10px}
+.mistake,.exam-question{padding:17px}
+.mistake summary{margin:0;overflow-wrap:anywhere}
+.mistake[open] summary{margin-bottom:10px}
+.mistake p,.exam-explanation p{white-space:pre-line}
+.mistake-meta{margin:6px 0;color:var(--sub);font-size:.87rem}
+.tag{display:inline-block;margin-right:7px;padding:2px 7px;border-radius:5px;font-weight:700;font-size:.75rem;background:var(--softred);color:var(--red);vertical-align:middle}
+.tag.good{background:var(--softgreen);color:var(--green)}
+.empty{padding:28px;color:var(--sub)}
+.empty h2{margin-bottom:7px;color:var(--ink)}
+.exam-list{margin-top:15px;counter-reset:item}
+.exam-question h2{font-size:1.09rem}
+.exam-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--sub);font-size:.84rem;margin-bottom:5px}
+.exam-explanation{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}
+.exam-score{font:800 2.55rem/1.2 system-ui;color:var(--green)}
+.print-only{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:930px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-copy{padding-left:26px}}
+@media(max-width:600px){
+ .top-inner{min-height:62px;padding:7px 13px;gap:6px}.brand{gap:5px;font-size:.89rem}.brandmark{width:28px;height:28px;border-radius:8px;font-size:.83rem}
+ .nav{gap:1px}.nav button{padding:8px 6px;font-size:.79rem}.badge{min-width:17px;line-height:18px;margin-left:2px;padding:0 4px}
+ main{padding:16px 12px 0}.hero{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:16px}.hero-copy{padding:20px 15px 19px;max-width:100%}.hero h1{margin:7px 0 8px}
+ .hero-copy p:not(.eyebrow){font-size:.88rem}.hero .actions{margin-top:12px}.art{display:none}
+ .stats{margin:10px 0 21px}.stat{padding:8px;flex-direction:column;gap:1px}.stat span{font-size:.72rem}
+ .section-head h2{font-size:1.3rem}.section-head p{font-size:.74rem}
+ .stop{grid-template-columns:32px minmax(0,1fr);gap:6px;min-height:103px;padding:8px}.stop-symbol{width:31px;height:34px;font-size:1.2rem;border-radius:8px}
+ .stop-title{font-size:.92rem}.stop-order,.stop-meter{font-size:.68rem}.stop-arrow{display:none}
+ .map{gap:7px}.options{grid-template-columns:1fr}.panel{padding:15px}
+ footer{padding:18px 13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.stop-symbol,.brandmark,.badge,.letter,.cell{border:1px solid CanvasText}.choice:has(input:checked),.nav button[aria-current=page]{outline:2px solid Highlight}}
+@media print{
+ @page{size:A4;margin:13mm}
+ body{background:#fff;color:#000;font:11pt/1.45 var(--font)}
+ .top,footer,.screen-only,.view-head,.actions,#storage-warning,.answer-set,.exam-meta,.exam-explanation{display:none!important}
+ main,.narrow{width:auto;max-width:none;margin:0;padding:0}
+ .print-only{display:block}
+ .exam-list{display:block;margin:0}
+ .exam-question{break-inside:avoid;border:0;border-radius:0;border-bottom:1px solid #ccc;padding:10px 0}
+ .exam-question h2{font-size:11pt}
+ .print-heading{margin:0 0 13px}.print-heading h1{font-size:20pt;margin:0 0 9px}.print-heading p{margin-top:5px}
+ .print-choices{columns:2;list-style:none;margin:5px 0 0;padding:0}.print-choices li{break-inside:avoid}
+ .drawing{background:#888!important}.cell{width:20px;height:20px;border:1px solid #999;background:#fff!important;color:#000!important}
+ .cell.filled{background:#ddd!important;print-color-adjust:exact}
+ .page{animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <button class="brand" type="button" data-act="map"><span class="brandmark" aria-hidden="true">5×</span>五上数学</button>
+    <nav id="navigation" class="nav" aria-label="游戏导航"></nav>
+  </div>
+</header>
+<main id="main">
+  <p id="storage-warning" class="notice" hidden>浏览器当前无法保存进度。保持本页打开可以继续答题，关闭后本次记录会丢失。</p>
+  <div id="app"></div>
+  <noscript>请使用支持 JavaScript 的浏览器打开游戏。</noscript>
+</main>
+<footer><span>2026 年秋季人教版 · 五年级上册</span> <span aria-hidden="true"> / </span> <a href="https://www.kebiao.org/textbooks/ed_6f696b62cd631c35e5d0">对照教材目录</a></footer>
+<script>
+'use strict';
+const topics = [];
+const topicsById = new Map();
+const questionsById = new Map();
+const storageKey = 'math-voyage-grade-5-2026-v1';
+let storageAvailable = true;
+
+function q(stem, answer, options, explanation, visual = null) {
+  return { stem, answer, options, explanation, visual };
+}
+
+function topic(unitId, id, title, reviewText, items) {
+  if (topicsById.has(id)) throw new Error('重复的知识点编号 ' + id);
+  const questions = items.map((item, index) => {
+    const question = { ...item, id: id + '-' + (index + 1), topicId: id, unitId };
+    questionsById.set(question.id, question);
+    return question;
+  });
+  const entry = { id, unitId, title, reviewText, questions };
+  topics.push(entry);
+  topicsById.set(id, entry);
+}
+
+function unitTopics(unitId) {
+  return topics.filter((entry) => entry.unitId === unitId);
+}
+
+function topicById(id) {
+  return topicsById.get(id);
+}
+
+function questionById(id) {
+  return questionsById.get(id);
+}
+
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function cleanResponses(value, ids, accept) {
+  const record = isRecord(value) ? value : {};
+  return Object.fromEntries(ids.filter((id) => accept(record[id])).map((id) => [id, record[id]]));
+}
+
+function restoreSession(value, kind) {
+  if (!isRecord(value) || !Array.isArray(value.ids) || !value.ids.length) return null;
+  const ids = [...new Set(value.ids)];
+  if (!ids.every((id) => questionById(id))) return null;
+  if (kind === 'practice') {
+    if (!ids.every((id) => questionById(id).unitId === value.unitId)) return null;
+    return {
+      unitId: value.unitId,
+      ids,
+      index: Number.isInteger(value.index) ? Math.max(0, Math.min(ids.length - 1, value.index)) : 0,
+      responses: cleanResponses(value.responses, ids, (response) =>
+        isRecord(response) && typeof response.input === 'string' && typeof response.correct === 'boolean'
+      ),
+      completed: value.completed === true
+    };
+  }
+  return {
+    ids,
+    responses: cleanResponses(value.responses, ids, (response) => typeof response === 'string'),
+    submitted: value.submitted === true,
+    score: Number.isInteger(value.score) ? Math.max(0, Math.min(ids.length, value.score)) : 0
+  };
+}
+
+function loadState() {
+  const initial = { attempts: {}, mistakes: {}, practice: null, exam: null };
+  let raw;
+  try {
+    raw = localStorage.getItem(storageKey);
+  } catch {
+    storageAvailable = false;
+    return initial;
+  }
+  if (!raw) return initial;
+  let saved;
+  try {
+    saved = JSON.parse(raw);
+  } catch {
+    return initial;
+  }
+  if (!isRecord(saved)) return initial;
+  const ids = [...questionsById.keys()];
+  return {
+    attempts: cleanResponses(saved.attempts, ids, (item) =>
+      isRecord(item) && Number.isInteger(item.count) && item.count > 0 && typeof item.correct === 'boolean'
+    ),
+    mistakes: cleanResponses(saved.mistakes, ids, (item) =>
+      isRecord(item) && Number.isInteger(item.count) && item.count > 0 && typeof item.input === 'string'
+    ),
+    practice: restoreSession(saved.practice, 'practice'),
+    exam: restoreSession(saved.exam, 'exam')
+  };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    storageAvailable = true;
+  } catch {
+    storageAvailable = false;
+  }
+  return storageAvailable;
+}
+
+const digitValues = { '零': '0', '〇': '0', '一': '1', '二': '2', '两': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8', '九': '9' };
+const unitValues = { '十': 10, '百': 100, '千': 1000 };
+const plainNumber = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+
+function normalizeAnswer(input) {
+  return String(input ?? '').normalize('NFKC').trim();
+}
+
+function numericAnswer(input) {
+  let normalized = normalizeAnswer(input).replace(/^负/, '-').replace('点', '.').replace('−', '-');
+  normalized = normalized.replace(/[零〇一二两三四五六七八九]/g, (digit) => digitValues[digit]);
+  if (/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(normalized)) {
+    normalized = normalized.replace(/,/g, '');
+  }
+  // Also accept spoken numbers typed as characters, such as 二百零四点五.
+  const spoken = /^([+-]?)(?:([1-9]千))?(?:((?:0)?[1-9]百))?(?:((?:0)?[1-9]?十))?((?:0)?[1-9])?(\.\d+)?$/u.exec(normalized);
+  if (!plainNumber.test(normalized) && spoken && /[十百千]/u.test(normalized)) {
+    const value = spoken.slice(2, 5).reduce((total, term) => {
+      if (!term) return total;
+      const unit = term.at(-1);
+      return total + Number(term.slice(0, -1) || '1') * unitValues[unit];
+    }, Number(spoken[5] || 0));
+    normalized = spoken[1] + value + (spoken[6] || '');
+  }
+  if (!plainNumber.test(normalized)) return null;
+  const [wholePart, fractionPart = ''] = normalized.split('.');
+  const whole = wholePart.replace(/^[+-]/, '').replace(/^0+/, '') || '0';
+  const fraction = fractionPart.replace(/0+$/, '');
+  const sign = normalized.startsWith('-') && (whole !== '0' || fraction) ? '-' : '';
+  return sign + whole + (fraction ? '.' + fraction : '');
+}
+
+function checkAnswer(question, input) {
+  const given = normalizeAnswer(input);
+  const expected = normalizeAnswer(question.answer);
+  if (!given) return false;
+  if (question.options !== null) return given === expected;
+  const expectedNumber = numericAnswer(expected);
+  return expectedNumber === null ? given === expected : numericAnswer(given) === expectedNumber;
+}
+
+function recordAnswer(question, input, mode = 'practice', persist = true) {
+  const { id, topicId } = question;
+  const previous = state.attempts[id];
+  const given = String(input ?? '').trim().slice(0, 180);
+  const correct = checkAnswer(question, input);
+  const at = Date.now();
+  state.attempts[id] = {
+    count: (previous?.count || 0) + 1, correct: correct || previous?.correct === true,
+    lastCorrect: correct, input: given, at, mode
+  };
+
+  if (correct) {
+    const resolved = mode === 'retest' || mode === 'exam'
+      ? topicById(topicId).questions.map((item) => item.id)
+      : [id];
+    resolved.forEach((missedId) => {
+      const mistake = state.mistakes[missedId];
+      if (mistake && !mistake.resolved) {
+        mistake.resolved = true;
+        mistake.resolvedAt = at;
+      }
+    });
+  } else {
+    state.mistakes[id] = {
+      count: (state.mistakes[id]?.count || 0) + 1, input: given, at, resolved: false
+    };
+  }
+  if (persist) saveState();
+  return correct;
+}
+
+function topicProgress(topicId) {
+  const questions = topicById(topicId)?.questions || [];
+  const attempted = questions.some((item) => state.attempts[item.id]);
+  const correct = questions.some((item) => state.attempts[item.id]?.correct)
+    && !questions.some((item) => state.mistakes[item.id] && !state.mistakes[item.id].resolved);
+  return { attempted, correct, total: questions.length };
+}
+
+function makePractice(unitId) {
+  return unitTopics(unitId).map(({ questions }) =>
+    questions.find((item) => !state.attempts[item.id]) ||
+    [...questions].sort((a, b) => state.attempts[a.id].at - state.attempts[b.id].at)[0]
+  );
+}
+
+function makeRetest() {
+  return topics.flatMap(({ questions }) => {
+    const mistakes = questions.filter((item) => state.mistakes[item.id] && !state.mistakes[item.id].resolved);
+    if (!mistakes.length) return [];
+    const fresh = questions.find((item) => !state.attempts[item.id]);
+    if (fresh) return [fresh];
+    const alternates = questions.filter((item) => !mistakes.includes(item));
+    const choices = alternates.length ? alternates : questions;
+    return [[...choices].sort((a, b) => state.attempts[a.id].at - state.attempts[b.id].at)[0]];
+  });
+}
+topic('observe', 'observe-direction', '从三个方向观察', '从前面看，记左右和高低。从上面看，记左右和前后。从左面看，记前后和高低。沿同一方向重叠的小正方体，在图中只占一个格。', [
+  q('把两个小正方体贴着摆成一排，一个在前，一个在后。从哪里看只会看到一个正方形？', '前面', ['前面', '上面', '左面', '上面和左面'], '从前面看，前面的小正方体正好挡住后面的。另两个方向能看出它们一前一后。'),
+  q('三个小正方体竖着叠成一摞。从上面看，占几个方格？', '1 个', ['1 个', '2 个', '3 个', '4 个'], '三个小正方体占的是地面上的同一个位置，从上面看只占一格。'),
+  q('三个小正方体在桌面上从左到右排成一排。从左面看，看到什么图形？', '一个正方形', ['一个正方形', '横排三个正方形', '竖排三个正方形', '横排两个正方形'], '你的视线沿着这排小正方体看过去，三个重合在一起。')
+]);
+
+topic('observe', 'observe-build', '根据看到的图形拼摆', '先按一个方向试着摆，再用其余方向核对。同一张图有时能对应多种摆法。如果给出了小正方体的总数，也要核对总数。', [
+  q('用两个小正方体拼摆，从前面看只能看到一个正方形。下面哪种摆法符合？', '前后紧贴', ['前后紧贴', '左右紧贴', '上下紧贴', '左右分开'], '前后紧贴时，正前方的一个挡住另一个，看到的仍然是一格。'),
+  q('从前面看是横排两格，从上面看也是横排两格。下面哪种摆法符合这两个条件？', '两块左右紧贴，平放在桌上', ['两块左右紧贴，平放在桌上', '两块前后紧贴，平放在桌上', '两块上下叠放', '左一层、右两层，紧贴放在桌上'], '左右各摆一块，正面和上面都各看见横排两格。右侧叠高会让前面看到的图多出一格。'),
+  q('只知道从上面看是横排两格。下面哪项还不能确定？', '两格各叠了几层', ['两格各叠了几层', '有两个位置放了方块', '这两个位置在同一排', '两个被占的位置紧挨着'], '从上面可以看出有哪些位置被占，但叠了几层可能要从前面或左面确认。')
+]);
+
+topic('observe', 'observe-height', '读带层数的俯视图', '从上面看，格里的数字表示该位置叠了几层，空格表示没放。求总数，要把所有数字加起来。求正面看到的每列高度，要比较同一列各位置的层数。', [
+  q('方格是从上面看的图，每格的数字表示这里叠了几层。共有几个小正方体？', '6 个', ['6 个', '3 个', '5 个', '7 个'], '把每个有方块的位置的层数加起来。2＋1＋3＝6。', {type:'grid', rows:[[2,1],[0,3]]}),
+  q('方格是从上面看的图，上方为后排。数字表示该格的层数。从前面看，左列和右列分别有几格高？', '左 3 格，右 2 格', ['左 3 格，右 2 格', '左 4 格，右 3 格', '左 1 格，右 2 格', '左 2 格，右 3 格'], '左列的 3 层和 1 层前后重合，最高是 3 层。右列的 1 层和 2 层同理，最高是 2 层。', {type:'grid', rows:[[3,1],[1,2]]}),
+  q('两堆方块从上面看，占的位置完全相同。一堆每个位置都放 1 层，另一堆有一个位置放了 2 层。哪句话正确？', '从前面看能发现高度不同', ['从前面看能发现高度不同', '两堆用了同样多的方块', '从上面看肯定多出一格', '最高处都只有 1 层'], '上面看到的是占位。多叠一层不会多占一格，但从前面能看到它多出的一层。')
+]);
+
+topic('multiply', 'multiply-place', '小数乘整数与小数', '先按整数乘法算，再数两个乘数一共几位小数，从积的右边起数出同样多的位数点小数点。位数不够先补 0，点好后才可以去掉小数部分末尾的 0。', [
+  q('一段绳长 0.36 米，4 段同样长的绳子合计多少米？', '1.44 米', ['1.44 米', '14.4 米', '0.144 米', '1.20 米'], '36×4＝144，0.36 有两位小数，所以积是 1.44。'),
+  q('0.07 × 0.3 等于多少？', '0.021', ['0.021', '0.21', '2.1', '0.0021'], '7×3＝21。乘数一共三位小数，21 位数不够，要补 0 后点小数点。'),
+  q('0.45 × 0.6 等于多少？', '0.27', ['0.27', '0.027', '2.7', '27'], '45×6＝270。乘数共三位小数，积写作 0.270，化简得 0.27。')
+]);
+
+topic('multiply', 'multiply-scale', '积的变化和小数倍', '求一个数的几倍，用这个数乘倍数。这个数大于 0 时，乘大于 1 的数积变大，乘 1 不变，乘 0 到 1 之间的数积变小。', [
+  q('蓝纸长 20 厘米，黄纸是它的 0.7 倍。黄纸长多少厘米？', '14 厘米', ['14 厘米', '28.6 厘米', '19.3 厘米', '140 厘米'], '求 20 的 0.7 倍，用 20×0.7＝14。0.7 小于 1，所以黄纸比蓝纸短。'),
+  q('不用算出准确结果，判断 3.8 × 1.06 和 3.8 的大小关系。', '3.8 × 1.06 大于 3.8', ['3.8 × 1.06 大于 3.8', '3.8 × 1.06 小于 3.8', '3.8 × 1.06 等于 3.8', '无法比较'], '3.8 大于 0，乘 1 会保持原数，乘 1.06 会变大。'),
+  q('已知 23×14＝322，那么 2.3×0.14 等于多少？', '0.322', ['0.322', '3.22', '32.2', '0.0322'], '23 变为原来的十分之一，14 变为原来的一百分之一，积变为原来的一千分之一。')
+]);
+
+topic('multiply', 'multiply-round', '积的近似数', '先算出积，再看要保留的最后一位的下一位。下一位是 0～4 就舍去，5～9 就进 1。近似结果用 ≈，并写足题目要求保留的位数。', [
+  q('1.26 × 2.7 的积保留一位小数，结果是多少？', '3.4', ['3.4', '3.5', '3.40', '3.402'], '积是 3.402。保留一位看百分位，百分位是 0，结果是 3.4。'),
+  q('2.97 × 1.01 的积保留两位小数，结果应怎样写？', '3.00', ['3.00', '3', '2.99', '3.0'], '积是 2.9997。千分位的 9 使百分位进 1，进位后得 3.00。末尾两个 0 表示保留了两位小数。')
+]);
+
+topic('multiply', 'multiply-laws', '用乘法运算律简算', '交换律可以调换乘数位置，结合律可以改变相乘的先后顺序，分配律可以把相同乘数提出来，或分开乘后再相加。先看看能不能凑出整十、整百。', [
+  q('用运算律简算 0.25 × 17 × 4，结果是多少？', '17', ['17', '1.7', '68', '170'], '调换 17 和 4 的位置，再把 0.25 和 4 先乘。0.25×4＝1，最后 1×17＝17。'),
+  q('把 6.5 × 102 改写成分配律的形式，哪一个正确？', '6.5 × 100 ＋ 6.5 × 2', ['6.5 × 100 ＋ 6.5 × 2', '6.5 × 100 ＋ 2', '6.5 × 100 × 2', '6.5 ＋ 100 × 2'], '把 102 看作 100＋2，拆成两项后每一项都要乘 6.5。'),
+  q('哪一步能最快算出 8.2×1.7＋1.8×1.7？', '(8.2 ＋ 1.8) × 1.7', ['(8.2 ＋ 1.8) × 1.7', '(8.2 ＋ 1.7) × 1.8', '(8.2 × 1.8) ＋ 1.7', '8.2 ＋ 1.8 ＋ 1.7'], '两项都有乘数 1.7，可以先算 8.2＋1.8＝10，再算 10×1.7＝17。')
+]);
+
+topic('multiply', 'multiply-estimate', '用估算判断够不够', '往大估，连估出来的高价也付得起，就能确定够。往小估，连估出来的低价也付不起，就能确定不够。估算还不能下结论时，再准确计算。', [
+  q('气球每个 2.9 元，买 8 个。小林带 25 元，用哪种方法可以很快确定钱够？', '按每个 3 元估，8 个最多按 24 元算', ['按每个 3 元估，8 个最多按 24 元算', '按每个 2 元估，8 个是 16 元', '把数量估成 5 个，再算约 15 元', '只看 2.9 元比 25 元少'], '每个 2.9 元比 3 元便宜，8 个的实际价钱一定少于 24 元。'),
+  q('一袋果干 7.8 元，买 6 袋只带了 40 元。哪种估算能说明钱不够？', '每袋往小估成 7 元，6 袋已经要 42 元', ['每袋往小估成 7 元，6 袋已经要 42 元', '每袋往大估成 8 元，6 袋大约 48 元', '只看每袋还不到 8 元，就能说够', '把 6 袋改成 5 袋来判断'], '7 元比一袋的真实价钱还低，低估之后都超过 40 元，实际价钱一定超过 40 元。')
+]);
+
+topic('multiply', 'multiply-tiers', '分段计费', '先看每一段的范围和单价，算出每段用了多少、该付多少，再把各段费用相加。遇到“不足一单位按一单位算”，要先按题意处理用量。', [
+  q('租车前 2 小时共 10 元，超过部分每小时 3.5 元。租 5 小时共付多少？', '20.5 元', ['20.5 元', '17.5 元', '27.5 元', '13.5 元'], '前 2 小时付 10 元，后 3 小时付 3×3.5＝10.5 元，合计 20.5 元。'),
+  q('快递前 1 千克收 8 元，超出的部分每千克 3.2 元，不足 1 千克按 1 千克算。寄 2.4 千克收多少元？', '14.4 元', ['14.4 元', '12.48 元', '11.2 元', '17.6 元'], '超出了 2.4－1＝1.4 千克，超出部分按 2 千克计费。8＋3.2×2＝14.4 元。')
+]);
+
+topic('divide', 'divide-integer', '除数是整数的小数除法', '按整数除法逐位除，商的小数点和被除数的小数点对齐。某一位不够除时要用 0 占位。除到末尾还有余数，可以添 0 继续除。', [
+  q('3.09 ÷ 3 等于多少？', '1.03', ['1.03', '1.3', '10.3', '0.103'], '个位的 3 平均分是 1，十分位是 0，要写 0 占位，百分位的 9 平均分是 3。'),
+  q('把 4.8 升果汁平均倒进 8 个杯子，每杯多少升？', '0.6 升', ['0.6 升', '6 升', '0.06 升', '0.8 升'], '4.8 是 48 个十分之一。48÷8＝6，所以每杯是 6 个十分之一，即 0.6 升。'),
+  q('用竖式算 4 ÷ 5，个位不够除时，接下来怎样做？', '个位写 0，点小数点，添 0 除到十分位', ['个位写 0，点小数点，添 0 除到十分位', '直接把 4 除以 5 写成 8', '写商 4，因为不够除', '给除数 5 添 0，变成 50'], '4 个一可以分成 40 个十分之一，平均分成 5 份，每份 8 个十分之一，所以 4÷5＝0.8。')
+]);
+
+topic('divide', 'divide-repeat', '循环节、有限和无限小数', '小数部分从某一位开始，按同样顺序不断重复的一组数字叫循环节。简写时，在循环节的第一个和最后一个数字上加点。循环节只有一个数字时加一个点。', [
+  q('小数 0.2737373… 中，73 不断重复。它的循环节是什么？', '73', ['73', '27', '273', '737'], '小数点后第一个 2 只出现一次，从第二位起重复的是 73。'),
+  q('下面哪个一定是有限小数？', '0.125', ['0.125', '0.333…（3 不断重复）', '1.251251…（251 不断重复）', '2.121212…（12 不断重复）'], '0.125 的小数部分到千分位就结束了。其它选项的小数部分会一直写下去。'),
+  q('把 1.0838383… 写成循环小数的简便形式，应在哪些数字上加点？', '小数点后第 2、3 位的 8 和 3', ['小数点后第 2、3 位的 8 和 3', '小数点后第 1、2 位的 0 和 8', '只在数字 0 上加点', '只在数字 3 上加点'], '先写 1.083。不断重复的是 83，在第一次出现的 8、3 上加点。')
+]);
+
+topic('divide', 'divide-calculator', '用计算器探索商的规律', '先观察几个计算结果，再猜下一个算式的商，把猜想用计算器或竖式验证一次。看见省略号时，要根据题目给出的重复方式判断循环节。', [
+  q('计算器显示 1÷11＝0.090909…、2÷11＝0.181818…、3÷11＝0.272727…。按这些结果找规律，5÷11 的循环节是什么？', '45', ['45', '36', '54', '05'], '循环节可以看作被除数的 9 倍，得到 09、18、27、36、45。用竖式或计算器验证，5÷11＝0.454545…。'),
+  q('算得 1÷9＝0.111…、2÷9＝0.222…、3÷9＝0.333…。按这个规律，7÷9 的商是哪个？', '0.777…（7 不断重复）', ['0.777…（7 不断重复）', '0.7', '0.0777…（7 不断重复）', '0.999…（9 不断重复）'], '1 到 8 分别除以 9，循环节是被除数。7÷9 每一步都会再次出现余数 7，商就一直写 7。')
+]);
+
+topic('divide', 'divide-round', '求商的近似数', '先除到比要求多一位，再在最后一步四舍五入。保留整数看十分位，保留一位看百分位，保留两位看千分位。', [
+  q('7 ÷ 6 的商保留两位小数，结果是多少？', '1.17', ['1.17', '1.16', '1.2', '1.166'], '7÷6＝1.1666…。保留到百分位，千分位的 6 要进 1，所以得 1.17。'),
+  q('9.8 ÷ 8 的商保留一位小数，至少要算到哪一位才能判断怎样取近似数？', '百分位', ['百分位', '个位', '十分位', '千分位以后'], '要保留的是十分位，用紧接着的百分位决定舍去还是进 1。9.8÷8＝1.225，保留一位是 1.2。')
+]);
+
+topic('divide', 'divide-decimal', '把小数除数变成整数', '根据商不变的规律，先看除数的小数点要向右移几位才能变成整数，再把被除数的小数点也向右移同样多的位数。位数不够就补 0。', [
+  q('计算 3.6 ÷ 0.12，可以转化为哪个算式？', '360 ÷ 12', ['360 ÷ 12', '36 ÷ 12', '3.6 ÷ 12', '360 ÷ 1.2'], '除数从 0.12 变为 12，扩大到 100 倍。3.6 同样扩大到 100 倍，变成 360。'),
+  q('5.25 ÷ 0.5 等于多少？', '10.5', ['10.5', '1.05', '105', '2.625'], '两个数的小数点一起右移一位，变成 52.5÷5，所得商是 10.5。可以用 10.5×0.5＝5.25 验算。'),
+  q('8.4 ÷ 0.07 等于多少？', '120', ['120', '12', '1.2', '0.12'], '被除数和除数同时乘 100，得到 840÷7＝120。8.4 移到第二位时，需要补一个 0。')
+]);
+
+topic('divide', 'divide-compare', '不用竖式比较商', '被除数大于 0 时，除以 1 商保持原数，除以大于 1 的数商变小，除以 0 到 1 之间的数商变大。若被除数比除数小，商就小于 1。', [
+  q('哪个算式的商大于它的被除数？', '5.6 ÷ 0.7', ['5.6 ÷ 0.7', '5.6 ÷ 1', '5.6 ÷ 1.4', '5.6 ÷ 7'], '0.7 比 1 小，除以 0.7 得到的份数比除以 1 多。'),
+  q('哪个算式的商小于 1？', '0.9 ÷ 1.2', ['0.9 ÷ 1.2', '1.2 ÷ 0.9', '0.9 ÷ 0.9', '2.7 ÷ 0.9'], '0.9 里连一个完整的 1.2 都装不下，所以商小于 1。')
+]);
+
+topic('divide', 'divide-context', '在生活中用小数除法', '先弄清要平均分多少、每份多少，或者求能分几份。求装完的容器个数，有剩余就再加一个。求完整份数只取整份。算平均速度要用总路程除以总时间。', [
+  q('有 17.2 千克苹果，每箱最多装 4 千克。要把苹果全部装完，至少准备几个箱子？', '5 个', ['5 个', '4 个', '4.3 个', '6 个'], '17.2÷4＝4.3。装满 4 箱后，还有 1.2 千克苹果，需要再准备 1 箱。'),
+  q('一条丝带长 13 米，每个礼盒需要 2.4 米。最多能完整包几个礼盒？', '5 个', ['5 个', '6 个', '4 个', '5.42 个'], '5 份需要 12 米，6 份要 14.4 米。剩下 1 米不够再包一盒，所以最多完整包 5 个。'),
+  q('一段 12 千米的路，上山用 3 小时，沿原路下山用 2 小时。往返的平均速度是多少？', '4.8 千米/时', ['4.8 千米/时', '5 千米/时', '2.4 千米/时', '6 千米/时'], '总路程是 12＋12＝24 千米，总时间是 3＋2＝5 小时。平均速度是 24÷5＝4.8 千米/时。')
+]);
+
+topic('motion', 'motion-symmetry', '轴对称和补图', '沿对称轴对折后，两边完全重合。画另一半时，先找到每个关键点对应的位置，沿垂直于对称轴的方向数同样多的格，再按顺序连线。轴上的点留在原地。', [
+  q('图中的“轴”所在的一列是竖直对称轴。点 A 在轴左侧两格，它的对应点在哪里？', '同一行，轴右侧两格', ['同一行，轴右侧两格', '同一行，轴右侧一格', '轴上，与 A 同一行', '轴左侧两格，再向下两格'], '沿水平方向从 A 到轴数两格，再从轴往右数两格。对应点和 A 到轴的距离一样。', {type:'grid', rows:[[0,0,'轴',0,0],['A',0,'轴',0,0],[0,0,'轴',0,0]]}),
+  q('沿一条直线对折，点 P 本来就在这条直线上。折过去后，P 的对应点在哪里？', '和 P 重合', ['和 P 重合', '向右一格', '一定在 P 的正上方', '离开对称轴'], '轴上的点到轴的距离是 0，折过去还在原处。'),
+  q('把一条横线当作对称轴。点 B 在轴上方三格，它的对称点应画在哪里？', '同一列，轴下方三格', ['同一列，轴下方三格', '同一行，向右三格', '同一列，轴下方六格', '同一列，轴上方三格'], '横轴上下折叠，B 与对应点同列，分别在轴两边，各离轴三格。')
+]);
+
+topic('motion', 'motion-shift', '平移及剪拼面积', '平移时，所有点都向同一个方向移动相同距离，图形大小、形状和朝向不变。数格要用同一个顶点移动前后的距离。平移后能把图形拼成更好计算的形状。', [
+  q('点 A 平移后到点 B。A 和 B 之间隔着 2 个方格位置。实际向右平移了几格？', '3 格', ['3 格', '2 格', '1 格', '4 格'], '从 A 出发，每走到下一个方格就是 1 格。走过中间两个位置，再走到 B，共 3 格。', {type:'grid', rows:[['A',0,0,'B']]}),
+  q('一支向上的箭头整支向左平移 3 格，平移后箭头指向哪里？', '向上', ['向上', '向左', '向右', '向下'], '箭头整体向左挪，箭头的朝向保持原样。'),
+  q('一张纸片剪成两块，平移其中一块后，两块刚好无缝、不重叠地拼成一个长 6 厘米、宽 4 厘米的长方形。原纸片面积是多少？', '24 平方厘米', ['24 平方厘米', '20 平方厘米', '12 平方厘米', '10 平方厘米'], '剪开的两块都用来拼图，平移不会改变面积。原来的面积就是 6×4＝24 平方厘米。')
+]);
+
+topic('motion', 'motion-turn', '描述和画旋转', '描述旋转要说清绕哪个点、按什么方向、转多少度。以旋转中心为起点画出关键线段转过的位置，线段长度不变，再连成图形。', [
+  q('钟面指针从数字 12 转到数字 3，走的是四分之一圈。怎样描述这次旋转？', '绕钟面中心顺时针旋转 90°', ['绕钟面中心顺时针旋转 90°', '绕数字 12 顺时针旋转 30°', '绕钟面中心逆时针旋转 90°', '绕钟面中心顺时针旋转 180°'], '从 12 往 1、2、3 的方向是顺时针。四分之一圈是 360°÷4＝90°。'),
+  q('点 A 在点 O 正上方两格。A 绕 O 逆时针转 90° 后，会到哪里？', 'O 正左方两格', ['O 正左方两格', 'O 正右方两格', 'O 正下方两格', 'O 正左方一格'], '从指向上方转到上方的左手边，是逆时针转 90°。A 到 O 的距离仍是两格。', {type:'grid', rows:[[0,0,'A',0,0],[0,0,0,0,0],[0,0,'O',0,0],[0,0,0,0,0],[0,0,0,0,0]]}),
+  q('三角形绕自己的一个顶点转了 90°。下面哪个量一定保持不变？', '三条边的长度', ['三条边的长度', '每条边的朝向', '所有顶点的位置', '三角形朝上的方向'], '转动不会拉长或缩短线段。旋转中心固定，其余顶点的位置通常会改变。')
+]);
+
+topic('motion', 'motion-pattern', '用图形的运动设计图案', '选一个基本图形，确定是平移、旋转还是沿对称轴翻折，再依次画出新的位置。想拼成图案，要同时留意各部分的位置和朝向。', [
+  q('画了一朵小花，想让相同的花每隔 4 格向右排成一行，每朵花的方向一样。应重复用哪种运动？', '向右平移 4 格', ['向右平移 4 格', '顺时针旋转 90°', '向上平移 4 格', '沿竖直轴对折'], '同一形状在水平方向等距离重复，且朝向一致，适合用平移。'),
+  q('画一个箭头指向上方，让它绕同一个点依次顺时针转，每次 90°。第二次转完时朝向哪里？', '向下', ['向下', '向左', '向右', '向上'], '第一次从上转到右，第二次从右转到下。一共转了 180°。')
+]);
+topic('letters', 'letter-meanings', '字母能表示什么', '字母可以表示数。同一个式子里，同一个字母表示同一个数。字母能取哪些数，要看它在题目中表示什么。', [
+  q('每本笔记本有 n 页，3 本同样的笔记本共有多少页？', '3n', ['n＋3', '3n', 'n÷3', '3＋3n'], '每本的页数乘本数，n×3 可以写成 3n。'),
+  q('若 m 表示今天收回的作业本数，全班有 40 人，每人最多交 1 本。下面哪个数能表示 m？', '28', ['42', '2.5', '28', '−1'], '作业本要按整本数，交来的人数可以是 0 至 40 的整数。'),
+  q('在 a＋a＋b 里，若第一个 a 取 6，第二个 a 取几？', '6', null, '同一道题里，同一个字母表示同一个数，所以第二个 a 也取 6。')
+])
+
+topic('letters', 'letter-writing', '省略乘号和平方', '相乘时可以省略乘号，数字写在字母前。a×a 写作 a²，a＋a 写作 2a。加号和减号要照常写。', [
+  q('b×7 按照省略乘号的规则怎么写？', '7b', ['b7', 'b＋7', '7b', '7²b'], '省略乘号时把数字写在字母前，b×7 写作 7b。'),
+  q('下面哪个式子表示「两个 a 相乘」？', 'a²', ['2a', 'a＋2', 'a÷2', 'a²'], 'a² 是 a×a，2a 是 a＋a。'),
+  q('简写 1×m×n，结果是什么？', 'mn', ['1＋mn', 'mn', 'm＋n', 'm²'], '乘 1 的结果不变，m×n 可以省略乘号写成 mn。')
+])
+
+topic('letters', 'letter-substitute', '用字母表示数量关系并代入求值', '先说清字母代表谁，再按数量关系列式。求值时，把字母换成题目给的数，按运算顺序算。', [
+  q('小池有 a 张邮票，小禾比小池多 9 张。如果 a＝16，小禾有多少张？', '25', null, '小禾的张数是 a＋9。把 a 换成 16，16＋9＝25（张）。'),
+  q('水果店把每袋 x 千克的橙子装了 4 袋，又装了 2 千克散装橙子。用哪个式子表示总质量？', '4x＋2', ['x＋6', '4(x＋2)', '4x＋2', '2x＋4'], '先求 4 袋有 4x 千克，再加上散装的 2 千克。'),
+  q('当 a＝5 时，a²−2a 的值是多少？', '15', null, 'a²＝5×5＝25，2a＝2×5＝10，25−10＝15。')
+])
+
+topic('letters', 'letter-formulas', '用字母写公式和运算律', '用字母可以把通用的方法写成公式。比如长方形的面积 S＝ab，路程 s＝vt，乘法分配律 (a＋b)c＝ac＋bc。', [
+  q('长方形的长是 a 米、宽是 b 米。哪个式子表示它的周长？', '2(a＋b)', ['ab', 'a＋b', '2a＋b', '2(a＋b)'], '周长包含两个长、两个宽，先算一长一宽的和，再乘 2。'),
+  q('按照乘法分配律，8(a＋3) 等于什么？', '8a＋24', ['8a＋3', 'a＋24', '8a＋24', '11a'], '8 同时乘 a 和 3，得到 8a＋8×3＝8a＋24。'),
+  q('骑行的速度是 v 千米/时，骑了 t 小时。哪个式子表示骑行路程？', 'vt', ['v＋t', 'v÷t', 't÷v', 'vt'], '速度表示每小时走多远，乘上骑的小时数就是总路程。')
+])
+
+topic('letters', 'letter-equality', '等式的基本性质和求未知数', '可以把等式想成平衡的天平。两边同时加、减同一个数，或同时乘、除以同一个数，等号仍成立。除数不能是 0。', [
+  q('已知 x＋13＝31。为了只留下 x，等式两边同时做什么？', '减 13', ['减 31', '减 13', '加 13', '除以 13'], '左边减去 13 留下 x，右边也减去 13，得到 x＝18。'),
+  q('已知 5m＝35，m 等于多少？', '7', null, '两边同时除以 5，得到 m＝35÷5＝7。代回去检验，5×7＝35。'),
+  q('如果 a＝b，哪一步仍能得到有意义的等式？', '两边同时除以 4', ['只在左边加 4', '左边乘 4、右边乘 5', '两边同时除以 0', '两边同时除以 4'], '两边同时除以同一个非零数，结果相等。0 不能作除数。')
+])
+
+topic('letters', 'letter-patterns', '用字母写规律与★探秘百数表', '先摆几个例子，再用字母写出每次都成立的关系。在每行 10 个数的百数表里，向右一格加 1，向下一格加 10。', [
+  q('第一排摆 5 盆花，此后每排都比前一排多 2 盆。第 n 排有多少盆？', '5＋2(n−1)', ['5＋2n', '5＋2(n−1)', '5n＋2', '2n−1'], '从第 1 排到第 n 排一共增加了 n−1 次，每次加 2。'),
+  q('一张 10 列的百数表中，一个四格方框的左上角是 a。右下角是什么？', 'a＋11', ['a＋9', 'a＋10', 'a＋11', 'a＋20'], '从左上角到右下角要向右一格、向下一格，一共加 1＋10＝11。'),
+  q('百数表里有一个四格方框。左上角和右下角的和是 75，另两个数的和是多少？', '75', null, '四个数可以写成 a、a＋1、a＋10、a＋11。两条对角线的和都是 2a＋11。')
+])
+
+topic('area', 'shape-base-height', '认识底和对应的高', '确定一条底以后，找与底垂直的那段距离。梯形的高是两条平行底之间的垂直距离。三角形有时要把底延长才能画高。', [
+  q('平行四边形选定一条边作底，下面哪条线段能作这条底对应的高？', '从对边上一点垂直到底的线段', ['任意一条斜边', '从对边上一点垂直到底的线段', '与底平行的一条线段', '任意一条对角线'], '底和高要垂直，高量的是这条底和对边之间的距离。'),
+  q('从钝角三角形的一条底画高，垂足可能落在哪里？', '底边的延长线上', ['只能落在底的中点', '只能落在另一个顶点上', '底边的延长线上', '只能落在三角形内部'], '从对面的顶点向底所在的直线画垂线。垂足可能需要把底延长才能找到。'),
+  q('一个梯形的斜腰长 7 厘米，上底到下底的垂直距离是 5 厘米。它的高是多少厘米？', '5', null, '梯形的高是两条底之间的垂直距离，所以是 5 厘米。')
+])
+
+topic('area', 'parallelogram', '平行四边形的面积', '沿高剪、把剪下的一块移到另一边，可拼成长方形。长是原来的底，宽是对应的高，面积＝底×高。', [
+  q('平行四边形的一条底是 9 厘米，对应的高是 6 厘米。面积是多少平方厘米？', '54', null, '用底乘对应的高，9×6＝54（平方厘米）。'),
+  q('平行四边形的一条底为 8 米，对应的高为 4 米，邻边长 5 米。它的面积是多少平方米？', '32', null, '用 8×4＝32（平方米）。斜着的邻边长 5 米，不能代替这条底的高。'),
+  q('一片平行四边形花圃的面积是 48 平方米，底长 12 米。对应的高是多少米？', '4', ['4', '8', '36', '576'], '高＝面积÷底，48÷12＝4（米）。')
+])
+
+topic('area', 'hectares-area-units', '公顷和平方千米', '1 公顷是边长 100 米的正方形的面积，等于 10000 平方米。1 平方千米＝100 公顷＝1000000 平方米。', [
+  q('4.5 公顷等于多少平方米？', '45000', null, '1 公顷＝10000 平方米，4.5×10000＝45000。'),
+  q('某自然公园占地 2.6 平方千米，是多少公顷？', '260', null, '1 平方千米＝100 公顷，2.6×100＝260。'),
+  q('一片农田约 30000 平方米。用公顷表示，是多少公顷？', '3 公顷', ['0.3 公顷', '3 公顷', '30 公顷', '300 公顷'], '每 10000 平方米合 1 公顷，30000÷10000＝3。')
+])
+
+topic('area', 'triangle-area', '三角形的面积', '两个完全一样的三角形能拼成平行四边形。同底、同高时，一个三角形的面积是它的一半，所以面积＝底×高÷2。', [
+  q('三角形菜地的底长 14 米，高 5 米。菜地面积是多少平方米？', '35', null, '14×5÷2＝35（平方米）。'),
+  q('一个三角形面积是 24 平方厘米，对应 8 厘米这条底的高是多少厘米？', '6', null, '先把面积乘 2 得到 48，再除以底 8，得到 6 厘米。'),
+  q('两个三角形的底都是 8 厘米，且对应的高都是 3 厘米。它们的形状不同，面积怎样？', '面积相等', ['一定是较尖的那个面积大', '面积相等', '一定是较宽的那个面积大', '还需比较周长'], '两个三角形的底和对应的高都相等，因此面积相等。')
+])
+
+topic('area', 'trapezoid-area', '梯形的面积', '两个完全一样的梯形可以拼成一个平行四边形，拼成的底是上底与下底的和。一个梯形的面积＝(上底＋下底)×高÷2。', [
+  q('梯形纸片的上底 3 厘米、下底 9 厘米、高 4 厘米。面积是多少平方厘米？', '24', null, '(3＋9)×4÷2＝24（平方厘米）。'),
+  q('梯形面积为 30 平方米，高为 5 米。它的上底与下底加起来是多少米？', '12', ['6', '12', '24', '75'], '面积乘 2 得到两底的和乘高，30×2÷5＝12（米）。'),
+  q('两个完全一样的梯形拼成一个平行四边形。每个梯形的两底分别为 6 厘米、10 厘米，高 3 厘米。拼成的面积是多少平方厘米？', '48', null, '拼成的平行四边形底为 6＋10＝16 厘米，高 3 厘米，面积是 16×3＝48。')
+])
+
+topic('area', 'combined-area', '用分割或添补求组合图形面积', '找出能算面积的简单图形。分割时，把各部分面积加起来。添补时，先算大图形，再减去补上的部分。', [
+  q('从一个长 10 米、宽 7 米的长方形地面里挖去一块边长 3 米的正方形花坛，剩下多少平方米？', '61', null, '大长方形是 10×7＝70，花坛是 3×3＝9。70−9＝61（平方米）。'),
+  q('一个房子形标牌由 6 分米宽、4 分米高的长方形和一个贴在顶部的三角形组成。三角形底是 6 分米，高是 3 分米。面积是多少平方分米？', '33', null, '长方形 6×4＝24，三角形 6×3÷2＝9，相加得 33。'),
+  q('图中着色方格组成一个图形，每格 1 平方厘米。用「先补后减」怎么求面积？', '4×3−2×2', ['4×3−2×2', '4×3＋2×2', '4×3−2', '4×2−3'], '补成 4 列 3 行的长方形，右上角补上的部分是 2 列 2 行，再减去 4 格。', {type:'grid', rows:[[1,1,0,0],[1,1,0,0],[1,1,1,1]]})
+])
+
+topic('area', 'irregular-area', '估计不规则图形面积', '在图形上画大小相同的方格。完整格子给出较小的估计，所有沾到的格子给出较大的估计，也可以把零碎的格子凑成整格。', [
+  q('树叶盖住 10 个完整方格，另有 6 个方格大约各盖住一半。每格 1 平方厘米，树叶的面积约是多少平方厘米？', '13', null, '6 个半格大约能凑成 3 个整格，10＋3＝13。'),
+  q('石块的轮廓在方格纸上占了 12 个完整方格，另外碰到 7 个没占满的方格。每格 1 平方厘米。面积一定在哪个范围？', '12 和 19 平方厘米之间', ['小于 7 平方厘米', '7 和 12 平方厘米之间', '12 和 19 平方厘米之间', '大于 19 平方厘米'], '完整方格已有 12 个，零碎部分加起来比 7 个整方格小。'),
+  q('估算一片叶子的面积，方格太大，叶子边缘有很多零碎格。怎样能让估计更细？', '改用更小的方格，并留意每格面积', ['只数碰到边界的格子', '把每个零碎格都算成 2 个整格', '改用更小的方格，并留意每格面积', '把面积改成按厘米计算'], '小方格能把边缘分得更细。换了方格大小，还要按新的每格面积计算。')
+])
+
+topic('area', 'lattice-area', '★格点多边形的面积', '顶点都在方格交点上时，可以先分割求面积，也可以探究格点的规律。以一个小方格作面积单位，面积＝内部格点数＋边界格点数÷2−1。', [
+  q('一个格点多边形有 4 个内部格点、8 个边界格点。每个小方格面积为 1，图形面积是多少？', '7', null, '4＋8÷2−1＝4＋4−1＝7。'),
+  q('一个 3 格长、2 格宽的长方形，边界上有 10 个格点。里面有 2 个格点。用格点公式求面积是多少？', '6', null, '2＋10÷2−1＝6，与 3×2 的结果相同。'),
+  q('数格点多边形的边界格点时，下面哪种做法正确？', '沿边走一圈，每个格点只数一次', ['只数顶点，忽略边上的其他格点', '每个转角都算两次', '把内部格点一起算成边界格点', '沿边走一圈，每个格点只数一次'], '边界格点既有顶点，也有边上的其他格点。同一个点只能数一次。')
+])
+
+topic('tiles', 'tile-basics', '认识密铺', '同样的图形或几种不同图形反复拼接，能把平面铺满，图形之间既没有空隙，也不互相重叠。', [
+  q('小雨用方形纸片铺桌面。哪种做法符合密铺的要求？', '边和边贴齐，无空隙、无重叠', ['每两片之间留一道缝', '把纸片一角压到另一片上', '边和边贴齐，无空隙、无重叠', '只要图案颜色一样即可'], '密铺要像严丝合缝的地砖，图形之间不留空隙，也不叠在一起。'),
+  q('用边长相同的正方形纸片一行一行铺，可以做到什么？', '一直铺下去且不留缝', ['每四块中间一定留缝', '必须把每块剪成圆', '一直铺下去且不留缝', '只能铺一行'], '正方形边长相同，横竖边贴齐，可以一行一行重复。'),
+  q('用同样大小的圆形纸片，只允许互相贴边，不允许重叠，为什么不能密铺？', '相邻圆之间会留空隙', ['因为圆的颜色不相同', '相邻圆之间会留空隙', '因为每张纸片面积相等', '因为没有使用旋转'], '即使几个圆靠得很紧，它们之间仍会留下小空隙。')
+])
+
+topic('tiles', 'tile-angles', '看角度判断能不能围满一圈', '几块图形的角在同一点拼接，能刚好围满一圈时，这些角的和是 360°。实际密铺还要检查边能否齐整地继续拼下去。', [
+  q('用同样的正方形在一个交点周围拼一圈。一个角是 90°，需要几个角？', '4', null, '360÷90＝4，四个直角恰好围成一整圈。'),
+  q('一个正六边形的每个内角是 120°。在同一个点上，几个这样的角能拼成 360°？', '3', null, '120＋120＋120＝360，刚好需要三个。'),
+  q('用完全相同的正五边形尝试角对角拼接。每个角是 108°。为什么在这个点无法恰好拼满？', '3 个角不够，4 个角超过一圈', ['3 个角正好是 360°', '108° 比 360° 大', '3 个角不够，4 个角超过一圈', '4 个角的和比 360° 小'], '3×108°＝324°，还差 36°。4×108°＝432°，又超过 360°。')
+])
+
+topic('tiles', 'tile-design', '用图形的运动设计密铺', '可以先画一块能密铺的基本图形，再用相同的复制块平移、旋转，检查接缝怎样能对上。', [
+  q('要把正方形左边削下的一小块接到右边，让左右两条边仍能对拼。可以先把小块怎样移动？', '水平平移到右边对应位置', ['向右随意转小半圈', '竖直平移到上边', '水平平移到右边对应位置', '把小块缩小一半'], '沿水平方向平移能保持小块的形状、大小和朝向，使一边的凸出补上另一边的缺口。'),
+  q('铺了一块能密铺的图案后，接下来最需要检查什么？', '相邻图案接好后仍能继续铺', ['每块面积都必须是 100', '所有图案只能用一种颜色', '相邻图案接好后仍能继续铺', '图案中心必须是三角形'], '除了眼前两块要贴合，还要检查继续重复时是否会出现空隙或重叠。'),
+  q('把地砖绕一个顶点按顺时针方向转 90°，这是哪一种运动？', '旋转', ['平移', '旋转', '轴对称', '缩小'], '图形绕一个固定点转动，中心是该顶点，方向是顺时针，角度是 90°。')
+])
+
+topic('chance', 'certainty', '一定、可能、不可能', '一定是每次都会发生，不可能是一次也不会发生。可能是有机会发生，哪怕机会很小。', [
+  q('袋里装了 6 个白球，随手摸一个。摸到白球属于哪种情况？', '一定', ['可能但不一定', '不可能', '一定', '由第一次试验决定'], '袋里只有白球，所以任意摸一个都是白球。'),
+  q('袋里有 5 个绿球和 1 个红球。随机摸一个，摸到红球属于哪种情况？', '可能但不一定', ['一定', '可能但不一定', '不可能', '只能等到第六次'], '红球虽少，却确实在袋中，仍然有机会被摸到。'),
+  q('一个普通骰子的面上分别写着 1 至 6。掷一次出现 7，属于哪种情况？', '不可能', ['一定', '不可能', '可能但不一定', '掷两次才可能'], '只掷一次，朝上的点数属于 1 至 6，骰面没有 7。')
+])
+
+topic('chance', 'chance-size', '比较可能性的大小', '小球大小、手感相同，随机摸一个时，同种颜色数量越多，抽到它的机会越大。转盘格子大小不同时，看每种颜色占的总面积。', [
+  q('袋里有大小一样的 6 个黄球、3 个蓝球和 1 个白球。随机摸一个，最可能摸到哪种球？', '黄球', ['白球', '蓝球', '黄球', '三种一样'], '黄球有 6 个，比另外两种都多，所以最可能摸到黄球。'),
+  q('转盘一半涂蓝，另一半等分成 3 个红色小格。转盘均匀转动时，蓝色和红色哪种更可能被指到？', '一样可能', ['蓝色', '红色', '一样可能', '只有蓝色可能'], '蓝色和红色各占转盘的一半。红色虽分成三格，总面积仍与蓝色相同。'),
+  q('有 8 张摸起来相同的卡片，4 张画猫，2 张画狗，2 张画兔。随机抽一张，下面哪个说法正确？', '抽到狗和兔的可能性相同', ['一定抽到猫', '抽到狗和兔的可能性相同', '抽到兔不可能', '抽到狗比抽到猫更容易'], '狗和兔各有 2 张。猫虽然最多，但抽中也并非一定。')
+])
+
+topic('chance', 'chance-trials', '用多次试验的数据推测', '每次随机摸球，记录颜色后放回并摇匀。做很多次后，可以根据次数作推测。每一次结果仍有偶然性。', [
+  q('同样大小的球只有橙、紫两色。每次摸一个后放回，共试 100 次，橙色出现 72 次。可以怎样推测？', '袋里橙球可能更多', ['袋里一定正好有 72 个橙球', '下一次一定摸到紫球', '袋里橙球可能更多', '袋里没有紫球'], '橙色出现得多，可以推测橙球可能更多。试验次数不是袋里球的个数。'),
+  q('为比较两种颜色被摸到的机会，小兰每次摸完都把球放回。这样做的原因是什么？', '让每次摸球前袋中的球数保持一样', ['保证两种颜色轮流出现', '保证每一次抽中红球', '让袋中小球越摸越少', '让每次摸球前袋中的球数保持一样'], '放回并摇匀，可以让每次试验在相同的球数和颜色分布下进行。'),
+  q('公平硬币一连抛出 4 次正面。第 5 次抛出正面和反面，哪一个更可能？', '一样可能', ['正面', '反面', '一样可能', '两个都不可能'], '这一次的硬币仍然公平，前面连续出现什么，不会改变这一次的机会。')
+])
+
+topic('chance', 'dice-fairness', '★掷一掷和游戏公平性', '用两枚公平且可区分的骰子时，可以按第一枚的点数依次列举。总点数相同也可能有好几种配对。比较双方获胜的配对数量，才能判断游戏是否公平。', [
+  q('分别掷一枚红骰子和一枚蓝骰子，点数和是 4 的配对有几种？', '3', null, '按红、蓝顺序列，再得到 (1,3)、(2,2)、(3,1)，共有 3 种。'),
+  q('两枚公平骰子同时掷。点数和是 2，小佳赢。点数和是 7，小可赢。其他点数重掷。谁更容易赢？', '小可', ['小佳', '小可', '同样容易', '无法比较'], '和为 2 只有 1＋1 一种。和为 7 有 1＋6、2＋5 等六种有顺序的配对。'),
+  q('两枚骰子分别为红色和蓝色。点数和为 3 时小溪赢，和为 11 时小川赢，其余重掷。这个游戏公平吗？', '公平，两人各有两种获胜配对', ['公平，两人各有两种获胜配对', '不公平，11 比 3 大', '不公平，红骰子更重要', '不公平，点数和为 3 有三种配对'], '和为 3 的配对是 (1,2)、(2,1)，和为 11 的配对是 (5,6)、(6,5)。两边各两种。')
+])
+
+topic('review', 'review-decimal-links', '把小数运算和整数运算连起来', '小数乘法先按整数乘，再把放大的积缩回。小数除法把被除数和除数同乘 10、100 等，商不变。混合运算先括号，再乘除，最后加减。', [
+  q('哪个算式和 0.36÷0.12 的商相同，并且除数是整数？', '36÷12', ['36÷0.12', '3.6÷12', '0.36÷12', '36÷12'], '为了把 0.12 变成 12，把两个数都乘 100，得到 36÷12。'),
+  q('6.4−2.4÷0.8 的结果是多少？', '3.4', null, '先除后减。2.4÷0.8＝3，6.4−3＝3.4。'),
+  q('计算 0.24×0.5，先把两个乘数看成 24 和 5。得到 120 以后，应该怎样做？', '除以 1000', ['除以 10', '除以 100', '除以 1000', '乘 1000'], '第一个乘数扩大 100 倍，第二个扩大 10 倍。积扩大了 1000 倍，需要缩回。')
+])
+
+topic('review', 'review-quantities', '用数量关系解决生活问题', '先找合起来是多少，或者找每份是多少。常用关系是「部分＋部分＝总量」和「每份数×份数＝总量」。几种情况混在一起时，可以画图或分步列式。', [
+  q('6 张儿童票每张 7.5 元，3 张成人票每张 12 元。两种票一共花多少元？', '81', null, '儿童票花 6×7.5＝45 元，成人票花 3×12＝36 元，合起来 81 元。'),
+  q('把一根 8.4 米长的绳子剪去 1.2 米，剩下的平均分成 6 段。每段多少米？', '1.2', null, '先算剩下 8.4−1.2＝7.2 米，再平均分，7.2÷6＝1.2 米。'),
+  q('某种果汁每瓶售价 a 元，用 50 元买 4 瓶，哪个式子表示找回的钱？', '50−4a', ['50−a＋4', '50−4a', '4a−50', '(50−a)÷4'], '买 4 瓶用了 4a 元，找回的是 50 元减去这笔钱。')
+])
+
+topic('review', 'review-geometry-links', '把观察、图形运动和面积连起来', '观察组合体时从不同方向看，能找到不同的信息。算面积时可以平移、旋转、分割或添补，把陌生的图形变成会算的图形。', [
+  q('一个平行四边形剪下一角平移到另一端，拼成了长 9 厘米、宽 4 厘米的长方形。它原来的面积是多少平方厘米？', '36', null, '剪拼改变了形状，面积不变。长方形的面积是 9×4＝36。'),
+  q('从上面看，组合体占了这些格子，格中的数表示该处叠了几块小正方体。这个组合体一共用了几块？', '7', null, '图上三个位置分别叠了 2、1、4 块，合起来是 7 块。', {type:'grid', rows:[[2,1],[4,0]]}),
+  q('一个直角三角形底 12 厘米，高 8 厘米。把它绕一个顶点旋转 90°，所得图形面积是多少平方厘米？', '48', null, '旋转改变位置和方向，面积不变。原面积 12×8÷2＝48。')
+])
+
+topic('review', 'review-enumeration', '有顺序地列举所有结果', '列举时先固定一个条件，再一个个改变另一个条件。用表格检查有没有漏算或重算，再比较不同事件出现的机会。', [
+  q('一份午餐可从 2 种主食和 3 种配菜中各选一种。不同的选法共有几种？', '6', null, '每种主食都能搭配 3 种配菜，所以一共有 2×3＝6 种。'),
+  q('小宜和小新分别随机出石头、剪刀或布。按「小宜的手势、小新的手势」记录，共有几种结果？', '9', null, '小宜的每一种手势，都可以与小新的 3 种手势配对。3×3＝9。'),
+  q('分别抛一枚公平的 1 元硬币和一枚公平的 1 角硬币。两枚朝上的面相同，小易赢。不同，小白赢。规则公平吗？', '公平，相同和不同各有两种结果', ['公平，相同和不同各有两种结果', '不公平，两枚硬币面值不同', '不公平，两个正面比一正一反容易', '要先连续抛三次才知道'], '列出正正、正反、反正、反反。相同是正正和反反，不同是正反和反正。')
+])
+
+topic('review', 'review-trees-open', '★数学广角·植树问题', '先画线段数间隔。直线上等距离摆放且长度能整除间隔时，两端都摆比间隔多 1，只摆一端与间隔一样多，两端都不摆比间隔少 1。', [
+  q('一条 20 米长的小路每隔 4 米种一棵树，两端都种。共种多少棵？', '6', null, '20÷4＝5 个间隔，两端都种，共 5＋1＝6 棵。'),
+  q('一条通道长 28 米，从一端起每隔 7 米放一盆花。起点放，终点不放。要放多少盆？', '4', null, '28÷7＝4 个间隔，只放一端，花盆数和间隔数相等。'),
+  q('教室外一段 30 米长的走廊两端都不挂彩旗，只在中间按每隔 5 米的位置挂。挂多少面？', '5', null, '共有 30÷5＝6 个间隔，两端都不挂，得到 6−1＝5 面。')
+])
+
+topic('review', 'review-trees-loop', '★数学广角·沿一圈摆放', '绕封闭的一圈摆放时，起点走完整圈后又回到原处。把每一件和它后面的一段配在一起，件数与间隔数相等。', [
+  q('沿 36 米长的圆形花坛边，每隔 4 米插一面小旗。绕一整圈，共插多少面？', '9', null, '36÷4＝9 个间隔。绕一圈回到起点，起点只算一次，共 9 面。'),
+  q('跑道边每隔 8 米放一个标志筒，共 10 个，沿整圈均匀放置。一圈长多少米？', '80', null, '10 个标志筒对应 10 个间隔，8×10＝80 米。'),
+  q('用彩带围成一圈，每隔相同距离贴一朵花。已贴 12 朵花，两个相邻花朵之间的一小段叫一个间隔。一整圈有几个间隔？', '12', ['10', '11', '12', '13'], '最后一朵到第一朵之间也有一段，花朵数和间隔数相等。')
+])
+const units = [
+  {id:'observe', title:'观察简单组合体', mark:'▦', tone:'#dcece1', level:'第 1 站'},
+  {id:'multiply', title:'小数乘法', mark:'×', tone:'#faedb8', level:'第 2 站'},
+  {id:'divide', title:'小数除法', mark:'÷', tone:'#f6e0d5', level:'第 3 站'},
+  {id:'motion', title:'图形的运动', mark:'↻', tone:'#deebf0', level:'第 4 站'},
+  {id:'letters', title:'用字母表示数和数量关系', mark:'a²', tone:'#ede6f4', level:'第 5 站'},
+  {id:'area', title:'多边形的面积', mark:'△', tone:'#faedb8', level:'第 6 站'},
+  {id:'tiles', title:'有趣的密铺', mark:'⬡', tone:'#dcece1', level:'第 7 站 · 综合实践'},
+  {id:'chance', title:'可能性', mark:'⚄', tone:'#f6e0d5', level:'第 8 站'},
+  {id:'review', title:'复习与关联', mark:'✓', tone:'#deebf0', level:'第 9 站'}
+];
+const unitsById = new Map(units.map((unit) => [unit.id, unit]));
+const app = document.getElementById('app');
+const nav = document.getElementById('navigation');
+const warning = document.getElementById('storage-warning');
+let state = loadState();
+let view = 'map';
+const lab = {heights:[2,0,1,1], dice:[0,0], rolls:Array(13).fill(0)};
+
+function safe(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[char]);
+}
+
+function button(text, action, {kind = '', unit = ''} = {}) {
+  return `<button type="button" class="btn ${kind}" data-act="${action}"${unit ? ` data-unit="${unit}"` : ''}>${text}</button>`;
+}
+
+function header(title, description, level = '') {
+  return `<header class="view-head"><button class="back" type="button" data-act="map">←&nbsp; 闯关地图</button>
+    ${level ? `<p class="eyebrow">${safe(level)}</p>` : ''}
+    <h1 id="view-title" tabindex="-1">${safe(title)}</h1>
+    ${description ? `<p>${safe(description)}</p>` : ''}</header>`;
+}
+
+function updateStorageWarning() {
+  warning.hidden = storageAvailable;
+}
+
+function pendingMistakes() {
+  return Object.entries(state.mistakes).filter(([, mistake]) => !mistake.resolved);
+}
+
+function unitProgress(unitId) {
+  const members = unitTopics(unitId);
+  const done = members.filter((entry) => topicProgress(entry.id).correct).length;
+  return {done, total:members.length};
+}
+
+function nextUnit() {
+  return units.find((unit) => {
+    const {done, total} = unitProgress(unit.id);
+    return done < total;
+  });
+}
+
+function render({focus = false, scroll = false} = {}) {
+  const root = view === 'practice' ? 'map' : view;
+  const count = pendingMistakes().length;
+  const links = [['map','闯关地图'], ['mistakes','错题本'], ['exam','复测试卷']];
+  nav.innerHTML = links.map(([id,label]) =>
+    `<button type="button" data-act="${id}"${root === id ? ' aria-current="page"' : ''}>${label}${id === 'mistakes' && count ? `<span class="badge" aria-label="${count} 道待巩固错题">${count}</span>` : ''}</button>`
+  ).join('');
+  app.innerHTML = view === 'practice' ? practiceView()
+    : view === 'mistakes' ? mistakesView()
+    : view === 'exam' ? examView()
+    : mapView();
+  updateStorageWarning();
+  if (scroll) window.scrollTo(0, 0);
+  if (focus) document.getElementById('view-title')?.focus({preventScroll:true});
+}
+
+function show(next) {
+  view = next;
+  render({focus:true, scroll:true});
+}
+
+function mapView() {
+  const current = state.practice && !state.practice.completed ? unitsById.get(state.practice.unitId) : null;
+  const recommended = current || nextUnit() || units[0];
+  const first = Object.keys(state.attempts).length === 0 && !current;
+  const mastered = topics.filter((item) => topicProgress(item.id).correct).length;
+  const completed = units.filter((unit) => {
+    const {done,total} = unitProgress(unit.id);
+    return total > 0 && done === total;
+  }).length;
+  const pending = pendingMistakes().length;
+  const action = current ? '继续闯关' : first ? '开始第一站' : mastered === topics.length ? '再玩一轮' : '继续闯关';
+  return `<section class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">人教版 · 五年级上册 · 2026 秋</p>
+        <h1 id="view-title" tabindex="-1">数学探险队</h1>
+        <p>沿着课本闯完 9 站。读知识卡、做小挑战，把会做的知识点一个个点亮。</p>
+        <div class="actions">
+          ${button(action + ' <span aria-hidden="true">→</span>', 'practice', {kind:'primary',unit:recommended.id})}
+          ${pending ? button('去巩固错题', 'open-retest', {kind:'secondary'}) : ''}
+        </div>
+      </div>
+      <div class="art" aria-hidden="true"><div class="art-route"></div><span class="art-tile">×</span><span class="art-tile">÷</span><span class="art-tile">a²</span><span class="art-tile">△</span><span class="art-star">✦</span></div>
+    </section>
+    <div class="stats" aria-label="我的进度">
+      <div class="stat"><strong>${completed} / ${units.length}</strong><span>点亮站点</span></div>
+      <div class="stat"><strong>${mastered} / ${topics.length}</strong><span>已通过知识点</span></div>
+      <div class="stat"><strong>${pending}</strong><span>待巩固错题</span></div>
+    </div>
+    <div class="section-head"><h2>闯关地图</h2><p>可以按顺序走，也可以选一站开始</p></div>
+    <div class="map">${units.map((unit) => {
+      const {done,total} = unitProgress(unit.id);
+      const status = done === total ? '已点亮' : `${done} / ${total} 个知识点`;
+      return `<button class="stop ${unit === recommended ? 'recommended' : ''}" data-act="practice" data-unit="${unit.id}" type="button">
+        <span class="stop-symbol" style="--tone:${unit.tone}" aria-hidden="true">${unit.mark}</span>
+        <span><span class="stop-order">${unit.level}</span><span class="stop-title">${unit.title}</span><span class="stop-meter">${status}</span></span>
+        <span class="stop-arrow" aria-hidden="true">${done === total ? '✓' : '→'}</span></button>`;
+    }).join('')}</div>
+  </section>`;
+}
+
+function startPractice(unitId) {
+  if (!unitsById.has(unitId)) return;
+  if (!state.practice || state.practice.unitId !== unitId || state.practice.completed) {
+    state.practice = {unitId, ids:makePractice(unitId).map((item) => item.id), index:0, responses:{}, completed:false};
+    saveState();
+  }
+  show('practice');
+}
+
+function diagram(visual) {
+  if (visual?.type !== 'grid') return '';
+  const {rows} = visual;
+  const width = Math.max(...rows.map((row) => row.length));
+  const cells = rows.flatMap((row) => Array.from({length:width}, (_, index) => row[index] || ''));
+  const spoken = rows.map((row) => row.map((cell) => cell || '空').join('、')).join('；');
+  return `<figure class="gridfigure" aria-label="${safe('方格图，从上往下各行是 ' + spoken)}" role="img">
+    <div class="drawing" style="grid-template-columns:repeat(${width},auto)" aria-hidden="true">${cells.map((cell) =>
+      `<span class="cell ${cell ? 'filled' : ''}">${safe(cell === '■' ? '' : cell)}</span>`).join('')}</div>
+    ${visual.caption ? `<figcaption>${safe(visual.caption)}</figcaption>` : ''}
+  </figure>`;
+}
+
+function orderedOptions(question) {
+  if (!question.options) return null;
+  const shift = [...question.id].reduce((total, char) => total + char.charCodeAt(0), 0) % question.options.length;
+  return [...question.options.slice(shift), ...question.options.slice(0, shift)];
+}
+
+function controls(question, value = '', result = null) {
+  const locked = result !== null;
+  const options = orderedOptions(question);
+  return `<fieldset class="answer-set"${locked ? ' disabled' : ''}>
+    <legend class="sr-only">${safe(question.stem)}</legend>
+    ${options ? `<div class="options">${options.map((option, index) => {
+      const pick = value === option;
+      const good = locked && option === question.answer;
+      return `<label class="choice ${good ? 'rightpick' : locked && pick ? 'wrongpick' : ''}">
+        <input type="radio" name="${question.id}" value="${safe(option)}" ${pick ? 'checked' : ''}>
+        <span class="letter" aria-hidden="true">${'ABCD'[index]}</span><span>${safe(option)}</span></label>`;
+    }).join('')}</div>` :
+      `<label><span class="number-caption">填数字即可</span>
+        <input class="number" type="text" inputmode="decimal" name="${question.id}" value="${safe(value)}" autocomplete="off" maxlength="50" placeholder="输入答案"></label>`}
+  </fieldset>`;
+}
+
+function diceChart() {
+  const high = Math.max(1, ...lab.rolls);
+  return lab.rolls.slice(2).map((value, index) =>
+    `<span class="lab-bar" aria-label="和为 ${index + 2}，出现 ${value} 次"><b aria-hidden="true">${value}</b><i aria-hidden="true" style="height:${2 + value / high * 58}px"></i><span aria-hidden="true">${index + 2}</span></span>`
+  ).join('');
+}
+
+function diceMessage() {
+  const [first,second] = lab.dice;
+  const total = lab.rolls.reduce((sum,value) => sum + value,0);
+  return total ? `最近一次 ${first} ＋ ${second} ＝ ${first + second}，共掷了 ${total} 次。` : '还没有掷骰子。';
+}
+
+function blocksMessage() {
+  const [leftBack,rightBack,leftFront,rightFront] = lab.heights;
+  const total = lab.heights.reduce((sum,value) => sum + value,0);
+  return `共 ${total} 块。正面看左列高 ${Math.max(leftBack,leftFront)} 格，右列高 ${Math.max(rightBack,rightFront)} 格。`;
+}
+
+function activity(unitId) {
+  if (unitId === 'observe') {
+    const labels = ['后排左侧','后排右侧','前排左侧','前排右侧'];
+    return `<details class="panel lab"><summary>动手试试 · 叠积木</summary>
+      <p>这是一张从上面看的图。点一个位置加一层，叠到 3 层后再点就清空。先猜一猜正面看有多高。</p>
+      <div class="lab-board"><div class="lab-grid" aria-label="积木俯视图">${lab.heights.map((value,index) =>
+        `<button type="button" class="lab-cell" data-act="stack" data-index="${index}" data-label="${labels[index]}" aria-label="${labels[index]}，${value} 层">${value}</button>`
+      ).join('')}</div><button type="button" class="btn" data-act="check-blocks">看看结果</button></div>
+      <p id="blocks-result" aria-live="polite"></p>
+    </details>`;
+  }
+  if (unitId === 'chance') {
+    return `<details class="panel lab"><summary>动手试试 · 掷骰子</summary>
+      <p>一起掷两颗骰子，比较它们点数和出现的次数。多试几次，看看哪个点数和经常出现。</p>
+      <div class="actions" style="margin-top:9px">${button('掷 1 次','roll-one',{kind:'primary'})}${button('连掷 30 次','roll-many')}${button('重新统计','roll-clear')}</div>
+      <p id="dice-status" class="lab-dice" aria-live="polite">${diceMessage()}</p>
+      <div id="dice-bars" class="lab-bars" aria-label="各个点数和的次数">${diceChart()}</div>
+    </details>`;
+  }
+  return '';
+}
+
+function practiceView() {
+  const session = state.practice;
+  const unit = unitsById.get(session.unitId);
+  const all = session.ids.length;
+  if (session.completed) {
+    const right = Object.values(session.responses).filter((response) => response.correct).length;
+    const following = units[units.indexOf(unit) + 1];
+    return `<section class="page narrow">${header(unit.title, '本站的挑战做完了。', unit.level)}
+      <div class="panel"><p class="eyebrow">本站成绩</p><p class="exam-score">${right} / ${all}</p>
+      <p>${right === all ? '这次每道题都答对了。' : `有 ${all - right} 道题已记入错题本，准备好了就用同类题再试一次。`}</p>
+      <div class="actions">
+        ${following ? button('下一站 →', 'practice', {kind:'primary',unit:following.id}) : button('回到闯关地图', 'map', {kind:'primary'})}
+        ${pendingMistakes().length ? button('去做错题复测', 'open-retest') : ''}
+        ${button('换题再练', 'practice', {unit:unit.id})}
+      </div></div></section>`;
+  }
+  const question = questionById(session.ids[session.index]);
+  const entry = topicById(question.topicId);
+  const response = session.responses[question.id] || null;
+  const count = Object.keys(session.responses).length;
+  const isLast = session.index === all - 1;
+  return `<section class="page narrow">${header(unit.title, '', unit.level)}
+    <details class="panel unit-guide"><summary>本站知识卡（${all} 个知识点）</summary>
+      <ul>${unitTopics(unit.id).map((item) => `<li><strong>${safe(item.title)}</strong>　${safe(item.reviewText)}</li>`).join('')}</ul>
+    </details>
+    ${activity(unit.id)}
+    <div class="progress-line"><span>第 ${session.index + 1} 题，共 ${all} 题</span><span>已作答 ${count} 题</span></div>
+    <progress max="${all}" value="${count}" aria-label="本站作答进度"></progress>
+    <form class="question" id="practice-form" novalidate>
+      <p class="eyebrow">${safe(entry.title)}</p>
+      <h2 id="question-title" tabindex="-1">${safe(question.stem)}</h2>
+      ${diagram(question.visual)}
+      ${response ? '' : `<details class="hint"><summary>看一个提示</summary><p>${safe(entry.reviewText)}</p></details>`}
+      ${controls(question, response?.input, response)}
+      ${response ? `<div id="feedback" tabindex="-1" class="feedback ${response.correct ? '' : 'wrong'}">
+        <strong>${response.correct ? '答对了 ✓' : '已记入错题本'}${response.correct ? '' : ` <span>正确答案是 ${safe(question.answer)}</span>`}</strong>
+        <p>${safe(question.explanation)}</p></div>` : '<p id="practice-error" class="error" role="alert"></p>'}
+      <div class="actions">${response ? button(isLast ? '查看本站成绩 →' : '下一题 →', 'advance', {kind:'primary'})
+        : '<button class="btn primary" type="submit">确认答案</button>'}</div>
+    </form>
+  </section>`;
+}
+
+function mistakesView() {
+  const entries = Object.entries(state.mistakes).sort((a,b) => Number(!!a[1].resolved) - Number(!!b[1].resolved) || b[1].at - a[1].at);
+  const pending = pendingMistakes();
+  const weakCount = new Set(pending.map(([id]) => questionById(id).topicId)).size;
+  return `<section class="page narrow">${header('错题本', entries.length ? `还有 ${pending.length} 道错题待巩固，涉及 ${weakCount} 个知识点。已巩固的错题也可以回看。` : '答错的题会自动出现在这里，并带着你当时的答案和解析。')}
+    ${entries.length ? `
+      ${pending.length || state.exam ? `<div class="actions" style="margin:0 0 15px">${button(state.exam && !state.exam.submitted ? '继续复测试卷 →' : '去做复测 →','open-retest',{kind:'primary'})}</div>` : ''}
+      <div class="mistake-list">${entries.map(([qid,mistake]) => {
+        const question = questionById(qid);
+        const entry = topicById(question.topicId);
+        return `<details class="mistake"><summary><span class="tag ${mistake.resolved ? 'good' : ''}">${mistake.resolved ? '已巩固' : '待巩固'}</span>${safe(entry.title)} · ${safe(question.stem)}</summary>
+          ${diagram(question.visual)}
+          <p class="mistake-meta">${safe(unitsById.get(entry.unitId).title)} · 答错 ${mistake.count} 次</p>
+          <p><strong>上次答错时填的</strong>　${safe(mistake.input)}<br><strong>正确答案</strong>　${safe(question.answer)}</p>
+          <p style="margin-top:6px">${safe(question.explanation)}</p>
+        </details>`;
+      }).join('')}</div>`
+      : `<div class="panel empty"><h2>还没有错题</h2><p>去地图选一站，做几道挑战题吧。</p><div class="actions">${button('回闯关地图','map',{kind:'primary'})}</div></div>`}
+  </section>`;
+}
+
+function examView() {
+  const exam = state.exam;
+  if (!exam) {
+    const count = makeRetest().length;
+    return `<section class="page narrow">${header('复测试卷', '试卷从错题对应的知识点里挑题，每个知识点一题，优先使用你没做过的题。')}
+      <div class="panel empty"><h2>${count ? `有 ${count} 个知识点可以复测` : '现在没有需要复测的知识点'}</h2>
+      <p>${count ? '整张卷交卷后，再一起看成绩和解析。' : '先去闯关。有错题之后，就能在这里生成一张专属试卷。'}</p>
+      <div class="actions">${count ? button('生成试卷 →','generate-exam',{kind:'primary'}) : button('回闯关地图','map',{kind:'primary'})}</div></div>
+    </section>`;
+  }
+  const total = exam.ids.length;
+  const filled = exam.ids.filter((id) => exam.responses[id]?.trim()).length;
+  const canRetestAgain = exam.submitted && pendingMistakes().length > 0;
+  return `<section class="page narrow">${header('复测试卷', exam.submitted ? '做对的知识点已从待巩固列表移出。错题记录仍可回看。' : '答完再交卷。你也可以打印空白试卷，在纸上练习。')}
+    <div class="print-only print-heading"><h1>五年级上册数学 · 错题复测试卷</h1><p>姓名 ____________________　日期 ____________________　成绩 ______ / ${total}</p><p>全卷共 ${total} 题，每题 1 分。选择题每题选一个答案。</p></div>
+    <div class="panel screen-only">
+      ${exam.submitted ? `<p class="eyebrow">复测成绩</p><p class="exam-score">${exam.score} / ${total}</p>
+        <p>${exam.score === total ? '这张卷全部答对了。' : `还有 ${total - exam.score} 个本卷知识点需要再练。`}</p>`
+        : `<div class="progress-line"><span>已作答 <strong id="exam-filled">${filled}</strong> / ${total} 题</span><span>每题 1 分</span></div>
+        <progress id="exam-progress" value="${filled}" max="${total}" aria-label="复测作答进度"></progress>`}
+      <div class="actions">
+        ${canRetestAgain ? button('按剩余错题生成新卷 →','generate-exam',{kind:'primary'}) : ''}
+        ${button('打印空白试卷','print')}
+        ${exam.submitted ? button('回错题本','mistakes') : ''}
+      </div>
+    </div>
+    <form id="exam-form" novalidate>
+      <div class="exam-list">${exam.ids.map((qid, index) => {
+        const question = questionById(qid);
+        const entry = topicById(question.topicId);
+        const input = exam.responses[qid] || '';
+        const correct = exam.submitted && checkAnswer(question, input);
+        const options = orderedOptions(question);
+        return `<section class="exam-question" id="exam-row-${qid}">
+          <p class="exam-meta"><span>${safe(unitsById.get(entry.unitId).title)} · ${safe(entry.title)}</span>${exam.submitted ? `<span class="tag ${correct ? 'good' : ''}">${correct ? '答对' : '答错'}</span>` : ''}</p>
+          <h2>${index + 1}. ${safe(question.stem)}</h2>
+          ${diagram(question.visual)}
+          ${controls(question,input,exam.submitted ? {input,correct} : null)}
+          ${options ? `<ol class="print-only print-choices">${options.map((option, i) => `<li>${'ABCD'[i]}. ${safe(option)}</li>`).join('')}</ol>` : '<p class="print-only">答 ____________________</p>'}
+          ${exam.submitted ? `<div class="exam-explanation"><p><strong>正确答案</strong>　${safe(question.answer)}　<strong>你的答案</strong>　${safe(input)}</p><p>${safe(question.explanation)}</p></div>` : ''}
+        </section>`;
+      }).join('')}</div>
+      ${exam.submitted ? '' : `<div class="actions screen-only"><button class="btn primary" type="submit">交卷并查看成绩</button></div><p id="exam-error" class="error screen-only" role="alert"></p>`}
+    </form>
+  </section>`;
+}
+
+function generateExam() {
+  if (state.exam && !state.exam.submitted) {
+    show('exam');
+    return;
+  }
+  const items = makeRetest();
+  if (items.length) {
+    state.exam = {ids:items.map((item) => item.id),responses:{},submitted:false,score:0};
+    saveState();
+  }
+  show('exam');
+}
+
+document.addEventListener('click', (event) => {
+  const target = event.target.closest('button[data-act]');
+  if (!target) return;
+  switch (target.dataset.act) {
+    case 'map': show('map'); break;
+    case 'mistakes': show('mistakes'); break;
+    case 'exam': show('exam'); break;
+    case 'practice': startPractice(target.dataset.unit); break;
+    case 'open-retest':
+      if (!state.exam || (state.exam.submitted && !pendingMistakes().length)) show('exam');
+      else if (state.exam.submitted) generateExam();
+      else show('exam');
+      break;
+    case 'generate-exam': generateExam(); break;
+    case 'advance': {
+      const session = state.practice;
+      if (!session.responses[session.ids[session.index]]) return;
+      if (session.index + 1 === session.ids.length) session.completed = true;
+      else session.index++;
+      saveState();
+      render({scroll:true,focus:session.completed});
+      if (!session.completed) document.getElementById('question-title')?.focus({preventScroll:true});
+      break;
+    }
+    case 'stack': {
+      const index = Number(target.dataset.index);
+      lab.heights[index] = (lab.heights[index] + 1) % 4;
+      target.textContent = lab.heights[index];
+      target.setAttribute('aria-label', target.dataset.label + '，' + lab.heights[index] + ' 层');
+      document.getElementById('blocks-result').textContent = '';
+      break;
+    }
+    case 'check-blocks':
+      document.getElementById('blocks-result').textContent = blocksMessage();
+      break;
+    case 'roll-one': case 'roll-many': case 'roll-clear': {
+      if (target.dataset.act === 'roll-clear') lab.rolls.fill(0);
+      else {
+        const times = target.dataset.act === 'roll-one' ? 1 : 30;
+        for (let trial = 0; trial < times; trial++) {
+          lab.dice = [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)];
+          lab.rolls[lab.dice[0] + lab.dice[1]]++;
+        }
+      }
+      document.getElementById('dice-status').textContent = diceMessage();
+      document.getElementById('dice-bars').innerHTML = diceChart();
+      break;
+    }
+    case 'print': window.print(); break;
+  }
+});
+
+document.addEventListener('input', (event) => {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement) || !input.form) return;
+  if (input.form.id === 'practice-form') {
+    document.getElementById('practice-error')?.replaceChildren();
+    return;
+  }
+  if (input.form.id !== 'exam-form' || !state.exam || state.exam.submitted) return;
+  if (!state.exam.ids.includes(input.name)) return;
+  state.exam.responses[input.name] = input.value;
+  saveState();
+  updateStorageWarning();
+  const filled = state.exam.ids.filter((id) => state.exam.responses[id]?.trim()).length;
+  document.getElementById('exam-filled').textContent = filled;
+  document.getElementById('exam-progress').value = filled;
+  document.getElementById('exam-error')?.replaceChildren();
+});
+
+document.addEventListener('submit', (event) => {
+  const form = event.target;
+  if (form.id === 'practice-form') {
+    event.preventDefault();
+    const session = state.practice;
+    const question = questionById(session.ids[session.index]);
+    if (session.responses[question.id]) return;
+    const input = String(new FormData(form).get(question.id) || '').trim();
+    if (!input) {
+      document.getElementById('practice-error').textContent = question.options ? '先选一个答案。' : '先填上你的答案。';
+      return;
+    }
+    const correct = recordAnswer(question,input,'practice',false);
+    session.responses[question.id] = {input,correct};
+    saveState();
+    render();
+    document.getElementById('feedback')?.focus();
+  } else if (form.id === 'exam-form') {
+    event.preventDefault();
+    const exam = state.exam;
+    if (exam.submitted) return;
+    const unfilled = exam.ids.find((id) => !exam.responses[id]?.trim());
+    if (unfilled) {
+      const index = exam.ids.indexOf(unfilled) + 1;
+      document.getElementById('exam-error').textContent = `第 ${index} 题还没填，跳到那题继续作答。`;
+      const row = document.getElementById('exam-row-' + unfilled);
+      row.querySelector('input')?.focus();
+      return;
+    }
+    exam.score = exam.ids.reduce((score,id) =>
+      score + Number(recordAnswer(questionById(id),exam.responses[id],'retest',false)), 0);
+    exam.submitted = true;
+    saveState();
+    show('exam');
+  }
+});
+
+render();
+
+</script>
+</body>
+</html>
