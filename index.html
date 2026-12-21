@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f4e9">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="翻开数学岛的探险手册，点地图地标开始互动游戏，沿课本路线复习五年级数学。">
+<meta name="description" content="五年级数学探险游戏。基础和提高两档练习，支持全册测试、错题复测和打印。">
 <meta property="og:title" content="数学探险队 · 数学岛">
-<meta property="og:description" content="四个动手任务，九站课本复习。手机和平板都能玩。">
+<meta property="og:description" content="基础和提高两档。闯关复习、全册测试与错题复测。">
 <title>数学探险队 · 五年级上册</title>
 <style>
 :root{
@@ -1349,6 +1349,41 @@ input{caret-color:var(--green)}
   .narrow .choice {transition: none !important}
 }
 
+@media screen{
+  .tier-picker{margin:0 0 14px}
+  .atlas .hero .tier-picker{margin:14px 0 0}
+  .atlas .hero .tier-picker + .actions{margin-top:14px}
+  .group-select{
+    display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid #cbd1be;border-radius:9px;
+    background:#ebeddf;color:#254235;max-width:100%;
+  }
+  .group-select button{
+    min-height:44px;padding:7px 11px;border:1px solid transparent;border-radius:6px;
+    font-weight:760;font-size:.87rem;white-space:nowrap;color:#284638;background:transparent;
+  }
+  .group-select button:hover{background:#dce7d8}
+  .group-select button[aria-pressed=true]{
+    color:#fff9e7;background:#245543;border-color:#245543;
+  }
+  .group-select button:active{background:#35644e;color:#fff9e7}
+  .tier-guide{color:#4f6454;font-size:.86rem;margin:6px 0 0;line-height:1.43}
+  .exam-settings{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px 14px;margin-bottom:16px}
+  .exam-settings .tier-picker{margin:0}
+  .exam-select{background:#f1ebdb;border-color:#d9cdb3}
+  .exam-select button[aria-pressed=true]{background:#f5d48c;border-color:#e1bd6e;color:#493819}
+  .pass-result{font-size:1rem;font-weight:790;color:#704c28;margin:.15rem 0 .3rem}
+  .pass-result.has-passed{color:#205c43}
+  .pass-result span{font-weight:620;font-size:.85rem;color:#4f6454;margin-left:4px}
+}
+@media screen and (max-width:640px){
+  .atlas .hero .tier-picker{margin-top:10px}
+  .atlas .hero .tier-picker + .actions{margin-top:10px}
+  .group-select button{padding-inline:9px}
+}
+@media screen and (forced-colors:active){
+  .group-select button[aria-pressed=true]{background:Highlight;color:HighlightText;border-color:Highlight}
+}
+
 </style>
 </head>
 <body>
@@ -1371,6 +1406,13 @@ const topicsById = new Map();
 const questionsById = new Map();
 const storageKey = 'math-voyage-grade-5-2026-v1';
 let storageAvailable = true;
+const tiers = {
+  basic: {label:'基础练习', short:'基础', description:'直接用上课本的方法，练熟基本功。'},
+  advanced: {label:'提高练习', short:'提高', description:'多想一步，练习倒推、找规律和多条件推理。'}
+};
+const tierIds = Object.keys(tiers);
+const examKinds = ['full','retest'];
+const missionIds = ['blocks','market','motion','chance'];
 
 function q(stem, answer, options, explanation, visual = null) {
   return { stem, answer, options, explanation, visual };
@@ -1379,13 +1421,35 @@ function q(stem, answer, options, explanation, visual = null) {
 function topic(unitId, id, title, reviewText, items) {
   if (topicsById.has(id)) throw new Error('重复的知识点编号 ' + id);
   const questions = items.map((item, index) => {
-    const question = { ...item, id: id + '-' + (index + 1), topicId: id, unitId };
+    const question = { ...item, id: id + '-' + (index + 1), topicId: id, unitId, tier:'basic' };
     questionsById.set(question.id, question);
     return question;
   });
-  const entry = { id, unitId, title, reviewText, questions };
+  const entry = { id, unitId, title, reviewText, questions, advanced:[] };
   topics.push(entry);
   topicsById.set(id, entry);
+}
+
+function challenge(topicId, items) {
+  const entry = topicById(topicId);
+  if (!entry || entry.advanced.length) throw new Error('不能添加提高题 ' + topicId);
+  entry.advanced = items.map((item,index) => {
+    const question = {...item,id:topicId + '-advanced-' + (index + 1),topicId,unitId:entry.unitId,tier:'advanced'};
+    questionsById.set(question.id, question);
+    return question;
+  });
+}
+
+function topicQuestions(entry, tier = state.tier) {
+  return tier === 'advanced' ? entry.advanced : entry.questions;
+}
+
+function medalKey(id, tier = state.tier) {
+  return tier === 'advanced' ? id + '-advanced' : id;
+}
+
+function passMinimum(total) {
+  return Math.ceil(total * 2 / 3);
 }
 
 function unitTopics(unitId) {
@@ -1409,10 +1473,10 @@ function cleanResponses(value, ids, accept) {
   return Object.fromEntries(ids.filter((id) => accept(record[id])).map((id) => [id, record[id]]));
 }
 
-function restoreSession(value, kind) {
+function restoreSession(value, kind, tier) {
   if (!isRecord(value) || !Array.isArray(value.ids) || !value.ids.length) return null;
   const ids = [...new Set(value.ids)];
-  if (!ids.every((id) => questionById(id))) return null;
+  if (!ids.every((id) => questionById(id)?.tier === tier)) return null;
   if (kind === 'practice') {
     if (!ids.every((id) => questionById(id).unitId === value.unitId)) return null;
     return {
@@ -1434,7 +1498,16 @@ function restoreSession(value, kind) {
 }
 
 function loadState() {
-  const initial = { attempts: {}, mistakes: {}, practice: null, exam: null, missionMedals: {} };
+  const initial = {
+    attempts:{}, mistakes:{}, missionMedals:{}, passedUnits:{basic:{},advanced:{}}, tier:'basic', examKind:'full',
+    sessions:{basic:{practice:null,full:null,retest:null},advanced:{practice:null,full:null,retest:null}}
+  };
+  Object.defineProperties(initial, {
+    practice:{get() { return this.sessions[this.tier].practice; },
+      set(value) { this.sessions[this.tier].practice = value; }},
+    exam:{get() { return this.sessions[this.tier][this.examKind]; },
+      set(value) { this.sessions[this.tier][this.examKind] = value; }}
+  });
   let raw;
   try {
     raw = localStorage.getItem(storageKey);
@@ -1451,21 +1524,37 @@ function loadState() {
   }
   if (!isRecord(saved)) return initial;
   const ids = [...questionsById.keys()];
-  return {
-    attempts: cleanResponses(saved.attempts, ids, (item) =>
-      isRecord(item) && Number.isInteger(item.count) && item.count > 0 && typeof item.correct === 'boolean'
-    ),
-    mistakes: cleanResponses(saved.mistakes, ids, (item) =>
-      isRecord(item) && Number.isInteger(item.count) && item.count > 0 && typeof item.input === 'string'
-    ),
-    practice: restoreSession(saved.practice, 'practice'),
-    exam: restoreSession(saved.exam, 'exam'),
-    missionMedals: Object.fromEntries(
-      Object.entries(isRecord(saved.missionMedals) ? saved.missionMedals : {})
-        .filter(([id, earnedAt]) => ['blocks','market','motion','chance'].includes(id) &&
-          Number.isFinite(earnedAt) && earnedAt > 0)
-    )
-  };
+  initial.attempts = cleanResponses(saved.attempts, ids, (item) =>
+    isRecord(item) && Number.isInteger(item.count) && item.count > 0 && typeof item.correct === 'boolean'
+  );
+  initial.mistakes = cleanResponses(saved.mistakes, ids, (item) =>
+    isRecord(item) && Number.isInteger(item.count) && item.count > 0 && typeof item.input === 'string'
+  );
+  initial.tier = tierIds.includes(saved.tier) ? saved.tier : 'basic';
+  initial.examKind = examKinds.includes(saved.examKind) ? saved.examKind : saved.exam ? 'retest' : 'full';
+  for (const tier of tierIds) {
+    const prior = isRecord(saved.sessions?.[tier]) ? saved.sessions[tier] : {};
+    initial.sessions[tier] = {
+      practice:restoreSession(prior.practice ?? (tier === 'basic' ? saved.practice : null),'practice',tier),
+      full:restoreSession(prior.full,'exam',tier),
+      retest:restoreSession(prior.retest ?? (tier === 'basic' ? saved.exam : null),'exam',tier)
+    };
+    initial.passedUnits[tier] = Object.fromEntries(
+      Object.entries(isRecord(saved.passedUnits?.[tier]) ? saved.passedUnits[tier] : {})
+        .filter(([unitId,passed]) => passed === true && unitTopics(unitId).length > 0)
+    );
+    const latestPractice = initial.sessions[tier].practice;
+    if (latestPractice?.completed &&
+        Object.values(latestPractice.responses).filter((response) => response.correct).length >= passMinimum(latestPractice.ids.length)) {
+      initial.passedUnits[tier][latestPractice.unitId] = true;
+    }
+  }
+  const medalIds = tierIds.flatMap((tier) => missionIds.map((id) => medalKey(id,tier)));
+  initial.missionMedals = Object.fromEntries(
+    Object.entries(isRecord(saved.missionMedals) ? saved.missionMedals : {})
+      .filter(([id,earnedAt]) => medalIds.includes(id) && Number.isFinite(earnedAt) && earnedAt > 0)
+  );
+  return initial;
 }
 
 function saveState() {
@@ -1532,7 +1621,7 @@ function recordAnswer(question, input, mode = 'practice', persist = true) {
 
   if (correct) {
     const resolved = mode === 'retest' || mode === 'exam'
-      ? topicById(topicId).questions.map((item) => item.id)
+      ? topicQuestions(topicById(topicId), question.tier).map((item) => item.id)
       : [id];
     resolved.forEach((missedId) => {
       const mistake = state.mistakes[missedId];
@@ -1550,30 +1639,56 @@ function recordAnswer(question, input, mode = 'practice', persist = true) {
   return correct;
 }
 
-function topicProgress(topicId) {
-  const questions = topicById(topicId)?.questions || [];
+function topicProgress(topicId, tier = state.tier) {
+  const questions = topicQuestions(topicById(topicId),tier);
   const attempted = questions.some((item) => state.attempts[item.id]);
   const correct = questions.some((item) => state.attempts[item.id]?.correct)
     && !questions.some((item) => state.mistakes[item.id] && !state.mistakes[item.id].resolved);
   return { attempted, correct, total: questions.length };
 }
 
+function leastSeen(questions) {
+  return [...questions].sort((a,b) => {
+    const attemptA = state.attempts[a.id];
+    const attemptB = state.attempts[b.id];
+    return (attemptA?.count || 0) - (attemptB?.count || 0) || (attemptA?.at || 0) - (attemptB?.at || 0);
+  })[0];
+}
+
 function makePractice(unitId) {
-  return unitTopics(unitId).map(({ questions }) =>
-    questions.find((item) => !state.attempts[item.id]) ||
-    [...questions].sort((a, b) => state.attempts[a.id].at - state.attempts[b.id].at)[0]
-  );
+  return unitTopics(unitId).map((entry) => leastSeen(topicQuestions(entry)));
 }
 
 function makeRetest() {
-  return topics.flatMap(({ questions }) => {
-    const mistakes = questions.filter((item) => state.mistakes[item.id] && !state.mistakes[item.id].resolved);
+  return topics.flatMap((entry) => {
+    const items = topicQuestions(entry);
+    const mistakes = items.filter((item) => state.mistakes[item.id] && !state.mistakes[item.id].resolved);
     if (!mistakes.length) return [];
-    const fresh = questions.find((item) => !state.attempts[item.id]);
-    if (fresh) return [fresh];
-    const alternates = questions.filter((item) => !mistakes.includes(item));
-    const choices = alternates.length ? alternates : questions;
-    return [[...choices].sort((a, b) => state.attempts[a.id].at - state.attempts[b.id].at)[0]];
+    const alternates = items.filter((item) => !mistakes.includes(item));
+    return [leastSeen(alternates.length ? alternates : items)];
+  });
+}
+
+const advancedExamAnchors = new Set([
+  'observe-build','observe-height','multiply-laws','multiply-tiers','divide-repeat','divide-context',
+  'motion-turn','motion-pattern','letter-patterns','letter-equality','parallelogram','combined-area',
+  'tile-basics','tile-design','chance-size','dice-fairness','review-enumeration','review-trees-open'
+]);
+
+function makeFullExam() {
+  const unitIds = [...new Set(topics.map((entry) => entry.unitId))];
+  return unitIds.flatMap((id) => {
+    const choices = unitTopics(id).map((entry) => {
+      const items = topicQuestions(entry);
+      return {
+        question:leastSeen(items),
+        seen:items.reduce((sum,item) => sum + (state.attempts[item.id]?.count || 0),0),
+        latest:Math.max(...items.map((item) => state.attempts[item.id]?.at || 0)),
+        anchor:state.tier === 'advanced' && advancedExamAnchors.has(entry.id)
+      };
+    });
+    return choices.sort((a,b) => a.seen - b.seen || a.latest - b.latest || Number(b.anchor) - Number(a.anchor))
+      .slice(0,2).map(({question}) => question);
   });
 }
 
@@ -1852,13 +1967,257 @@ topic('review', 'review-trees-loop', '★数学广角·沿一圈摆放', '绕封
   q('用彩带围成一圈，每隔相同距离贴一朵花。已贴 12 朵花，两个相邻花朵之间的一小段叫一个间隔。一整圈有几个间隔？', '12', ['10', '11', '12', '13'], '最后一朵到第一朵之间也有一段，花朵数和间隔数相等。')
 ])
 
-const blocksLevels = [
+challenge('observe-direction', [
+  q('图中数字表示每处叠了几层，空格没有放。分别从前面、上面和左面看，哪个方向看到的正方形格数最多？', '前面', ['前面', '上面', '左面', '三个方向一样多'], '正面三列最高分别是 1、3、2 层，共 6 格。上面有 4 个位置。左面两排最高分别是 2、3 层，共 5 格。', {type:'grid', rows:[[1,0,2],[0,3,1]]}),
+  q('图中上方是后排，数字表示层数。往一摞积木的最上面加 1 块，要求从前、上、左三个方向看到的图都不变。可以加在哪里？', '前排左边', ['后排左边', '后排右边', '前排左边', '前排右边'], '四格原本都被占，关键看每列和每排的最高处。前排左边从 1 层变成 2 层，左列仍然最高 3 层，前排也仍最高 2 层。别处一加，就会让至少一个方向的最高处变高。', {type:'grid', rows:[[3,2],[1,2]]})
+]);
+
+challenge('observe-build', [
+  q('积木摆了前后两排，每排左右都摆。正面看左列高 3 层、右列高 2 层。后排最高 2 层，前排最高 3 层。共用了 7 块。哪种摆法符合？', '后排 1、2 层，前排 3、1 层', ['后排 1、2 层，前排 3、1 层', '后排 3、1 层，前排 1、2 层', '后排 2、2 层，前排 3、1 层', '后排 2、1 层，前排 1、3 层'], '3 层要放在前排左边，2 层要同时满足后排和右列。剩下两个位置各放 1 层，正好用 7 块。'),
+  q('4 个方格排成两排两列，每格都至少叠 1 块。正面看左列最高 2 层、右列最高 3 层，后排最高 3 层、前排最高 2 层。至少要用多少块？', '7', null, '3 层必须放在后排右边。把 2 层放在前排左边，可以同时满足左列和前排。其余两格各用 1 块，最少 3＋2＋1＋1＝7 块。')
+]);
+
+challenge('observe-height', [
+  q('图中数字表示每个位置叠了几层。想让上面看到的占位完全相同，又让每个占到的位置只剩 1 层，一共要拿走几块？', '4', null, '原来一共 2＋1＋1＋3＋2＝9 块。五个位置各留下 1 块，一共拿走 9－5＝4 块。', {type:'grid', rows:[[2,0,1],[1,3,2]]}),
+  q('图中上方是后排，“？”处的层数还没填。一共用了 12 块。从前面看，中间一列有几格高？', '4', null, '已知各处共用了 2＋1＋2＋3＝8 块，“？”处有 12－8＝4 块。中间一列从前到后分别有 2 层、4 层，正面看到 4 格高。', {type:'grid', rows:[[2,'?',1],[0,2,3]]})
+]);
+
+challenge('multiply-place', [
+  q('用 3、6、9 三个数字各一次，填在 0.□□×0.□ 的三个方框里。能得到的最大乘积是多少？', '0.567', null, '先固定一位小数里的数字，另外两位按从大到小填写。只要比较 0.96×0.3、0.93×0.6、0.63×0.9，三个积分别是 0.288、0.558、0.567。'),
+  q('已知 48×25＝1200。计算 0.48×0.025 时，哪一个结果和理由都正确？', '0.012，先点出 5 位小数，再去掉末尾的 0', ['0.012，先点出 5 位小数，再去掉末尾的 0', '0.12，两个乘数共 4 位小数', '0.0012，1200 的末尾 0 要先去掉', '0.012，两个乘数共 3 位小数'], '两个乘数分别有 2 位和 3 位小数，一共 5 位。1200 点成 0.01200，去掉小数末尾的 0 得 0.012。')
+]);
+
+challenge('multiply-scale', [
+  q('乙绳的长度是甲绳的 1.25 倍。丙绳的长度是乙绳的 0.8 倍。丙绳和甲绳相比，谁更长？', '两根一样长', ['甲绳更长', '两根一样长', '丙绳更长', '还需要知道甲绳的具体长度'], '从甲到丙先乘 1.25，再乘 0.8。1.25×0.8＝1，所以丙绳和甲绳一样长。'),
+  q('两个正数相乘，其中一个变成原来的 0.1 倍，另一个变成原来的 100 倍。积变成原来的多少倍？', '10', null, '一个缩小到十分之一，另一个扩大到 100 倍。积的变化可以合起来看，0.1×100＝10。')
+]);
+
+challenge('multiply-round', [
+  q('0.3×□ 的积保留一位小数是 1.8，□ 必须是一位小数。这样的数一共有几个？', '3', null, '先由 0.3×6＝1.8 找到 6.0，再往两边试。5.9 和 6.1 得到 1.77 和 1.83，也都符合。5.8 或更小的数，积最多 1.74。6.2 或更大的数，积至少 1.86。因此有 3 个。'),
+  q('两段彩带分别长 2.49 米和 2.51 米。把两个长度分别乘 1.6，再把结果保留一位小数，都是 4.0 米。这说明什么？', '第二段的准确结果更长，但近似数相同', ['两段的准确结果也相等', '第二段的准确结果更长，但近似数相同', '第一段的准确结果更长，但近似数相同', '只要近似数相同，就无法比较两个准确结果'], '乘同一个正数时，2.51×1.6 比 2.49×1.6 大。准确结果是 4.016 和 3.984，按一位小数四舍五入都写作 4.0。')
+]);
+
+challenge('multiply-laws', [
+  q('用乘法分配律简算 2.4×101－1.4×99，结果是多少？', '103.8', null, '把 101 写成 100＋1，99 写成 100－1。原式就等于 (2.4－1.4)×100＋2.4＋1.4＝103.8。注意减去 1.4×99 时，它少乘的那一份要加回来。'),
+  q('把 0.32 拆成两个小数相乘，让拆出的两个数分别和 1.25、2.5 相乘时都直接得到 1。应该怎样拆？', '0.8×0.4', ['0.8×0.4', '0.8×0.04', '0.04×8', '3.2×0.1'], '1.25 和 0.8 相乘是 1，2.5 和 0.4 相乘也是 1。0.8×0.4 正好是 0.32。')
+]);
+
+challenge('multiply-estimate', [
+  q('带 46 元买 4 本每本 8.18 元的练习册和 3 支每支 3.95 元的笔。哪种估算可以确定钱够用？', '练习册按 8.2 元、笔按 4 元估', ['练习册按 8 元、笔按 3 元估', '练习册按 8.2 元、笔按 4 元估', '练习册按 9 元、笔按 4 元估', '只估练习册，4 本约 32 元'], '两种东西都稍往大估，8.2×4＋4×3＝44.8 元，还不到 46 元，所以实际钱一定够。'),
+  q('买 6 包每包 8.96 元的谷物和 3 瓶每瓶 7.85 元的牛奶，只带了 75 元。哪种估算能确定钱不够？', '按 8.9 元和 7.8 元估，合计 76.8 元', ['按 9 元和 8 元估，合计 78 元', '按 8 元和 7 元估，合计 69 元', '按 8.9 元和 7.8 元估，合计 76.8 元', '只估 6 包谷物，大约 54 元'], '每件都往小估，低一些的合计 8.9×6＋7.8×3＝76.8 元仍超过 75 元，实际价钱只会更高。')
+]);
+
+challenge('multiply-tiers', [
+  q('出租车前 3 千米收费 11 元，超出部分每千米 2.4 元，不满 1 千米按 1 千米算。行驶 6.2 千米比行驶 6 千米多付多少元？', '2.4', null, '超出起步距离的部分分别是 3.2 千米和 3 千米，计费时分别算 4 千米和 3 千米。两者只差一个计费单位，所以多付 2.4 元。'),
+  q('送货前 2 千米收 6 元，超过的部分每千米收 1.5 元，不足 1 千米按 1 千米。一次送货共收 12 元。哪一个选项恰好包含所有可能的实际距离？', '超过 5 千米，最多 6 千米', ['超过 4 千米，最多 5 千米', '超过 5 千米，最多 6 千米', '正好 6 千米', '超过 6 千米，最多 7 千米'], '超出部分收费 12－6＝6 元，按 6÷1.5＝4 千米计费。实际超出的距离大于 3 千米，最多 4 千米，再加上起步的 2 千米。')
+]);
+
+challenge('divide-integer', [
+  q('货架上有 4 袋甲果干和 2 袋乙果干，同一种的每袋一样重。每袋甲比每袋乙重 0.3 千克，总重 6.6 千克。每袋乙重多少千克？', '0.9', null, '先从 4 袋甲中各去掉 0.3 千克，六袋就一样重了，总重是 6.6－0.3×4＝5.4 千克。每袋乙重 5.4÷6＝0.9 千克。'),
+  q('算 4.14÷6 时，小林说商是 0.069。用乘法验算，哪条说法正确？', '0.069×6＝0.414，商只有正确值的十分之一，应是 0.69', ['0.069×6＝4.14，原来就正确', '0.069×6＝0.414，商只有正确值的十分之一，应是 0.69', '0.069×6＝0.414，商应改为 6.9', '0.069×6＝41.4，商应改为 0.0069'], '商乘回除数应得到 4.14。0.069×6 只得到 0.414，扩大到原来的 10 倍才是 4.14。')
+]);
+
+challenge('divide-repeat', [
+  q('小数 1.2373737… 中，小数点后先写 2，再把 37 一直重复。小数点后第 20 位是什么数字？', '3', null, '先去掉最前面那个 2，第 20 位就是重复部分里的第 19 位。37 每两位一组，单数位置是 3。'),
+  q('0.121212…（12 重复）和 0.112112…（112 重复）的小数点后第 50 位，两个数字相加得多少？', '3', null, '第一个小数每 2 位重复，偶数位置是 2。第二个每 3 位重复，50＝3×16＋2，所以第 50 位是循环节的第 2 位 1。两个数字相加得 3。')
+]);
+
+challenge('divide-calculator', [
+  q('计算器显示 2÷37＝0.054054…，4÷37＝0.108108…，6÷37＝0.162162…。按这个规律，10÷37 的循环节是什么？', '270', ['216', '270', '324', '027'], '被除数每加 2，循环节表示的数增加 54，接下来是 216、270。可以用计算器检验 10÷37。'),
+  q('算出 11÷111＝0.099099…，22÷111＝0.198198…，33÷111＝0.297297…。哪个算式能得到循环节 495？', '55÷111', ['44÷111', '49.5÷111', '55÷111', '66÷111'], '循环节依次是 099、198、297、396、495，每次增加 99。因此 495 是第 5 个，对应 55÷111。')
+]);
+
+challenge('divide-round', [
+  q('8.68÷6，要把商保留一位小数。小林先写成 1.45，再四舍五入成 1.5。该怎样判断？', '应直接看 1.4466… 的百分位，结果是 1.4', ['应直接看 1.4466… 的百分位，结果是 1.4', '分两次舍入更准确，结果是 1.5', '应看千分位 6，结果是 1.5', '1.4 和 1.5 都符合保留一位小数的要求'], '商是 1.4466…。保留十分位只看相邻的百分位 4，结果应为 1.4。先取两位会把百分位改成 5。'),
+  q('一辆车用 2.4 小时走了 82.5 千米。平均每小时走多少千米？结果保留两位小数。', '34.38', null, '82.5÷2.4＝34.375。保留到百分位，千分位是 5，所以结果是 34.38。')
+]);
+
+challenge('divide-decimal', [
+  q('一板橡皮泥重 0.726 千克。每件作品要用 0.006 千克，最多能做多少件？', '121', null, '0.726÷0.006。被除数和除数一起扩大到 1000 倍，变成 726÷6＝121。'),
+  q('小林做一道小数除法时，除数 0.25 抄对了，却把被除数的小数点向左错移了一位，算出的商是 7.2。原来的被除数是多少？', '18', null, '先用 7.2×0.25＝1.8，求出抄错的被除数。1.8 是原数的小数点左移一位得到的，再向右移回一位就是 18。')
+]);
+
+challenge('divide-compare', [
+  q('不必算出准确结果，下面哪个大小关系正确？', '4.8÷0.96 ＞ 4.8 ＞ 4.8×0.96', ['4.8×0.96 ＞ 4.8 ＞ 4.8÷0.96', '4.8÷0.96 ＞ 4.8 ＞ 4.8×0.96', '4.8 ＞ 4.8÷0.96 ＞ 4.8×0.96', '4.8÷0.96 ＝ 4.8×0.96'], '0.96 小于 1。4.8 除以它会变大，乘它会变小，所以 4.8 在两者之间。'),
+  q('不做竖式。用 4.86 米丝带剪长 0.52 米的小段。4.86÷0.52 的商在哪两个整数之间？', '9 和 10 之间', ['8 和 9 之间', '9 和 10 之间', '10 和 11 之间', '11 和 12 之间'], '9 段用 0.52×9＝4.68 米，不到 4.86 米。10 段需要 5.2 米，超过 4.86 米。')
+]);
+
+challenge('divide-context', [
+  q('有 16.5 升果汁，先留出 2.1 升。剩下的用每瓶最多装 0.65 升的空瓶全部装完。每盒最多装 6 瓶，用盒子把装了果汁的瓶子全部运走，至少需要几个盒子？', '4', null, '先算剩下 14.4 升。22 瓶最多装 14.3 升，需加一瓶，一共 23 瓶。3 盒装 18 瓶，4 盒最多装 24 瓶，因此至少要 4 盒。'),
+  q('学生有 11.8 米纸带，每面旗要用 0.45 米。最多能做多少面完整的旗？做完还剩多少米？', '26 面，还剩 0.1 米', ['26 面，还剩 0.1 米', '27 面，还剩 0.1 米', '25 面，还剩 0.55 米', '26 面，还剩 0.45 米'], '26×0.45＝11.7 米，还剩 0.1 米。剩下的不到 0.45 米，因此不能再做一面。')
+]);
+
+challenge('motion-symmetry', [
+  q('中间标“轴”的一列是竖直对称轴。从上往下数行，从左往右数列。A 和 B 的对应点分别在哪？', 'A′ 在第 1 行第 6 列，B′ 在第 3 行第 5 列', ['A′ 在第 1 行第 5 列，B′ 在第 3 行第 6 列', 'A′ 在第 1 行第 6 列，B′ 在第 3 行第 5 列', 'A′ 在第 3 行第 6 列，B′ 在第 1 行第 5 列', 'A′ 在第 1 行第 7 列，B′ 在第 3 行第 6 列'], '竖直轴左右翻折。A 在第 2 列，离第 4 列的轴两格，对应第 6 列。B 离轴一格，对应第 5 列，两点各自仍在原来那一行。', {type:'grid', rows:[[0,'A',0,'轴',0,0,0],[0,0,0,'轴',0,0,0],[0,0,'B','轴',0,0,0]]}),
+  q('方格图从左向右数列，有两条竖直镜轴，分别穿过第 4 列和第 7 列。点 A 在第 2 列。先把 A 沿第 4 列的轴映过去，再把得到的点沿第 7 列的轴映过去。最后得到的点在第几列？', '8', null, '第一次从第 4 列左侧两格映到右侧两格，到第 6 列。第 6 列在第 7 列左侧一格，第二次映到右侧一格，就是第 8 列。')
+]);
+
+challenge('motion-shift', [
+  q('方格纸上的一个长方形占 4 列、3 行。先把它向右平移 2 格，再向上平移 1 格。最后的长方形与原来有几格重合？', '4', null, '右移 2 格后，横向还重合 4－2＝2 列。上移 1 格后，竖向还重合 3－1＝2 行。所以重合部分有 2×2＝4 格。'),
+  q('一幅图平移后，点 A 的新位置比原来右移 4 格、下移 1 格。小云画点 B 的新位置时，做成了右移 3 格、下移 1 格。B 的新位置还要怎样改？', '向右补移 1 格', ['向左补移 1 格', '向右补移 1 格', '向下补移 1 格', '绕 A 转 90°'], '整幅图上每个点的方向和移动距离要一样。B 的上下移动已经正确，右移还差 1 格。')
+]);
+
+challenge('motion-turn', [
+  q('点 P 在点 O 上方两格。先绕 O 顺时针转 90°，再绕 O 逆时针转 180°。P 最后在 O 的什么位置？', '正左方两格', ['正右方两格', '正左方两格', '正下方两格', '正上方两格'], '顺时针 90° 后，P 到 O 的右侧。再转 180°，就从右边到了左边。它始终离 O 两格。'),
+  q('点 A 在 O 的右方两格，点 B 在 O 的下方一格。两点一起绕 O 逆时针转 90°，转完后在哪里？', 'A 在 O 上方两格，B 在 O 右方一格', ['A 在 O 下方两格，B 在 O 左方一格', 'A 在 O 上方一格，B 在 O 右方两格', 'A 在 O 上方两格，B 在 O 右方一格', 'A 在 O 左方两格，B 在 O 上方一格'], '逆时针转 90°，右方转到上方，下方转到右方。每个点到 O 的格数保持不变。')
+]);
+
+challenge('motion-pattern', [
+  q('一排箭头的尾部从左向右每隔 2 格排一个，朝向依次是上、右、下、左、上。怎样从一个箭头得到右边紧挨着的下一个？', '绕自己的尾部顺时针转 90°，再把尾部向右移 2 格', ['保持朝向，只向右移 2 格', '绕自己的尾部逆时针转 90°，再向右移 2 格', '绕自己的尾部顺时针转 90°，再把尾部向右移 2 格', '绕自己的尾部转 180°，再向右移 2 格'], '下一支箭头的方向顺时针转了 90°，尾部位置又比上一支向右 2 格，所以两种运动都要做。'),
+  q('第 1 支箭头朝上。每画下一支，都把前一支的箭头绕尾部顺时针转 90°，再把尾部向右挪 2 格。第 14 支箭头的尾部比第 1 支向右几格，箭头朝哪？', '向右 26 格，朝右', ['向右 28 格，朝右', '向右 26 格，朝下', '向右 26 格，朝右', '向右 28 格，朝上'], '从第 1 支到第 14 支，变换了 13 次，向右挪 13×2＝26 格。转 4 次就回到原方向，13 次是 3 个整圈再转 1 次，所以朝右。')
+]);
+
+challenge('letter-meanings', [
+  q('书架上原来有 25 本书。先借出 a 本，又借出 7 本。哪一个数可以是 a？', '18', ['19', '8.5', '18', '−1'], 'a 得是整数，也不能小于 0。还要留出后来借的 7 本，所以 a 最大可以是 25−7＝18。'),
+  q('3 支小队原来人数一样，每队 n 人。后来总共有 6 人离开，还留下 18 人。n 是多少？', '8', null, '原来一共有 18＋6＝24 人。n 表示一支小队的人数，24÷3＝8（人）。')
+]);
+
+challenge('letter-writing', [
+  q('把 3×a×a−2×a 按照省略乘号的规则写，结果是什么？', '3a²−2a', ['9a²−2a', '3a²−2a', '3a−2a²', '3a²−2'], 'a×a 写成 a²，前面还要乘 3。2×a 写成 2a，减号保留。'),
+  q('把边长 a 厘米的正方形和两个长 a 厘米、宽 3 厘米的长方形拼在一起。纸片不重叠，总面积用哪个式子表示？', 'a²＋6a', ['a²＋3a', '2a²＋6a', 'a²＋6', 'a²＋6a'], '正方形的面积是 a²，每个长方形的面积是 3a。加起来得到 a²＋6a。')
+]);
+
+challenge('letter-substitute', [
+  q('一个空箱重 a 千克，每个苹果重 b 千克。一个箱子里装 12 个苹果。若 a＝0.8，b＝0.25，连箱共重多少千克？', '3.8', null, '连箱总质量是 a＋12b。苹果共重 12×0.25＝3 千克，加上空箱得到 3.8 千克。'),
+  q('彩带原来长 x 米，先剪去 2.4 米，再把余下的平均分成 3 段。x＝7.8 时，每段长多少米？', '1.8', null, '每段长度是 (x−2.4)÷3。代入 7.8 得到 (7.8−2.4)÷3＝5.4÷3＝1.8 米。')
+]);
+
+challenge('letter-formulas', [
+  q('同样的本子每本 a 元。上午卖了 18 本，下午卖了 22 本，之后有顾客退回 5 本并按原价退款。哪个式子能简写最后收到的钱？', '35a', ['45a', '40a−5', '35a', '18a＋17'], '按乘法分配律，18a＋22a−5a＝(18＋22−5)a＝35a。'),
+  q('一名骑手一直以 v 千米/时前进。他先骑了 t 小时，又骑了半小时。哪一个式子表示两段的总路程？', 'v(t＋0.5)', ['vt＋0.5', 'v(t＋0.5)', '(v＋0.5)t', 'v÷(t＋0.5)'], '先把两段的时间相加得到 t＋0.5。总路程等于速度乘总时间。')
+]);
+
+challenge('letter-equality', [
+  q('4x＋6＝30。如果先让两边同时减 6，再让两边同除以 4，x 是多少？', '6', null, '两边减 6 得 4x＝24，再同时除以 4，得到 x＝6。代回去是 4×6＋6＝30。'),
+  q('两个同样的袋子里各有同样多颗珠子，每袋另放进 5 颗后，一共有 34 颗。用 2(x＋5)＝34 表示，原来每袋有多少颗？', '12', null, '先把 34 平均分成两袋，每袋现在有 17 颗。每袋减去后来加的 5 颗，原来是 12 颗。')
+]);
+
+challenge('letter-patterns', [
+  q('用小棒排一串三角形。第一个用 3 根，每增加一个三角形，都和上一个共用一条边，只需再加 2 根。一共排 n 个，要多少根？', '2n＋1', ['2n＋1', '3n−1', '2n＋3', '3n'], '第一个用 3 根，剩下的 n−1 个各用 2 根。一共是 3＋2(n−1)＝2n＋1。'),
+  q('在每行 10 个数的百数表上，框出上、下两行，每行相邻的 3 个数。框内 6 个数的和是 120，右下角的数是多少？', '26', null, '设左上角是 a，六个数依次是 a、a＋1、a＋2、a＋10、a＋11、a＋12。它们的和是 6a＋36，所以 a＝14，右下角是 14＋12＝26。')
+]);
+
+challenge('shape-base-height', [
+  q('平行四边形的一条底是 6 厘米，对应的高是 8 厘米。改选 10 厘米的邻边作底，对应的高是多少厘米？', '4.8', null, '换底后面积仍是 6×8＝48 平方厘米。新底为 10 厘米，新高是 48÷10＝4.8 厘米。'),
+  q('求三角形 ABC 的面积。AB 长 7 厘米。从 C 向 AB 的延长线画垂线，垂足是 D，CD 长 4 厘米，AD 长 9 厘米。该用哪个算式？', '7×4÷2', ['9×4÷2', '7×9÷2', '7×4÷2', '7×4'], '选 AB 作底时，C 到 AB 所在直线的垂直距离 CD 就是高。用 7×4÷2 求面积。')
+]);
+
+challenge('parallelogram', [
+  q('平行四边形菜地原来有 54 平方米。沿底的方向把底加长 3 米，高不变，面积增加了 18 平方米。菜地原来的底长多少米？', '9', null, '增加的 18 平方米等于增加的底长 3 米乘原来的高，所以高是 18÷3＝6 米。原来的底长是 54÷6＝9 米。'),
+  q('一块平行四边形木板底 12 分米、高 8 分米。沿与底平行的直线把它切成两块平行四边形。上面一块的高是 3.5 分米，下面一块的面积是多少平方分米？', '54', null, '下面一块的高是 8−3.5＝4.5 分米。底仍是 12 分米，面积为 12×4.5＝54 平方分米。')
+]);
+
+challenge('hectares-area-units', [
+  q('一座公园占地 0.6 平方千米，其中水面占 8.5 公顷，广场占 15000 平方米，其余是绿地。绿地有多少公顷？', '50', null, '先统一成公顷。0.6 平方千米是 60 公顷，15000 平方米是 1.5 公顷。绿地有 60−8.5−1.5＝50 公顷。'),
+  q('试验田面积是 1.2 公顷，留出 2500 平方米修路，剩下的地每 900 平方米划成一块完整试验区。按面积计算，最多能划几块？', '10', null, '1.2 公顷是 12000 平方米，剩下 9500 平方米。10 块要 9000 平方米，11 块要 9900 平方米，所以最多划 10 块。')
+]);
+
+challenge('triangle-area', [
+  q('两块三角形木板的面积相等。第一块底 12 厘米、高 5 厘米，第二块的底是 8 厘米。第二块对应的高是多少厘米？', '7.5', null, '两块面积都是 12×5÷2＝30 平方厘米。第二块的高是 30×2÷8＝7.5 厘米。'),
+  q('在长 12 厘米、宽 7 厘米的长方形纸内，用整条 12 厘米的长边作底画三角形。第三个顶点放在哪里时，三角形面积最大？', '放在底的对面那条长边上', ['放在底边的中点', '放在长方形正中心', '放在底的对面那条长边上', '在纸内放哪里都一样'], '底长固定，高越大面积越大。顶点放在对面的长边上，高正好是 7 厘米，面积最大。')
+]);
+
+challenge('trapezoid-area', [
+  q('一个梯形菜地的面积是 45 平方米，高 5 米，下底是上底的 2 倍。下底长多少米？', '12', null, '两底相加是 45×2÷5＝18 米。上底占一份，下底占两份。每份是 18÷3＝6 米，下底是 12 米。'),
+  q('一块梯形标牌的上底是 7 厘米，下底是 15 厘米，面积是 44 平方厘米。如果上底加长 3 厘米，下底和高保持原来的长度，面积增加多少平方厘米？', '6', null, '原来的高是 44×2÷(7＋15)＝4 厘米。现在两底的和增加了 3 厘米，面积增加 3×4÷2＝6 平方厘米。')
+]);
+
+challenge('combined-area', [
+  q('从一张长 10.5 分米、宽 8 分米的长方形纸上剪下两个互不重叠的三角形。它们的底分别是 3.2 分米和 4.8 分米，高都是 2.5 分米。剩下多少平方分米？', '74', null, '两块三角形共占 (3.2＋4.8)×2.5÷2＝10 平方分米。原纸是 10.5×8＝84 平方分米，剩下 74 平方分米。'),
+  q('两块装饰纸分别是 12 厘米×8 厘米和 6 厘米×4 厘米的长方形。叠起来后共盖住 112 平方厘米。重叠部分是一个长方形，其中一边长 2 厘米。重叠部分的另一边长多少厘米？', '4', null, '分别计算两张纸的面积，相加得 12×8＋6×4＝120 平方厘米。这个和多算了一次重叠部分，所以重叠面积是 120−112＝8 平方厘米，另一边长 8÷2＝4 厘米。')
+]);
+
+challenge('irregular-area', [
+  q('一块叶片盖住 23 个整格。零碎格中，有 8 格盖住一半以上，还有 7 格盖住不到一半。按「盖住一半以上算整格」估算，每格 0.5 平方厘米。叶片面积约是多少平方厘米？', '15.5', null, '按给出的规则，算 23＋8＝31 格。每格 0.5 平方厘米，约是 31×0.5＝15.5 平方厘米。'),
+  q('在同一张方格纸上，叶片甲占满 24 格，还碰到 10 格没占满。叶片乙占满 37 格，还碰到 6 格没占满。哪一个结论最有把握？', '乙的面积比甲大', ['甲大约有 24 格，乙大约有 37 格，所以无法判断大小', '甲的面积比乙大', '甲和乙的面积一定相等', '乙的面积比甲大'], '哪怕把甲碰到的 10 个零碎格全部算满，也只有 34 格。乙已经占满 37 格，所以乙一定更大。')
+]);
+
+challenge('lattice-area', [
+  q('以一个小方格作面积单位。一个格点多边形面积为 9，内部有 4 个格点。边界上有多少个格点？', '12', null, '面积＝内部格点数＋边界格点数÷2−1。因此边界格点数的一半是 9−4＋1＝6，边界上有 12 个点。'),
+  q('方格纸上，甲图形内部有 2 个格点、边界上有 12 个格点。乙图形内部有 5 个格点、边界上有 8 个格点。两个图形的面积相差几个小方格？', '1', null, '甲的面积是 2＋12÷2−1＝7。乙的面积是 5＋8÷2−1＝8。相差 1 个小方格。')
+]);
+
+challenge('tile-basics', [
+  q('一块地面长 7 格、宽 5 格。地砖每块正好盖 2 格，允许旋转但不能切开。只用这种砖能把地面铺满吗？', '不能，35 格无法均分成每组 2 格', ['能，把砖转过来就够了', '不能，地面太窄', '能，只要至少有 18 块砖', '不能，35 格无法均分成每组 2 格'], '地面一共 7×5＝35 格。铺几块完整的砖，盖住的格数都是 2 的倍数，所以铺不满 35 格。'),
+  q('一张方格纸外框长 6 格、宽 4 格，剪掉一个角上的 2×2 方块。用每块盖 2 格的长方形纸片来密铺剩下的部分。全部横着摆，恰好要多少块？', '10', null, '靠近缺角的两行每行还剩 4 格，另外两行每行 6 格，都能用横着的纸片铺满。共剩 6×4−2×2＝20 格，需要 20÷2＝10 块。')
+]);
+
+challenge('tile-angles', [
+  q('一个拼接点已经放了两个 120° 的角。再用每个 60° 的角恰好把这个点围满一圈，应再放几个 60° 的角？', '2', null, '已有的角加起来是 240°。距离 360° 还差 120°，需要 120÷60＝2 个。'),
+  q('拼接点已经有一个正方形的 90° 角和一个等边三角形的 60° 角。下面哪一组角接进去，刚好围满一圈？', '一个 90° 角，两个 60° 角', ['三个 60° 角', '两个 90° 角', '一个 90° 角，两个 60° 角', '两个 90° 角，一个 60° 角'], '已经占了 150°，还需要 360°−150°＝210°。90°＋60°＋60° 正好是 210°。')
+]);
+
+challenge('tile-design', [
+  q('正方形样板右边剪下一个小台阶，水平平移到左边对应位置。还想在上边靠中间剪一个小缺口，使样板放大重复时上下也正好接上。上边剪下的纸片怎么移动？', '竖直平移到下边对应位置', ['水平平移到右边原来缺的位置', '竖直平移到下边对应位置', '翻面后放到下边任意位置', '绕样板中心转 90° 放到侧边'], '右边的缺口由另一块的左边凸起填补。用相同的办法把上下边配对，上边剪下的部分要竖直平移到下边。'),
+  q('两块一模一样的梯形砖，上底 3 厘米、下底 7 厘米、高 4 厘米。将其中一块旋转半周后，两块刚好沿一条腰拼成平行四边形。用这个拼好的图形作密铺重复单元，单元面积是多少平方厘米？', '40', null, '旋转保持面积。两块梯形拼成的平行四边形，底是 3＋7＝10 厘米，高是 4 厘米，面积是 40 平方厘米。')
+]);
+
+challenge('certainty', [
+  q('袋里只有 3 个红球和 2 个蓝球。连续摸出 4 个，每个摸出后都不放回。下面哪种情况一定发生？', '摸出的球里既有红球也有蓝球', ['摸出的球里既有红球也有蓝球', '第一个摸到的是红球', '恰好摸到 2 个红球', '最后一个摸到的是蓝球'], '红球最多 3 个，蓝球最多 2 个。光摸一种颜色都凑不满 4 个，所以两种颜色都一定出现。'),
+  q('盒中有 4 张星形卡和 2 张月形卡。先抽出 3 张，其中恰好 2 张是星形，抽出的都不放回。再从剩下的卡里抽两张，哪种情况不可能出现？', '两张都是月形', ['先抽到月形，再抽到星形', '两张都是星形', '先抽到星形，再抽到月形', '两张都是月形'], '先抽走了 2 张星形卡和 1 张月形卡。剩下 2 张星形卡和 1 张月形卡，抽不出两张月形卡。')
+]);
+
+challenge('chance-size', [
+  q('甲袋有 3 个红球和 3 个白球，乙袋有 4 个红球和 6 个白球。球摸起来相同，各从两袋随机摸一个，在哪袋摸到红球的可能性更大？', '甲袋', ['乙袋', '甲袋', '两袋一样大', '两袋都一定摸到红球'], '甲袋的红球正好占一半。乙袋虽然有 4 个红球，但总共 10 个，红球不到一半，所以甲袋的机会更大。'),
+  q('袋里原有 6 个红球和 4 个蓝球。先拿出 2 个红球，再放进 1 个蓝球。球的大小、手感一致，从现在的袋里随机摸一个，哪种颜色更容易摸到？', '蓝色', ['红色', '两种一样容易', '蓝色', '一定摸到蓝色'], '调整后还剩 4 个红球，有 5 个蓝球。每个球被摸到的机会相同，所以蓝球更容易被摸到。')
+]);
+
+challenge('chance-trials', [
+  q('袋中只有橙球和紫球。小禾和小岩用这同一个袋子独立做摸球试验，每次记录后放回并摇匀。小禾试 20 次摸到 16 次橙色，小岩试 100 次摸到 60 次橙色。合看两份记录，哪个说法正确？', '120 次中有 76 次橙色，橙球可能较多', ['共试 100 次，橙色出现 76 次', '120 次中有 76 次橙色，橙球可能较多', '两人结果不同，说明袋中的球被换了', '橙球恰好有 76 个'], '合计试了 20＋100＝120 次，橙色出现 16＋60＝76 次，另一种颜色出现 44 次。结果支持橙球可能较多的推测。'),
+  q('用同一个硬币，两组分别抛了 10 次和 60 次，看到正面分别是 4 次和 27 次。一名同学说「反面已经出现更多，下一次一定是正面」。哪句回应最合适？', '共 70 次，正面出现 31 次，但下一次两面都可能', ['正面共出现 27 次，下次一定是反面', '共 70 次，正面出现 31 次，但下一次两面都可能', '正面出现次数少，硬币一定坏了', '两组数据不同，不能把记录合并'], '合起来，4＋27＝31 次出正面，70−31＝39 次出反面。过去的次数不能确定下一次朝上的面。')
+]);
+
+challenge('dice-fairness', [
+  q('同时掷红、蓝两颗公平骰子。点数和为 3 或 4，甲赢。和为 6，乙赢。其他结果重掷。哪一个说法正确？', '公平，两人的获胜配对各有 5 种', ['甲更容易赢，因为甲有两个目标和', '乙更容易赢，因为 6 比 3 和 4 都大', '公平，两人的获胜配对各有 3 种', '公平，两人的获胜配对各有 5 种'], '和为 3 有 2 种配对，和为 4 有 3 种，甲共 5 种。和为 6 有 5 种，乙也是 5 种。'),
+  q('同时掷红、蓝两颗公平骰子。甲在点数和至少为 10 时获胜。乙该用哪个规则，才能和甲有相同的获胜机会？其他结果重掷。', '点数和最多为 4', ['点数和最多为 3', '点数和最多为 4', '点数和正好为 5', '点数和正好为 9'], '和为 10、11、12 各有 3、2、1 种配对，共 6 种。和为 2、3、4 各有 1、2、3 种，也共 6 种。')
+]);
+
+challenge('review-decimal-links', [
+  q('计算 (7.2−3.6)÷0.45＋2.5×0.8，得数是多少？', '10', null, '括号先算，7.2−3.6＝3.6。3.6÷0.45＝8，2.5×0.8＝2，最后相加得 10。'),
+  q('计算 0.84÷0.07×0.25＋0.25×8，得数是多少？', '5', null, '先算 0.84÷0.07＝12。两个乘法都乘 0.25，可以合写成 0.25×(12＋8)＝5。')
+]);
+
+challenge('review-quantities', [
+  q('有 4 壶果汁，每壶 3.75 升，先倒出 3.6 升招待客人。其余用 0.6 升的瓶子分装，一共能装满多少瓶？', '19', null, '原来共 4×3.75＝15 升，剩下 15−3.6＝11.4 升。每瓶 0.6 升，能装 11.4÷0.6＝19 瓶。'),
+  q('班级买 18 本同样的本子。单买每本 3.2 元，5 本装一包只要 14.5 元。用完整的包买够能买的本数，余下的单买。比 18 本全单买节省多少元？', '4.5', null, '可以买 3 包再单买 3 本。每包比单买 5 本省 5×3.2−14.5＝1.5 元，3 包共省 4.5 元。')
+]);
+
+challenge('review-geometry-links', [
+  q('两个相同的格子积木组合体，每个组合体的俯视图如图，数字是各处叠的层数。把第一个组合体中最高的一摞全部取走，再加上另一个原样的组合体，两部分现在一共还有几块？', '11', null, '每个原来的组合体有 2＋3＋1＋1＝7 块。两个一共 14 块，拿走最高一摞的 3 块后剩 11 块。', {type:'grid', rows:[[2,3],[1,1]]}),
+  q('两张底都是 8 厘米、高都是 3 厘米的相同三角形纸片。旋转一张以后，两张纸拼成一个没有重叠的平行四边形。这个平行四边形的面积是多少平方厘米？', '24', null, '每张三角形纸片面积是 8×3÷2＝12 平方厘米。旋转保持面积，拼起来一共有 24 平方厘米。')
+]);
+
+challenge('review-enumeration', [
+  q('营地有米饭、面条、馒头 3 种主食，以及鱼、豆腐、青菜 3 种配菜。各选一种，但馒头不能配鱼。共有多少种搭配？', '8', null, '先按每种主食都能配 3 种来数，共 9 种。去掉「馒头配鱼」这一种，剩 8 种。'),
+  q('从 0、1、2、5 中取两个不同的数字组成两位数，个位只能写 0 或 5。能组成多少个不同的两位数？', '5', null, '个位只能是 0 或 5。个位为 0，十位有 1、2、5 三种。个位为 5，十位不能取 0，也不能再取 5，只剩 1、2 两种。合起来有 5 个。')
+]);
+
+challenge('review-trees-open', [
+  q('一条直路原来每隔 6 米种一棵树，改成每隔 4 米种一棵。两次都种到两端，间隔恰好排满。改种后比原来多 4 棵，这条路长多少米？', '48', null, '路长既能分成 6 米一段，也能分成 4 米一段，所以可以分成若干个 12 米。每 12 米由 2 段变成 3 段，多 1 段。两种种法都比各自的段数多 1 棵，棵数多 4 就是段数多 4，所以路长是 12×4＝48 米。'),
+  q('在一条直路的一端放路灯，另一端不放，每隔 4 米放一盏。刚好从起点分成等长的若干段，一共放了 6 盏。这条路长多少米？', '24', null, '只放一端时，灯的盏数等于间隔数，有 6 个间隔。每段长 4 米，整条路长 24 米。')
+]);
+
+challenge('review-trees-loop', [
+  q('围绕周长 48 米的圆形花坛，每隔 6 米有一面旗。现在在每两面相邻的旗之间正中添一面旗。添完后一共有多少面旗？', '16', null, '原来有 48÷6＝8 段，围成一圈也有 8 面旗。每段添一面，共添 8 面，总共 16 面。'),
+  q('沿边长 15 米的正方形场地走一圈，从一个角开始每隔 3 米摆一个锥桶。摆好后，老师拿走了四个角上的锥桶。还剩多少个？', '16', null, '场地的周长是 15×4＝60 米，绕一圈摆了 60÷3＝20 个。15 能被 3 整除，四个角都摆到了，拿走 4 个还剩 16 个。')
+]);
+
+const blocksBasicLevels = [
   {title:'辨认空地', heights:[0,1,2,1], hint:'先看俯视图，把有颜色的格子各放一块。再去找从正面能看到两层的那一列。'},
   {title:'找到最高塔', heights:[2,3,0,1], hint:'从正面看，右边一列有三层。从左面看，前排只有一层。三层的积木会在哪一排？'},
   {title:'同图不同搭', heights:[1,3,3,1], hint:'每一排和每一列都要能看到三层。试着把两摞三层的积木放在斜对角，再算还剩几块。'}
 ];
+const blocksAdvancedLevels = [
+  {title:'前后排的线索', heights:[1,3,3,2], frontBackGap:1, task:'让三张图和积木总数都符合要求。前排要比后排多用 1 块。', hint:'用总数 9 和相差 1 推算，前排用 5 块，后排用 4 块。再看哪几处必须搭到三层。'},
+  {title:'最少要用几块', heights:[1,2,3,1], countRule:'min', task:'搭出符合三张图的模型，尽量少用积木。', hint:'从正面和左面找出必须有 3 层、2 层的位置。其余从上面看有积木的格子，试着只放一块。'},
+  {title:'最多能用几块', heights:[2,3,2,2], countRule:'max', task:'搭出符合三张图的模型，尽量多用积木。', hint:'每一格的层数既不能超过正面对应列的高度，也不能超过左面对应排的高度。取两个上限中较小的那个。'}
+];
 const blocksCellNames = ['后排左格','后排右格','前排左格','前排右格'];
-const blocksState = {index:0, heights:[0,0,0,0], feedback:null, hint:false, recent:null, done:false};
+const freshBlocksState = () => ({index:0, heights:[0,0,0,0], feedback:null, hint:false, recent:null, done:false});
+const blocksStates = {basic:freshBlocksState(), advanced:freshBlocksState()};
+let blocksTier = 'basic';
+let blocksLevels = blocksBasicLevels;
+let blocksState = blocksStates.basic;
 
 function blocksViews(heights) {
   const [backLeft, backRight, frontLeft, frontRight] = heights;
@@ -1925,13 +2284,12 @@ function blocksCubeScene(heights, recent) {
   </div>`;
 }
 
+function labelForPassed() {
+  return blocksTier === 'advanced' ? '模型符合全部要求！' : '三张图和积木数都符合！';
+}
+
 function blocksRestart() {
-  blocksState.index = 0;
-  blocksState.heights = [0,0,0,0];
-  blocksState.feedback = null;
-  blocksState.hint = false;
-  blocksState.recent = null;
-  blocksState.done = false;
+  blocksState = blocksStates[blocksTier] = freshBlocksState();
 }
 
 function blocksButton(action, text, primary = false) {
@@ -1946,12 +2304,15 @@ const blocksMission = {
   intro:'看三张图，搭出侦察员要求的积木模型。',
   icon:'▦',
 
-  render() {
+  render(progress = {}) {
+    blocksTier = progress.tier === 'advanced' ? 'advanced' : 'basic';
+    blocksLevels = blocksTier === 'advanced' ? blocksAdvancedLevels : blocksBasicLevels;
+    blocksState = blocksStates[blocksTier];
     if (blocksState.done) {
       return `<div class="blocks-mission blocks-finale">
         <div class="blocks-celebration">${blocksCubeScene(blocksState.heights, null)}</div>
         <h2>三份模型都通过验收</h2>
-        <p>最后一关还有另一种摆法。你能把三层的两摞换到另一条对角线上，再用三张图检查吗？</p>
+        <p>${blocksTier === 'advanced' ? '每一格都搭到两个方向允许的较小上限，最多能用 9 块。也可以用同样的方法检验别的模型。' : '最后一关还有另一种摆法。你能把三层的两摞换到另一条对角线上，再用三张图检查吗？'}</p>
         <div class="blocks-actions">${blocksButton('replay','重玩积木任务',true)}</div>
       </div>`;
     }
@@ -1964,15 +2325,16 @@ const blocksMission = {
     const diffs = feedback?.diffs || [];
     const tiles = heights.map((height, cell) =>
       `<button type="button" class="blocks-tile${height > 0 ? ' blocks-tile-full' : ''}" data-move="stack" data-cell="${cell}" aria-label="${blocksCellNames[cell]}，${height} 层，点按切换层数"${passed ? ' disabled' : ''}>${height}</button>`).join('');
-    const label = passed ? '三张图和积木数都符合！' : feedback?.message;
+    const label = passed ? labelForPassed() : feedback?.message;
     return `<div class="blocks-mission">
       <div class="blocks-heading">
         <div>
           <p class="blocks-step">第 ${index + 1} 关 / ${blocksLevels.length} 关</p>
           <h2>${level.title}</h2>
         </div>
-        <p class="blocks-budget${diffs.includes('total') ? ' blocks-budget-revisit' : ''}">已用 <strong>${current.total}</strong> / ${goal.total} 块</p>
+        <p class="blocks-budget${diffs.includes('total') ? ' blocks-budget-revisit' : ''}">已用 <strong>${current.total}</strong>${level.countRule ? '' : ' / ' + goal.total} 块</p>
       </div>
+      ${level.task ? `<p>${level.task}</p>` : ''}
       <div class="blocks-workbench">
         <div class="blocks-preview">${blocksCubeScene(heights, recent)}</div>
         <div class="blocks-builder">
@@ -2037,17 +2399,24 @@ const blocksMission = {
       blocksState.hint = !blocksState.hint;
       refreshMission({focus:'[data-move="hint"]', announce:blocksState.hint ? blocksLevels[blocksState.index].hint : '提示已收起。'});
     } else if (action === 'check') {
-      const goal = blocksViews(blocksLevels[blocksState.index].heights);
-      const current = blocksViews(blocksState.heights);
+      const level = blocksLevels[blocksState.index];
+      const goal = blocksViews(level.heights);
+      const heights = blocksState.heights;
+      const current = blocksViews(heights);
       const diffs = ['top','front','side'].filter(kind => !blocksEqual(goal[kind], current[kind]));
       if (goal.total !== current.total) diffs.push('total');
+      const frontBackGap = heights[2] + heights[3] - heights[0] - heights[1];
+      if (level.frontBackGap !== undefined && frontBackGap !== level.frontBackGap) diffs.push('gap');
       const passed = diffs.length === 0;
       const message = diffs.includes('top') ? '先对一对俯视图。哪些位置需要有积木，哪些位置要空着？'
         : diffs.includes('front') ? '看看正面图。每一列的最高一摞要和目标一样高。'
           : diffs.includes('side') ? '看看左面图。前排和后排最高的积木要和目标一样高。'
-            : '三个方向已经对上了。再检查用掉的积木数。';
+            : diffs.includes('total') && level.countRule === 'min' ? '三个方向已经对上了。试着从不影响任何一张图的格子里拿走积木。'
+              : diffs.includes('total') && level.countRule === 'max' ? '三个方向已经对上了。看看哪里还可以加一块而不改变任何一张图。'
+                : diffs.includes('total') ? '三个方向已经对上了。再检查用掉的积木数。'
+                  : '前排减去后排应该等于 1。分开数一数两排各用了多少块。';
       blocksState.feedback = {diffs, passed, message};
-      refreshMission({focus:passed ? '[data-move="next"]' : '[data-move="check"]', announce:passed ? '三张图和积木数都符合！' : message});
+      refreshMission({focus:passed ? '[data-move="next"]' : '[data-move="check"]', announce:passed ? labelForPassed() : message});
     }
   }
 };
@@ -2061,7 +2430,7 @@ const marketMission = (() => {
     fruit:{name:'苹果', mark:'🍎', price:180, unit:'个', tone:'peach'}
   };
 
-  const levels = [
+  const basicLevels = [
     {
       name:'为三个人买补给',
       description:'队长给你 16 元。买 3 包星星饼干、2 瓶山泉水，把补给交给队伍。',
@@ -2087,7 +2456,7 @@ const marketMission = (() => {
       description:'买 5 件补给，至少选两种。总价要刚好 15.30 元，因为剩下的 0.70 元要买一张地图。',
       budget:1600,
       items:['fruit','water','cracker','berry'],
-      hint:'先搭一个 5 件的篮子。贵了就把一件换成便宜的，便宜了就反过来，边换边看小票。',
+      hint:'试着先装 3 瓶水，要花 7.50 元。还要买两件，看看货架上哪两件合起来刚好是 7.80 元。',
       success:'你凑出了 15.30 元。16.00 − 15.30 ＝ 0.70（元），地图钱也留够了。',
       check:(basket,total) => {
         const items = Object.values(basket);
@@ -2100,6 +2469,53 @@ const marketMission = (() => {
     }
   ];
 
+  const advancedLevels = [
+    {
+      name:'给探险队挑两种点心',
+      description:'有 19 元，先留 1.50 元坐船。要买 2 瓶水，两种点心都要买。剩下的钱最多能买几份点心？',
+      budget:1900,
+      items:['water','cracker','berry'],
+      hint:'先扣掉船费和两瓶水的钱，用剩下的 12.50 元来买点心。点心都要有，想买更多就让便宜的占多数。',
+      success:'扣掉船费和水，还能花 12.50 元。三份点心可以买到。四份就算按最便宜的搭配，也要 3.60×3＋4.20＝15.00 元。',
+      check:(basket,total) => {
+        if (basket.water !== 2 || !basket.cracker || !basket.berry) return '清单上有两瓶水，而且饼干和浆果杯都要买。';
+        if (total > 1750) return '给船票留 1.50 元以后，补给最多能花 17.50 元。';
+        return basket.cracker + basket.berry === 3 ? '' : '钱还能多买一份点心。试试调换两种点心的数量。';
+      }
+    },
+    {
+      name:'铅笔最多买几支',
+      description:'你有 18 元，要买 2 个苹果，还要留出至少 1.30 元做公交。在这个条件下，最多能买几支 2.35 元的绘图铅笔？',
+      budget:1800,
+      items:['fruit','pencil'],
+      hint:'从 18 元里减去公交费、两个苹果的钱，再用剩下的钱除以 2.35 元。铅笔必须整支购买。',
+      success:'扣掉 1.30 元和苹果的 3.60 元，可花 13.10 元。5 支要 11.75 元，6 支要 14.10 元，所以最多买 5 支。',
+      check:(basket,total) => {
+        if (basket.fruit !== 2) return '先把两个苹果放进篮子。';
+        if (total > 1670) return '这个篮子给公交车留的钱不足 1.30 元。';
+        return basket.pencil === 5 ? '' : '还可以用能花的钱多买铅笔。试着再添一支。';
+      }
+    },
+    {
+      name:'留出地图钱',
+      description:'从 20 元中刚好留 1.90 元买地图。要买 6 件补给，其中至少 2 个苹果、1 杯浆果。怎么搭配？',
+      budget:2000,
+      items:['fruit','water','cracker','berry'],
+      hint:'补给费要刚好是 18.10 元。先放 2 个苹果和 1 杯浆果，剩下 3 件要凑成 10.30 元。',
+      success:'2 个苹果、1 瓶水、1 包饼干和 2 杯浆果一共 18.10 元。20.00 − 18.10＝1.90 元，刚好买地图。',
+      check:(basket,total) => {
+        if (Object.values(basket).reduce((sum,quantity) => sum + quantity,0) !== 6) return '队伍需要 6 件补给。先核对件数。';
+        if (basket.fruit < 2 || basket.berry < 1) return '篮子里至少要有两个苹果和一杯浆果。';
+        if (total > 1810) return '补给费太高，地图钱留少了。可以换一件便宜点的。';
+        if (total < 1810) return '补给费还没到 18.10 元。可以换一件贵一点的。';
+        return '';
+      }
+    }
+  ];
+
+  const tierStates = {};
+  let tier = 'basic';
+  let levels = basicLevels;
   let index = 0;
   let basket = {};
   let passed = false;
@@ -2160,7 +2576,15 @@ const marketMission = (() => {
     </aside>`;
   }
 
-  function render() {
+  function render(progress = {}) {
+    const selectedTier = progress.tier === 'advanced' ? 'advanced' : 'basic';
+    if (selectedTier !== tier) {
+      tierStates[tier] = {index, basket, passed, showingHint, message, lastTotal, updatedItem};
+      tier = selectedTier;
+      levels = tier === 'advanced' ? advancedLevels : basicLevels;
+      if (tierStates[tier]) ({index, basket, passed, showingHint, message, lastTotal, updatedItem} = tierStates[tier]);
+      else setLevel(0);
+    }
     const level = currentLevel();
     const amount = total();
     const receipt = renderReceipt(level, amount, lastTotal);
@@ -2260,7 +2684,7 @@ const motionMission = (() => {
   const width = 7;
   const height = 5;
   const deck = {x:3,y:2};
-  const stages = [
+  const basicStages = [
     {
       title:'拖船停靠', name:'平移',
       rules:'让蓝色货船整个平移，和绿色停靠格完全重合。',
@@ -2283,6 +2707,32 @@ const motionMission = (() => {
       prompt:'从原来的格子水平数到镜轴，再从镜轴向右数同样远。'
     }
   ];
+  const advancedStages = [
+    {
+      title:'最短路线靠岸', name:'平移',
+      rules:'把蓝色货船移到绿色停靠格，最多移动 4 次。想想先往哪个方向走，怎样避免走回头路。',
+      original:[[4,2],[5,2],[5,3],[6,3]], target:[[1,1],[2,1],[2,2],[3,2]], limit:4,
+      success:'目标在左边 3 格、上边 1 格。一共 4 步，每一步都朝目标靠近。',
+      prompt:'盯住同一个角，先算左右相差几格，再算上下相差几格。两段距离相加，就是最少的步数。'
+    },
+    {
+      title:'两次转向', name:'旋转',
+      rules:'让吊臂绕 O 对准绿色停靠格。每次可以转 90°，最多转两次。',
+      original:[[3,2],[3,1],[3,0],[4,0]], target:[[3,2],[3,3],[3,4],[2,4]], limit:2,
+      success:'同方向连续转两次 90°，一共转了 180°。相反地转两次，就回到原来的方向。',
+      prompt:'原来紧挨 O 上方的方格，目标在 O 下方。想想从上到下要转多少度。'
+    },
+    {
+      title:'补全复杂倒影', name:'轴对称',
+      rules:'观察三个不同形状的小片段。在虚线右侧点亮方格，补成完整的轴对称图形。',
+      original:[[0,0],[2,0],[1,1],[2,2],[0,3],[1,3],[2,4]], target:[[6,0],[4,0],[5,1],[4,2],[6,3],[5,3],[4,4]],
+      success:'每一格都在同一行，把它到对称轴的距离带到另一边。原图空着的位置，倒影也要空着。',
+      prompt:'找到最上面一行：左边两格之间有空位，右边相同的位置也空着。再用同样的方法处理下一行。'
+    }
+  ];
+  const tierStates = {};
+  let tier = 'basic';
+  let stages = basicStages;
   const directions = {
     'motion-up':{dx:0,dy:-1,name:'向上'},
     'motion-left':{dx:-1,dy:0,name:'向左'},
@@ -2297,6 +2747,7 @@ const motionMission = (() => {
   let lit = new Set();
   let solved = false;
   let complete = false;
+  let moves = 0;
 
   function resetStage() {
     x = 0;
@@ -2304,6 +2755,7 @@ const motionMission = (() => {
     angle = 0;
     lit = new Set();
     solved = false;
+    moves = 0;
   }
 
   function cellStyle(col,row) {
@@ -2356,11 +2808,28 @@ const motionMission = (() => {
     return `<button class="motion-control ${classes}" type="button" data-move="${action}">${glyph ? `<span aria-hidden="true">${glyph}</span>` : ''}${title}</button>`;
   }
 
-  function render() {
+  function render(progress = {}) {
+    const selectedTier = progress.tier === 'advanced' ? 'advanced' : 'basic';
+    if (selectedTier !== tier) {
+      tierStates[tier] = {stageIndex,x,y,angle,lit,solved,complete,moves};
+      tier = selectedTier;
+      stages = tier === 'advanced' ? advancedStages : basicStages;
+      if (tierStates[tier]) ({stageIndex,x,y,angle,lit,solved,complete,moves} = tierStates[tier]);
+      else {
+        stageIndex = 0;
+        complete = false;
+        resetStage();
+      }
+    }
     const stage = stages[stageIndex];
     const mirror = stageIndex === 2;
     const pivot = stageIndex === 1;
-    const boardLabel = mirror ? '中央虚线是对称轴。原图占第 2 行轴左侧第 3 格、第 3 行左侧第 2 和第 3 格、第 4 行左侧第 2 格。'
+    const listCells = (cells) => cells.map(([col,row]) =>
+      mirror ? `第 ${row + 1} 行轴左侧第 ${deck.x - col} 格` : `第 ${row + 1} 行第 ${col + 1} 列`
+    ).join('、');
+    const boardLabel = tier === 'advanced'
+      ? `七列五行方格图。${mirror ? '虚线是对称轴。' : pivot ? 'O 点在中央。' : ''}原图占${listCells(stage.original)}。${mirror ? '' : '目标占' + listCells(stage.target) + '。'}`
+      : mirror ? '中央虚线是对称轴。原图占第 2 行轴左侧第 3 格、第 3 行左侧第 2 和第 3 格、第 4 行左侧第 2 格。'
       : pivot ? 'O 点在中央。原图还占 O 上方一格以及那一格的右边。目标还占 O 左边一格以及那一格的上方。'
       : '七列五行方格图。货船起点的最上方一格在第 2 行第 1 列，目标最上方一格在第 3 行第 5 列。';
     const boardCells = Array.from({length:width * height}, (_,i) => {
@@ -2395,7 +2864,7 @@ const motionMission = (() => {
             <div class="motion-grid">${boardCells}</div>
             ${mirror ? '<span class="motion-axis" aria-hidden="true"></span>' : `<div class="motion-layer motion-target" aria-hidden="true">${tiles(stage.target)}</div>`}
             <div class="motion-layer motion-shape" aria-hidden="true" style="--motion-position:${transform(x,y,angle)}">${tiles(stage.original)}</div>
-            <div class="motion-layer motion-demo" aria-hidden="true">${tiles(mirror ? [[0,1],[6,1]] : stage.original)}</div>
+            <div class="motion-layer motion-demo" aria-hidden="true">${tiles(mirror ? [stage.original[0], stage.target[0]] : stage.original)}</div>
             ${pivot ? '<span class="motion-pivot" aria-hidden="true">O</span>' : ''}
           </div>
           <div class="motion-legend" aria-hidden="true">
@@ -2410,6 +2879,7 @@ const motionMission = (() => {
               ${command(complete ? 'motion-replay' : 'motion-next',complete ? '再玩一次' : stageIndex === stages.length - 1 ? '领取港口徽章' : '去下一关','', 'motion-primary')}`
             : `<p class="motion-tools-caption">${mirror ? '在图上操作' : pivot ? '选择转向' : '每次移动一格'}</p>
               ${stateControls}
+              ${stage.limit ? `<p class="motion-paint-tip" id="motion-limit">已用 ${moves} / ${stage.limit} 次</p>` : ''}
               <div class="motion-tool-links">
                 ${command('motion-demo','看动作演示','▷')}
                 ${command('motion-reset','重置本关','↺')}
@@ -2426,6 +2896,8 @@ const motionMission = (() => {
   }
 
   function setPosition(root) {
+    const limitLabel = root.querySelector('#motion-limit');
+    if (limitLabel) limitLabel.textContent = `已用 ${moves} / ${stages[stageIndex].limit} 次`;
     root.querySelector('.motion-demo').classList.remove('motion-simulating');
     root.querySelector('.motion-shape').style.setProperty('--motion-position',transform(x,y,angle));
   }
@@ -2485,6 +2957,11 @@ const motionMission = (() => {
       refreshMission({focus:'[data-move="motion-next"]',announce:'成功了。' + stages[stageIndex].success});
       return;
     }
+    const limit = stages[stageIndex].limit;
+    if (limit && moves >= limit && (directions[move] || turns[move])) {
+      status(root,'次数已用完。可以先检查目标，或者重置本关再试。');
+      return;
+    }
     if (stageIndex === 0 && directions[move]) {
       const {dx,dy,name} = directions[move];
       if (!insideBoard(translated(x + dx,y + dy))) {
@@ -2493,11 +2970,14 @@ const motionMission = (() => {
       }
       x += dx;
       y += dy;
+      moves++;
       setPosition(root);
-      status(root,`${name}平移 1 格。船原来最上方的格子到了第 ${2 + y} 行第 ${1 + x} 列。`);
+      const [firstCol,firstRow] = translated(x,y)[0];
+      status(root,`${name}平移 1 格。船原来最上方那排的最左格到了第 ${firstRow + 1} 行第 ${firstCol + 1} 列。`);
     } else if (stageIndex === 1 && turns[move]) {
       const amount = turns[move];
       angle += amount;
+      moves++;
       setPosition(root);
       const [col,row] = rotated()[1];
       const side = col < deck.x ? '左' : col > deck.x ? '右' : row < deck.y ? '上' : '下';
@@ -2526,7 +3006,28 @@ const motionMission = (() => {
 const chanceMission = (() => {
   const diceFaces = ['—','⚀','⚁','⚂','⚃','⚄','⚅'];
   const initial = () => ({stage:0,prediction:0,counts:Array(13).fill(0),dice:[0,0],previous:[0,0],rolls:0,rival:0,message:'',animate:false});
-  let data = initial();
+  const variants = {
+    basic:{
+      red:[2], blue:[7], winner:7,
+      raceHint:'想想配对。和为 2 只有 1＋1，和为 7 有 1＋6、2＋5 等好几种。再选一次。',
+      fairRed:[3], fairChoices:[5,6,7,11], match:11,
+      fairHint:'两种颜色的方格数不同，试一个能得到两格的和。',
+      conclusion:'和为 3 有 1＋2、2＋1 两种配对。和为 11 有 5＋6、6＋5 两种配对。两艘船前进的机会一样大。'
+    },
+    advanced:{
+      red:[5,9], blue:[7], winner:5,
+      raceHint:'和为 5 或 9 各有 4 种配对，合起来是 8 种。蓝船的和为 7 有 6 种。再数一数谁的机会更多。',
+      fairRed:[4,10], fairChoices:[5,6,7,8], match:7,
+      fairHint:'红船有两个和，要把它们的方格数加起来。再看看蓝船哪一个和能凑到同样多。',
+      conclusion:'和为 4、10 各有 3 种配对。红船一共有 6 种配对，和为 7 的蓝船也有 6 种。两条规则是公平的。'
+    }
+  };
+  const tierStates = {basic:initial(), advanced:initial()};
+  let tier = 'basic';
+  let data = tierStates.basic;
+  const laneCount = (sums) => sums.reduce((total,sum) => total + data.counts[sum],0);
+  const laneLabel = (sums) => sums.join(' 或 ');
+  const sumWays = (sum) => sum < 2 || sum > 12 ? 0 : 6 - Math.abs(7 - sum);
 
   function choice(value, text, picked, action) {
     return `<button type="button" class="btn chance-option" data-move="${action}" data-value="${value}" aria-pressed="${picked === value}">${text}</button>`;
@@ -2536,29 +3037,31 @@ const chanceMission = (() => {
     const max = Math.max(1, ...data.counts);
     return `<div class="chance-bars" aria-label="各个点数和的出现次数">${data.counts.slice(2).map((value,index) => {
       const sum = index + 2;
-      return `<div class="chance-bar ${sum === 2 || sum === 7 ? 'special' : ''}" aria-label="和为 ${sum} 出现 ${value} 次">
+      return `<div class="chance-bar ${[...variants[tier].red,...variants[tier].blue].includes(sum) ? 'special' : ''}" aria-label="和为 ${sum} 出现 ${value} 次">
         <b aria-hidden="true">${value}</b><i aria-hidden="true" style="--bar-height:${3 + 38 * value / max}px"></i>
         <span aria-hidden="true">${sum}</span></div>`;
     }).join('')}</div>`;
   }
 
   function lanes() {
-    const scale = Math.max(8,data.counts[2],data.counts[7]);
-    return `<div class="boat-lanes" aria-label="两艘船的前进格数">${[2,7].map((sum,index) =>
-      `<div class="boat-lane"><span>${index ? '蓝船' : '红船'} · ${sum}</span>
+    const {red,blue} = variants[tier];
+    const scale = Math.max(8,laneCount(red),laneCount(blue));
+    return `<div class="boat-lanes" aria-label="两艘船的前进格数">${[red,blue].map((sums,index) =>
+      `<div class="boat-lane"><span>${index ? '蓝船' : '红船'} · ${laneLabel(sums)}</span>
         <span class="boat-water" aria-hidden="true"><span class="boat-sail ${data.animate ? 'rolling' : ''}"
-          style="--start:${100 * data.previous[index] / scale}%;--end:${100 * data.counts[sum] / scale}%">${index ? '⛵' : '🚤'}</span></span>
-        <b>${data.counts[sum]} 格</b></div>`
+          style="--start:${100 * data.previous[index] / scale}%;--end:${100 * laneCount(sums) / scale}%">${index ? '⛵' : '🚤'}</span></span>
+        <b>${laneCount(sums)} 格</b></div>`
     ).join('')}</div>`;
   }
 
   function race() {
     const [a,b] = data.dice;
+    const {red,blue} = variants[tier];
     const rollText = data.rolls ? `最近一次 ${a} ＋ ${b} ＝ ${a+b}，共掷 ${data.rolls} 次。` : '先选一艘船，再掷骰子。';
     return `<div class="chance-panel">
       <p class="eyebrow">任务 1 / 2</p><h2>哪艘船更容易前进？</h2>
-      <p>每次掷两颗骰子。点数和是 2，红船前进一步。和是 7，蓝船前进一步。其他时候两艘船都停在原地。</p>
-      <div class="chance-choices" aria-label="选一艘更容易前进的船">${choice(2,'红船 · 和为 2',data.prediction,'chance-predict')}${choice(7,'蓝船 · 和为 7',data.prediction,'chance-predict')}</div>
+      <p>每次掷两颗骰子。点数和是 ${laneLabel(red)}，红船前进一步。和是 ${laneLabel(blue)}，蓝船前进一步。其他时候两艘船都停在原地。</p>
+      <div class="chance-choices" aria-label="选一艘更容易前进的船">${choice(red[0],'红船 · 和为 ' + laneLabel(red),data.prediction,'chance-predict')}${choice(blue[0],'蓝船 · 和为 ' + laneLabel(blue),data.prediction,'chance-predict')}</div>
       <div class="chance-dice" aria-hidden="true">
         <span class="chance-die ${data.animate ? 'rolling' : ''}">${diceFaces[a]}</span><span>＋</span>
         <span class="chance-die blue ${data.animate ? 'rolling' : ''}">${diceFaces[b]}</span>
@@ -2578,18 +3081,19 @@ const chanceMission = (() => {
 
   function fair() {
     const numbers = [1,2,3,4,5,6];
-    const baseCount = 2;
-    const rivalCount = numbers.filter((n) => data.rival - n >= 1 && data.rival - n <= 6).length;
+    const {fairRed,fairChoices} = variants[tier];
+    const baseCount = fairRed.reduce((total,sum) => total + sumWays(sum),0);
+    const rivalCount = sumWays(data.rival);
     return `<div class="chance-panel">
       <p class="eyebrow">任务 2 / 2</p><h2>给比赛设计一条公平的规则</h2>
-      <p>红船在和为 3 时前进。蓝船应该选哪个和？看方格里的配对数量，让两艘船有同样多的机会。</p>
-      <div class="chance-choices" aria-label="为蓝船选择点数和">${[5,6,7,11].map((n) => choice(n,'和为 '+n,data.rival,'chance-rival')).join('')}</div>
+      <p>红船在和为 ${laneLabel(fairRed)} 时前进。蓝船应该选哪个和？看方格里的配对数量，让两艘船有同样多的机会。</p>
+      <div class="chance-choices" aria-label="为蓝船选择点数和">${fairChoices.map((n) => choice(n,'和为 '+n,data.rival,'chance-rival')).join('')}</div>
       <table class="chance-board">
         <caption class="sr-only">两枚骰子的点数配对。行是第一颗骰子的点数，列是第二颗骰子的点数。</caption>
         <thead><tr><th scope="col">＋</th>${numbers.map((n) => `<th scope="col">${n}</th>`).join('')}</tr></thead>
         <tbody>${numbers.map((row) => `<tr><th scope="row">${row}</th>${numbers.map((col) => {
           const value = row + col;
-          return `<td class="${value === 3 ? 'base' : value === data.rival ? 'rival' : ''}">${value}</td>`;
+          return `<td class="${fairRed.includes(value) ? 'base' : value === data.rival ? 'rival' : ''}">${value}</td>`;
         }).join('')}</tr>`).join('')}</tbody>
       </table>
       <p class="chance-key">红船（橙格）有 ${baseCount} 种配对。${data.rival ? `蓝船（蓝格）有 ${rivalCount} 种配对。` : '选一个和，就能看到蓝船的配对。'}</p>
@@ -2598,15 +3102,18 @@ const chanceMission = (() => {
     </div>`;
   }
 
-  function render() {
+  function render(progress = {}) {
+    tier = progress.tier === 'advanced' ? 'advanced' : 'basic';
+    data = tierStates[tier];
     if (data.stage === 2) return `<div class="chance-mission"><div class="chance-panel"><h2>公平航线开通了！</h2>
-      <p>和为 3 有 1＋2、2＋1 两种配对。和为 11 有 5＋6、6＋5 两种配对。两艘船前进的机会一样大。</p>
+      <p>${variants[tier].conclusion}</p>
       <div class="chance-choices"><button type="button" class="btn" data-move="chance-replay">再玩一次</button></div></div></div>`;
     return `<div class="chance-mission">${data.stage === 0 ? race() : fair()}</div>`;
   }
 
   function action(actionName, button) {
     const value = Number(button.dataset.value);
+    const {red,blue,winner,raceHint,match,fairHint} = variants[tier];
     data.animate = false;
     switch (actionName) {
       case 'chance-predict':
@@ -2618,7 +3125,7 @@ const chanceMission = (() => {
         data.message = '';
         break;
       case 'chance-roll':
-        data.previous = [data.counts[2],data.counts[7]];
+        data.previous = [laneCount(red),laneCount(blue)];
         for (let roll=0; roll<value; roll++) {
           data.dice = [1 + Math.floor(Math.random()*6), 1 + Math.floor(Math.random()*6)];
           data.counts[data.dice[0] + data.dice[1]]++;
@@ -2629,13 +3136,13 @@ const chanceMission = (() => {
       case 'chance-check':
         if (data.stage === 0 && !data.prediction) data.message = '先选一艘船，做出你的猜想。';
         else if (data.stage === 0 && data.rolls < 10) data.message = '再试几次。可以点「连掷 20 次」。';
-        else if (data.stage === 0 && data.prediction !== 7) data.message = '想想配对。和为 2 只有 1＋1，和为 7 有 1＋6、2＋5 等好几种。再选一次。';
+        else if (data.stage === 0 && data.prediction !== winner) data.message = raceHint;
         else if (data.stage === 0) {
           data.stage = 1;
           data.message = '短短几次试验可能波动。看全所有配对，就能判断长期谁更容易前进。';
           refreshMission({focus:'.chance-option'});
           return;
-        } else if (data.rival !== 11) data.message = data.rival ? '两种颜色的方格数不同，试一个能得到两格的和。' : '先给蓝船选一个点数和。';
+        } else if (data.rival !== match) data.message = data.rival ? fairHint : '先给蓝船选一个点数和。';
         else {
           data.stage = 2;
           finishMission('chance');
@@ -2643,13 +3150,13 @@ const chanceMission = (() => {
         }
         break;
       case 'chance-replay':
-        data = initial();
+        data = tierStates[tier] = initial();
         refreshMission({focus:'.chance-option'});
         return;
       default: return;
     }
     const pick = value ? `[data-value="${value}"]` : '';
-    const announcement = actionName === 'chance-roll' ? `掷了 ${data.rolls} 次。蓝船走了 ${data.counts[7]} 格，红船走了 ${data.counts[2]} 格。` : '';
+    const announcement = actionName === 'chance-roll' ? `掷了 ${data.rolls} 次。蓝船走了 ${laneCount(blue)} 格，红船走了 ${laneCount(red)} 格。` : '';
     refreshMission({focus:`[data-move="${actionName}"]${pick}`,announce:announcement});
   }
 
@@ -2694,15 +3201,16 @@ function missionButton(label, mission, kind = '') {
 }
 
 function missionView() {
-  const medal = !!state.missionMedals[activeMission.id];
+  const medal = !!state.missionMedals[medalKey(activeMission.id)];
   return `<section class="page mission-layout">
     ${header(activeMission.title, activeMission.intro, '岛上任务')}
+    ${tierControl()}
     <div class="mission-backdrop" style="--mission-tint:${missionDecor[activeMission.id].tint}">
       <div class="mission-top">
         <span class="mission-icon">${routeMark(activeMission.id)}</span>
         <span id="mission-medal" class="mission-notice">${medal ? '✓ 探索徽章已获得' : '完成任务可获得一枚探索徽章'}</span>
       </div>
-      <div id="mission-body" tabindex="-1">${activeMission.render({earned:medal})}</div>
+      <div id="mission-body" tabindex="-1">${activeMission.render({earned:medal,tier:state.tier})}</div>
       <p id="mission-announce" class="sr-only" role="status"></p>
     </div>
     <div class="actions mission-next">
@@ -2716,16 +3224,16 @@ function refreshMission({focus,announce} = {}) {
   if (view !== 'mission' || !activeMission) return;
   const body = document.getElementById('mission-body');
   if (!body) return;
-  body.innerHTML = activeMission.render({earned:!!state.missionMedals[activeMission.id]});
+  body.innerHTML = activeMission.render({earned:!!state.missionMedals[medalKey(activeMission.id)],tier:state.tier});
   if (focus) (body.querySelector(focus) || body).focus({preventScroll:true});
   if (announce) document.getElementById('mission-announce').textContent = announce;
 }
 
 function finishMission(id) {
   if (view !== 'mission' || activeMission?.id !== id) return;
-  const earnedNow = !state.missionMedals[id];
+  const earnedNow = !state.missionMedals[medalKey(id)];
   if (earnedNow) {
-    state.missionMedals[id] = Date.now();
+    state.missionMedals[medalKey(id)] = Date.now();
     saveState();
   }
   const badge = document.getElementById('mission-medal');
@@ -2758,8 +3266,21 @@ function updateStorageWarning() {
   warning.hidden = storageAvailable;
 }
 
+function tierControl(withDescription = false) {
+  return `<div class="tier-picker">
+    <div class="group-select tier-select" role="group" aria-label="练习难度">
+      ${tierIds.map((tier) => `<button type="button" data-act="set-tier" data-tier="${tier}" aria-pressed="${state.tier === tier}">${tiers[tier].label}</button>`).join('')}
+    </div>
+    ${withDescription ? `<p class="tier-guide">${tiers[state.tier].description}</p>` : ''}
+  </div>`;
+}
+
+function tierMistakes() {
+  return Object.entries(state.mistakes).filter(([id]) => questionById(id).tier === state.tier);
+}
+
 function pendingMistakes() {
-  return Object.entries(state.mistakes).filter(([, mistake]) => !mistake.resolved);
+  return tierMistakes().filter(([, mistake]) => !mistake.resolved);
 }
 
 function unitProgress(unitId) {
@@ -2768,9 +3289,13 @@ function unitProgress(unitId) {
   return {done, total:members.length};
 }
 
+function unitPassed(unitId, progress = unitProgress(unitId)) {
+  return !!state.passedUnits[state.tier][unitId] || (progress.total > 0 && progress.done === progress.total);
+}
+
 function nextUnit() {
-  return units.find((unit) => {
-    const {done, total} = unitProgress(unit.id);
+  return units.find((unit) => !unitPassed(unit.id)) || units.find((unit) => {
+    const {done,total} = unitProgress(unit.id);
     return done < total;
   });
 }
@@ -2778,7 +3303,7 @@ function nextUnit() {
 function render({focus = false, scroll = false} = {}) {
   const root = view === 'practice' || view === 'mission' ? 'map' : view;
   const count = pendingMistakes().length;
-  const links = [['map','闯关地图'], ['mistakes','错题本'], ['exam','复测试卷']];
+  const links = [['map','闯关地图'], ['mistakes','错题本'], ['exam','测试卷']];
   nav.innerHTML = links.map(([id,label]) =>
     `<button type="button" data-act="${id}"${root === id ? ' aria-current="page"' : ''}>${label}${id === 'mistakes' && count ? `<span class="badge" aria-label="${count} 道待巩固错题">${count}</span>` : ''}</button>`
   ).join('');
@@ -2816,7 +3341,7 @@ function islandMap() {
       ${missions.map((mission) => {
         const [x,y] = mapCoordinates[mission.id];
         const title = safe(mission.title);
-        const earned = !!state.missionMedals[mission.id];
+        const earned = !!state.missionMedals[medalKey(mission.id)];
         return `<button class="map-pin ${earned ? 'pin-found' : ''}" type="button" data-act="mission" data-mission="${mission.id}"
           aria-label="${title}${earned ? '，已获得徽章' : ''}" style="--pin-x:${x}%;--pin-y:${y}%">
           ${routeMark(mission.id)}<span class="pin-label" aria-hidden="true">${safe(routeNames[mission.id])}</span>
@@ -2831,7 +3356,7 @@ function missionRoute(nextMission) {
   return `<section class="mission-route" aria-labelledby="mission-heading">
     <h2 id="mission-heading" class="atlas-heading" tabindex="-1">岛上任务</h2>
     <div class="mission-map">${missions.map((mission) => {
-      const done = !!state.missionMedals[mission.id];
+      const done = !!state.missionMedals[medalKey(mission.id)];
       const isNext = mission === nextMission;
       const decor = missionDecor[mission.id];
       return `<button class="mission-card ${isNext ? 'current' : ''}" data-act="mission" data-mission="${mission.id}" type="button"
@@ -2853,11 +3378,11 @@ function explorerLog(earned, completed, mastered, pending) {
   return `<aside class="atlas-log" aria-labelledby="atlas-log-heading">
     <div class="atlas-log-heading">
       <h2 id="atlas-log-heading" class="atlas-heading">我的日志</h2>
-      <p class="log-tally"><strong>${earned}</strong><span> / ${missions.length} 枚徽章</span></p>
+      <p class="log-tally"><strong>${earned}</strong><span> / ${missions.length} 枚${tiers[state.tier].short}徽章</span></p>
     </div>
     <ul class="stamp-list" aria-label="任务徽章">
       ${missions.map((mission) => {
-        const done = !!state.missionMedals[mission.id];
+        const done = !!state.missionMedals[medalKey(mission.id)];
         return `<li class="${done ? 'stamped' : 'unstamped'}" style="--stamp-tint:${missionDecor[mission.id].tint}">
           ${routeMark(mission.id)}
           <span aria-hidden="true">${safe(routeNames[mission.id])}</span>
@@ -2866,7 +3391,7 @@ function explorerLog(earned, completed, mastered, pending) {
       }).join('')}
     </ul>
     <dl class="log-ledger">
-      <div><dt>点亮站点</dt><dd>${completed}<span> / ${units.length}</span></dd></div>
+      <div><dt>通过站点</dt><dd>${completed}<span> / ${units.length}</span></dd></div>
       <div><dt>已通过知识点</dt><dd>${mastered}<span> / ${topics.length}</span></dd></div>
       <div><dt>待巩固错题</dt><dd>${pending}</dd></div>
     </dl>
@@ -2879,20 +3404,18 @@ function mapView() {
   const recommended = current || nextUnit() || units[0];
   const first = Object.keys(state.attempts).length === 0 && !current;
   const mastered = topics.filter((item) => topicProgress(item.id).correct).length;
-  const completed = units.filter((unit) => {
-    const {done,total} = unitProgress(unit.id);
-    return total > 0 && done === total;
-  }).length;
+  const completed = units.filter((unit) => unitPassed(unit.id)).length;
   const pending = pendingMistakes().length;
   const action = current ? '继续知识闯关' : first ? '去第 1 站答题' : mastered === topics.length ? '再练一轮' : '继续知识闯关';
-  const earned = missions.filter((mission) => state.missionMedals[mission.id]).length;
-  const nextMission = missions.find((mission) => !state.missionMedals[mission.id]);
+  const earned = missions.filter((mission) => state.missionMedals[medalKey(mission.id)]).length;
+  const nextMission = missions.find((mission) => !state.missionMedals[medalKey(mission.id)]);
   return `<section class="page atlas">
     <section class="hero">
       <div class="hero-copy">
         <h1 id="view-title" tabindex="-1">数学探险队</h1>
         <p class="atlas-edition">人教版五年级上册</p>
         <p class="atlas-intro">登上数学岛，搭积木、逛集市、驾船靠岸。完成岛上的任务，收集你的探险徽章。</p>
+        ${tierControl(true)}
         <div class="actions">
           ${nextMission ? missionButton(earned ? '继续探险' : '开始探险',nextMission,'primary')
             : '<button type="button" class="btn primary" data-act="show-missions">重玩岛上任务</button>'}
@@ -2911,8 +3434,8 @@ function mapView() {
         <p>沿课本顺序走过 9 站</p>
       </div>
       <div class="map">${units.map((unit,index) => {
-        const {done,total} = unitProgress(unit.id);
-        const status = done === total ? '已点亮' : `${done} / ${total} 个知识点`;
+        const progress = unitProgress(unit.id);
+        const status = `${unitPassed(unit.id,progress) ? '已通过 · ' : ''}${progress.done} / ${progress.total} 个知识点`;
         return `<button class="stop ${unit === recommended ? 'recommended' : ''}" data-act="practice" data-unit="${unit.id}" type="button">
           <span class="stop-index" aria-label="第 ${index + 1} 站">${index + 1}</span>
           <span class="stop-copy">
@@ -2926,10 +3449,14 @@ function mapView() {
   </section>`;
 }
 
+function newPractice(unitId) {
+  return {unitId,ids:makePractice(unitId).map((item) => item.id),index:0,responses:{},completed:false};
+}
+
 function startPractice(unitId) {
   if (!unitsById.has(unitId)) return;
   if (!state.practice || state.practice.unitId !== unitId || state.practice.completed) {
-    state.practice = {unitId, ids:makePractice(unitId).map((item) => item.id), index:0, responses:{}, completed:false};
+    state.practice = newPractice(unitId);
     saveState();
   }
   show('practice');
@@ -2971,6 +3498,18 @@ function controls(question, value = '', result = null) {
   </fieldset>`;
 }
 
+const strategyHints = {
+  observe:'先找一定成立的位置，再用总块数检查剩下的摆法。',
+  multiply:'把条件写成式子，看看能否凑整，或先把费用分段算。',
+  divide:'先想清楚求的是整份、最少份数，还是近似数。倒推时可以用乘法验算。',
+  motion:'先跟住一个关键点，记下方向、角度和位置，再核对其他点。',
+  letters:'先用一句话说清字母代表什么，再找不变的数量关系。',
+  area:'先标出对应的底和高。可以剪拼、添补，或从面积反推长度。',
+  tiles:'先检查一块能盖几格，或拼接点周围能不能正好凑成一圈。',
+  chance:'先按顺序列出可能的结果。比较时两边要用相同的规则。',
+  review:'把条件画成图或列成表。先找必须成立的情况，再处理剩下的条件。'
+};
+
 function practiceView() {
   const session = state.practice;
   const unit = unitsById.get(session.unitId);
@@ -2979,8 +3518,12 @@ function practiceView() {
   if (session.completed) {
     const right = Object.values(session.responses).filter((response) => response.correct).length;
     const following = units[units.indexOf(unit) + 1];
-    return `<section class="page narrow">${header(unit.title, '本站的挑战做完了。', unit.level)}
+    const minimum = passMinimum(all);
+    const passed = right >= minimum;
+    return `<section class="page narrow">${header(unit.title, '', unit.level)}
+      ${tierControl()}
       <div class="panel"><p class="eyebrow">本站成绩</p><p class="exam-score">${right} / ${all}</p>
+      <p class="pass-result ${passed ? 'has-passed' : ''}">${passed ? '已通过本站' : '再巩固一轮'} <span>通过线为 ${minimum} 题</span></p>
       <p>${right === all ? '这次每道题都答对了。' : `有 ${all - right} 道题已记入错题本，准备好了就用同类题再试一次。`}</p>
       <div class="actions">
         ${following ? button('下一站 →', 'practice', {kind:'primary',unit:following.id}) : button('回到闯关地图', 'map', {kind:'primary'})}
@@ -2994,18 +3537,20 @@ function practiceView() {
   const count = Object.keys(session.responses).length;
   const isLast = session.index === all - 1;
   return `<section class="page narrow">${header(unit.title, '', unit.level)}
+    ${tierControl()}
     <details class="panel unit-guide"><summary>本站知识卡（${all} 个知识点）</summary>
       <ul>${unitTopics(unit.id).map((item) => `<li><strong>${safe(item.title)}</strong>　${safe(item.reviewText)}</li>`).join('')}</ul>
     </details>
     ${related ? `<div class="mission-prompt"><strong>相关互动任务 · ${safe(related.title)}</strong>
-      ${missionButton(state.missionMedals[related.id] ? '再玩一次 →' : '动手试一试 →',related)}</div>` : ''}
+      ${missionButton(state.missionMedals[medalKey(related.id)] ? '再玩一次 →' : '动手试一试 →',related)}</div>` : ''}
     <div class="progress-line"><span>第 ${session.index + 1} 题，共 ${all} 题</span><span>已作答 ${count} 题</span></div>
     <progress max="${all}" value="${count}" aria-label="本站作答进度"></progress>
     <form class="question" id="practice-form" novalidate>
       <p class="eyebrow">${safe(entry.title)}</p>
       <h2 id="question-title" tabindex="-1">${safe(question.stem)}</h2>
       ${diagram(question.visual)}
-      ${response ? '' : `<details class="hint"><summary>看一个提示</summary><p>${safe(entry.reviewText)}</p></details>`}
+      ${response ? '' : `<details class="hint"><summary>${state.tier === 'advanced' ? '看解题思路提示' : '看一个提示'}</summary>
+        <p>${safe(state.tier === 'advanced' ? strategyHints[unit.id] : entry.reviewText)}</p></details>`}
       ${controls(question, response?.input, response)}
       ${response ? `<div id="feedback" tabindex="-1" class="feedback ${response.correct ? '' : 'wrong'}">
         <strong>${response.correct ? '答对了 ✓' : '已记入错题本'}${response.correct ? '' : ` <span>正确答案是 ${safe(question.answer)}</span>`}</strong>
@@ -3017,12 +3562,14 @@ function practiceView() {
 }
 
 function mistakesView() {
-  const entries = Object.entries(state.mistakes).sort((a,b) => Number(!!a[1].resolved) - Number(!!b[1].resolved) || b[1].at - a[1].at);
+  const entries = tierMistakes().sort((a,b) => Number(!!a[1].resolved) - Number(!!b[1].resolved) || b[1].at - a[1].at);
   const pending = pendingMistakes();
   const weakCount = new Set(pending.map(([id]) => questionById(id).topicId)).size;
+  const retest = state.sessions[state.tier].retest;
   return `<section class="page narrow">${header('错题本', entries.length ? `还有 ${pending.length} 道错题待巩固，涉及 ${weakCount} 个知识点。已巩固的错题也可以回看。` : '答错的题会自动出现在这里，并带着你当时的答案和解析。')}
+    ${tierControl()}
     ${entries.length ? `
-      ${pending.length || state.exam ? `<div class="actions" style="margin:0 0 15px">${button(state.exam && !state.exam.submitted ? '继续复测试卷 →' : '去做复测 →','open-retest',{kind:'primary'})}</div>` : ''}
+      ${pending.length || retest ? `<div class="actions" style="margin:0 0 15px">${button(retest && !retest.submitted ? '继续复测试卷 →' : pending.length ? '去做复测 →' : '看上次复测','open-retest',{kind:'primary'})}</div>` : ''}
       <div class="mistake-list">${entries.map(([qid,mistake]) => {
         const question = questionById(qid);
         const entry = topicById(question.topicId);
@@ -3039,28 +3586,45 @@ function mistakesView() {
 
 function examView() {
   const exam = state.exam;
+  const isRetest = state.examKind === 'retest';
+  const type = isRetest ? '错题复测' : '全册测试';
+  const description = isRetest
+    ? '从这一档的错题中出卷。每个待巩固的知识点一题，优先使用没做过的同类题。'
+    : '从课本的 9 站各选 2 题，交卷后一起看成绩和解析。';
+  const top = `${header('测试卷', description)}
+    <div class="screen-only exam-settings">
+      ${tierControl()}
+      <div class="group-select exam-select" role="group" aria-label="试卷类型">
+        ${examKinds.map((kind) => `<button type="button" data-act="exam-kind" data-kind="${kind}" aria-pressed="${state.examKind === kind}">${kind === 'full' ? '全册测试' : '错题复测'}</button>`).join('')}
+      </div>
+    </div>`;
   if (!exam) {
-    const count = makeRetest().length;
-    return `<section class="page narrow">${header('复测试卷', '试卷从错题对应的知识点里挑题，每个知识点一题，优先使用你没做过的题。')}
-      <div class="panel empty"><h2>${count ? `有 ${count} 个知识点可以复测` : '现在没有需要复测的知识点'}</h2>
-      <p>${count ? '整张卷交卷后，再一起看成绩和解析。' : '先去闯关。有错题之后，就能在这里生成一张专属试卷。'}</p>
-      <div class="actions">${count ? button('生成试卷 →','generate-exam',{kind:'primary'}) : button('回闯关地图','map',{kind:'primary'})}</div></div>
+    const count = isRetest ? makeRetest().length : makeFullExam().length;
+    return `<section class="page narrow">${top}
+      <div class="panel empty" data-exam-kind="${state.examKind}">
+        <h2>${isRetest ? count ? `有 ${count} 个知识点可以复测` : '这一档暂时没有待巩固错题' : `${tiers[state.tier].short}全册卷 · ${count} 题`}</h2>
+        <p>${count ? `答对至少 ${passMinimum(count)} 题即通过。可以在线答题，也可以打印空白卷。` : '去闯关或做一张全册卷，答错的题会自动记下来。'}</p>
+        <div class="actions">${count ? button('生成试卷','generate-exam',{kind:'primary'}) : button('回闯关地图','map',{kind:'primary'})}</div>
+      </div>
     </section>`;
   }
   const total = exam.ids.length;
+  const minimum = passMinimum(total);
   const filled = exam.ids.filter((id) => exam.responses[id]?.trim()).length;
-  const canRetestAgain = exam.submitted && pendingMistakes().length > 0;
-  return `<section class="page narrow">${header('复测试卷', exam.submitted ? '做对的知识点已从待巩固列表移出。错题记录仍可回看。' : '答完再交卷。你也可以打印空白试卷，在纸上练习。')}
-    <div class="print-only print-heading"><h1>五年级上册数学 · 错题复测试卷</h1><p>姓名 ____________________　日期 ____________________　成绩 ______ / ${total}</p><p>全卷共 ${total} 题，每题 1 分。选择题每题选一个答案。</p></div>
-    <div class="panel screen-only">
-      ${exam.submitted ? `<p class="eyebrow">复测成绩</p><p class="exam-score">${exam.score} / ${total}</p>
-        <p>${exam.score === total ? '这张卷全部答对了。' : `还有 ${total - exam.score} 个本卷知识点需要再练。`}</p>`
-        : `<div class="progress-line"><span>已作答 <strong id="exam-filled">${filled}</strong> / ${total} 题</span><span>每题 1 分</span></div>
-        <progress id="exam-progress" value="${filled}" max="${total}" aria-label="复测作答进度"></progress>`}
+  const passed = exam.submitted && exam.score >= minimum;
+  const canGenerateAgain = exam.submitted && (!isRetest || pendingMistakes().length > 0);
+  return `<section class="page narrow">${top}
+    <div class="print-only print-heading"><h1>五年级上册数学 · ${type}（${tiers[state.tier].short}）</h1><p>姓名 ____________________　日期 ____________________　成绩 ______ / ${total}</p><p>全卷共 ${total} 题，每题 1 分。答对至少 ${minimum} 题即通过。选择题每题选一个答案。</p></div>
+    <div class="panel screen-only" data-exam-kind="${state.examKind}">
+      ${exam.submitted ? `<p class="eyebrow">${type}成绩</p><p class="exam-score">${exam.score} / ${total}</p>
+        <p class="pass-result ${passed ? 'has-passed' : ''}">${passed ? '已通过' : '再巩固一轮'} <span>通过线为 ${minimum} 题</span></p>
+        <p>${exam.score === total ? '这张卷全部答对了。' : `这次有 ${total - exam.score} 道错题，可以到错题本里回看解析。`}</p>`
+        : `<div class="progress-line"><span>已作答 <strong id="exam-filled">${filled}</strong> / ${total} 题</span><span>答对 ${minimum} 题即通过</span></div>
+        <progress id="exam-progress" value="${filled}" max="${total}" aria-label="测试作答进度"></progress>`}
       <div class="actions">
-        ${canRetestAgain ? button('按剩余错题生成新卷 →','generate-exam',{kind:'primary'}) : ''}
+        ${canGenerateAgain ? button(isRetest ? '用剩余错题出新卷' : '再做一张全册卷','generate-exam',{kind:'primary'}) : ''}
         ${button('打印空白试卷','print')}
-        ${exam.submitted ? button('回错题本','mistakes') : ''}
+        ${exam.submitted && !isRetest && pendingMistakes().length ? button('去做错题复测','open-retest') : ''}
       </div>
     </div>
     <form id="exam-form" novalidate>
@@ -3085,17 +3649,34 @@ function examView() {
 }
 
 function generateExam() {
-  if (state.exam && !state.exam.submitted) {
-    show('exam');
-    return;
-  }
-  const items = makeRetest();
-  if (items.length) {
-    state.exam = {ids:items.map((item) => item.id),responses:{},submitted:false,score:0};
-    saveState();
+  if (!state.exam || state.exam.submitted) {
+    const items = state.examKind === 'retest' ? makeRetest() : makeFullExam();
+    if (items.length) {
+      state.exam = {ids:items.map((item) => item.id),responses:{},submitted:false,score:0};
+      saveState();
+    }
   }
   show('exam');
 }
+
+function setTier(tier) {
+  if (!tierIds.includes(tier) || state.tier === tier) return;
+  const unitId = view === 'practice' ? state.practice.unitId : null;
+  state.tier = tier;
+  if (unitId && state.practice?.unitId !== unitId) {
+    state.practice = newPractice(unitId);
+  }
+  saveState();
+  render();
+  app.querySelector(`[data-act="set-tier"][data-tier="${tier}"]`)?.focus({preventScroll:true});
+}
+
+function openRetest() {
+  state.examKind = 'retest';
+  saveState();
+  show('exam');
+}
+
 
 document.addEventListener('click', (event) => {
   const move = event.target.closest('button[data-move]');
@@ -3116,18 +3697,26 @@ document.addEventListener('click', (event) => {
       break;
     case 'mistakes': show('mistakes'); break;
     case 'exam': show('exam'); break;
-    case 'practice': startPractice(target.dataset.unit); break;
-    case 'open-retest':
-      if (!state.exam || (state.exam.submitted && !pendingMistakes().length)) show('exam');
-      else if (state.exam.submitted) generateExam();
-      else show('exam');
+    case 'set-tier': setTier(target.dataset.tier); break;
+    case 'exam-kind':
+      if (examKinds.includes(target.dataset.kind) && state.examKind !== target.dataset.kind) {
+        state.examKind = target.dataset.kind;
+        saveState();
+        render();
+        app.querySelector(`[data-kind="${state.examKind}"]`)?.focus({preventScroll:true});
+      }
       break;
+    case 'practice': startPractice(target.dataset.unit); break;
+    case 'open-retest': openRetest(); break;
     case 'generate-exam': generateExam(); break;
     case 'advance': {
       const session = state.practice;
       if (!session.responses[session.ids[session.index]]) return;
-      if (session.index + 1 === session.ids.length) session.completed = true;
-      else session.index++;
+      if (session.index + 1 === session.ids.length) {
+        session.completed = true;
+        const correct = Object.values(session.responses).filter((response) => response.correct).length;
+        if (correct >= passMinimum(session.ids.length)) state.passedUnits[state.tier][session.unitId] = true;
+      } else session.index++;
       saveState();
       render({scroll:true,focus:session.completed});
       if (!session.completed) document.getElementById('question-title')?.focus({preventScroll:true});
@@ -3185,7 +3774,7 @@ document.addEventListener('submit', (event) => {
       return;
     }
     exam.score = exam.ids.reduce((score,id) =>
-      score + Number(recordAnswer(questionById(id),exam.responses[id],'retest',false)), 0);
+      score + Number(recordAnswer(questionById(id),exam.responses[id],state.examKind === 'full' ? 'exam' : 'retest',false)), 0);
     exam.submitted = true;
     saveState();
     show('exam');
