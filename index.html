@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f4e9">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="五年级数学探险游戏。搭积木、买商品、移动图形、掷骰子，再去闯关复习，自动记错题。">
+<meta name="description" content="翻开数学岛的探险手册，点地图地标开始互动游戏，沿课本路线复习五年级数学。">
 <meta property="og:title" content="数学探险队 · 数学岛">
 <meta property="og:description" content="四个动手任务，九站课本复习。手机和平板都能玩。">
 <title>数学探险队 · 五年级上册</title>
@@ -38,11 +38,7 @@ a{color:inherit}
 main{max-width:1168px;margin:0 auto;padding:30px 26px 0}
 .page{animation:enter .16s ease-out both}
 @keyframes enter{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);min-height:304px;align-items:center;overflow:hidden;border:1px solid #e7cf7d;border-radius:24px;background:#f9e8aa;position:relative}
-.hero-copy{padding:34px 0 36px 37px;position:relative;z-index:1}
 .eyebrow{color:var(--green);font-size:.84rem;font-weight:800;letter-spacing:.045em}
-.hero h1{font-size:clamp(2.4rem,5.3vw,4.3rem);margin:10px 0 12px;letter-spacing:-.07em}
-.hero-copy p:not(.eyebrow){color:#424a39;max-width:34em}
 .actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn{border:1px solid #dadccd;border-radius:10px;min-height:46px;padding:10px 17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:760;color:var(--ink);background:var(--paper);transition:background .13s,transform .13s,border-color .13s}
 .btn.primary{color:#fff;background:var(--green);border-color:var(--green)}
@@ -51,23 +47,9 @@ main{max-width:1168px;margin:0 auto;padding:30px 26px 0}
 .btn.primary:hover{background:#2a654d;color:white}
 .btn:active:not(:disabled){transform:translateY(1px) scale(.985)}
 .btn:disabled{opacity:.56}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--paper);border-radius:16px;margin:15px 0 32px}
-.stat{padding:11px 20px;display:flex;gap:9px;align-items:baseline;color:var(--sub);min-width:0}
-.stat + .stat{border-left:1px solid var(--line)}
-.stat strong{font:800 clamp(18px,2.6vw,25px)/1.3 system-ui;color:var(--green);white-space:nowrap}
-.stat span{font-size:.87rem}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
 .section-head h2{font-size:1.55rem}
 .section-head p{font-size:.9rem;color:var(--sub)}
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-.stop{min-height:118px;display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);transition:background .13s,border-color .13s}
-.stop:hover{border-color:#7b9f82;background:#fcfcf3}
-.stop:active{background:#edf4e9}
-.stop.recommended{border-color:#82a28a}
-.stop-symbol{background:var(--tone,#e7f0e1);color:var(--symbol,#325e45);width:48px;height:48px;display:grid;place-items:center;line-height:1;font-weight:850;font-size:1.65rem;border-radius:12px}
-.stop-title{font-weight:800;line-height:1.28;display:block;margin:3px 0 4px}
-.stop-order,.stop-meter{font-size:.79rem;color:var(--sub);display:block}
-.stop-arrow{color:var(--green);font-size:1.12rem;font-weight:800}
 footer{max-width:1168px;margin:0 auto;padding:27px 26px;color:var(--sub);font-size:.81rem}
 footer a{text-underline-offset:3px}
 .notice{border:1px solid #d2b46b;background:#fff0c9;padding:10px 15px;margin-bottom:16px;border-radius:12px}
@@ -131,21 +113,16 @@ progress::-moz-progress-bar{background:#3f7655;border-radius:30px}
 .exam-score{font:800 2.55rem/1.2 system-ui;color:var(--green)}
 .print-only{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-@media(max-width:930px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-copy{padding-left:26px}}
 @media(max-width:600px){
  .top-inner{min-height:62px;padding:7px 13px;gap:6px}.brand{gap:5px;font-size:.89rem}.brandmark{width:28px;height:28px;border-radius:8px;font-size:.83rem}
  .nav{gap:1px}.nav button{padding:8px 6px;font-size:.79rem}.badge{min-width:17px;line-height:18px;margin-left:2px;padding:0 4px}
- main{padding:16px 12px 0}.hero{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:16px}.hero-copy{padding:20px 15px 19px;max-width:100%}.hero h1{margin:7px 0 8px}
- .hero-copy p:not(.eyebrow){font-size:.88rem}.hero .actions{margin-top:12px}
- .stats{margin:10px 0 21px}.stat{padding:8px;flex-direction:column;gap:1px}.stat span{font-size:.72rem}
+ main{padding:16px 12px 0}
  .section-head h2{font-size:1.3rem}.section-head p{font-size:.74rem}
- .stop{grid-template-columns:32px minmax(0,1fr);gap:6px;min-height:103px;padding:8px}.stop-symbol{width:31px;height:34px;font-size:1.2rem;border-radius:8px}
- .stop-title{font-size:.92rem}.stop-order,.stop-meter{font-size:.68rem}.stop-arrow{display:none}
- .map{gap:7px}.options{grid-template-columns:1fr}.panel{padding:15px}
+ .options{grid-template-columns:1fr}.panel{padding:15px}
  footer{padding:18px 13px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.stop-symbol,.brandmark,.badge,.letter,.cell{border:1px solid CanvasText}.choice:has(input:checked),.nav button[aria-current=page]{outline:2px solid Highlight}}
+@media(forced-colors:active){.brandmark,.badge,.letter,.cell{border:1px solid CanvasText}.choice:has(input:checked),.nav button[aria-current=page]{outline:2px solid Highlight}}
 @media print{
  @page{size:A4;margin:13mm}
  body{background:#fff;color:#000;font:11pt/1.45 var(--font)}
@@ -161,50 +138,6 @@ progress::-moz-progress-bar{background:#3f7655;border-radius:30px}
  .cell.filled{background:#ddd!important;print-color-adjust:exact}
  .page{animation:none!important}
 }
-:root{
- --bg:#f8f4e9;--paper:#fffdf5;--ink:#203329;--sub:#4e6256;--line:#dcded0;
- --green:#1c5743;--softgreen:#e5efe3;--gold:#f6d475;
-}
-.top{background:#fffdf4}
-.top-inner{min-height:68px}
-.brandmark{border-radius:50%;box-shadow:inset 0 0 0 2px #ffffff7a;outline:1px solid var(--green);outline-offset:2px;margin-inline:3px}
-.hero{
- grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);min-height:330px;
- border-color:#254c3f;background:#163e35;color:#fff7df;border-radius:25px
-}
-.hero-copy{padding:32px 16px 34px 36px}
-.hero .eyebrow{color:#f4d172;letter-spacing:.08em}
-.hero h1{font-size:clamp(2.55rem,5.7vw,4.6rem);margin:8px 0 11px;letter-spacing:-.064em}
-.hero-copy p:not(.eyebrow){color:#ecf1dc;max-width:29em}
-.hero .btn.primary{background:var(--gold);border-color:var(--gold);color:#26392b;box-shadow:0 3px 0 #060f0b3f}
-.hero .btn.primary:hover{background:#ffe59c}
-.hero .btn.secondary{border-color:#83a99a;color:#fff9ea;background:#14382e82}
-.hero .btn.secondary:hover{background:#31594d}
-.cover{position:relative;height:100%;min-height:330px;overflow:hidden;isolation:isolate;
- background:radial-gradient(ellipse at 75% 30%,#4d8270,#183e36 75%);
-}
-.cover img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 50%;display:block}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#163e35 0%,transparent 17%);pointer-events:none}
-.cover-caption{position:absolute;z-index:1;right:11px;bottom:9px;color:#f9f1d9;background:#14382de8;
- border:1px solid #b5c7a891;border-radius:99px;padding:3px 9px;font-size:.73rem
-}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 29px}
-.stat{gap:7px;padding:10px 15px}
-.section-kicker{font-size:.79rem;font-weight:800;color:var(--green);letter-spacing:.07em;margin:0 0 2px}
-.mission-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:26px}
-.mission-card{display:block;position:relative;min-width:0;min-height:169px;overflow:hidden;border:1px solid #bec9b9;
- border-radius:15px;padding:13px 13px 11px;background:var(--mission-tint,#ecf2e7);color:var(--ink);text-align:left;
- transition:border-color .15s,box-shadow .15s,transform .15s}
-.mission-card:hover{border-color:#6e8e76;box-shadow:0 4px 0 #2442311c;transform:translateY(-2px)}
-.mission-card:active{box-shadow:none;transform:translateY(1px)}
-.mission-card.current{border-color:var(--green)}
-.mission-card::before{content:"";position:absolute;width:145px;height:145px;top:-56px;right:-39px;border-radius:50%;
- background:#fff5;box-shadow:0 0 0 13px #fff4;pointer-events:none}
-.mission-card-art{display:grid;place-items:center;position:relative;width:49px;height:49px;border-radius:14px;
- margin-bottom:7px;background:#fff9;color:var(--green);font-size:1.62rem;line-height:1;box-shadow:0 2px 0 #1a2a2119}
-.mission-card-title{font-weight:840;font-size:clamp(.95rem,1.44vw,1.1rem);line-height:1.24;display:block;position:relative}
-.mission-card-hook{color:#43574b;font-size:.82rem;margin-top:4px;display:block;line-height:1.4}
-.mission-card-status{margin-top:6px;color:#204a33;font-size:.78rem;font-weight:800;display:block}
 .mission-layout{max-width:940px;margin:0 auto}
 .mission-layout .view-head{margin-bottom:13px}
 .mission-backdrop{background:var(--mission-tint,#ecf2e7);border:1px solid #cbd6c7;border-radius:19px;padding:clamp(11px,2.5vw,22px)}
@@ -250,26 +183,7 @@ progress::-moz-progress-bar{background:#3f7655;border-radius:30px}
 .chance-mission td.rival{background:#d6e8f2;color:#254f67}
 .chance-mission .chance-key{margin-top:7px}
 .chance-mission .chance-feedback{padding:10px 12px;background:#f5edcd;color:#5d4c22;border-radius:9px;margin-top:10px}
-@media(max-width:850px){.mission-map{grid-template-columns:repeat(2,minmax(0,1fr))}.mission-card{min-height:135px}}
-@media(max-width:620px){
- .hero{grid-template-columns:1fr}
- .hero-copy{padding:18px 15px 12px}
- .hero h1{font-size:2.55rem}
- .cover{min-height:182px;max-height:182px}
- .cover::after{background:linear-gradient(#163e35 0%,transparent 20%)}
- .cover img{object-position:50% 52%}
- .cover-caption{font-size:.65rem}
- .stats{margin:10px 0 21px}
- .stat{padding:7px 5px}
- .stat span{font-size:.7rem}
- .mission-map{gap:7px;margin-bottom:22px}
- .mission-card{min-height:130px;padding:9px}
- .mission-card-art{height:37px;width:37px;font-size:1.25rem;margin-bottom:5px}
- .mission-card-hook{font-size:.75rem}
- .mission-card-status{font-size:.72rem}
-}
 @media(prefers-reduced-motion:reduce){
- .mission-card:hover{transform:none}
  .chance-mission .chance-die.rolling{animation:none}
 }
 
@@ -903,12 +817,544 @@ progress::-moz-progress-bar{background:#3f7655;border-radius:30px}
   .motion-mission .motion-demo.motion-simulating{animation:none;opacity:.85}
 }
 
+@font-face{
+  font-family:"Atlas Display";src:url("data:font/woff2;base64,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") format("woff2");
+  font-weight:800;font-style:normal;font-display:swap;
+}
+:root{
+  --bg:#f5f1e5;--paper:#fffdf5;--ink:#203429;--sub:#465b4e;--line:#d9dbce;
+  --green:#1f5642;--softgreen:#e7efe1;--gold:#edbb5e;
+  --atlas-display:"Atlas Display","Songti SC","Noto Serif CJK SC",serif;
+}
+::selection{background:#f2d68a;color:#173c30}
+input{caret-color:var(--green)}
+.top{background:#fcf8ed;border-color:#dddcd0}
+.top-inner{min-height:68px}
+.brand{min-height:44px;color:#1a4135;gap:10px}
+.brandmark{
+  position:relative;display:block;flex:none;width:30px;height:30px;margin:0;border-radius:50%;
+  background:#1a4438;border:1px solid #1a4438;box-shadow:inset 0 0 0 2px #fcf8ed54;
+}
+.brandmark::before{
+  content:"";position:absolute;inset:6px 10px;background:#f0ce84;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(28deg);
+}
+.brandmark::after{content:"";position:absolute;inset:12px 8px;background:#fff1c9;border-radius:50%;transform:rotate(-30deg)}
+.nav{gap:6px}
+.nav button{padding:8px 12px;border-radius:6px;font-weight:700}
+.nav button[aria-current=page]{
+  color:#1b4637;background:#e9eee0;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#578167;
+}
+.atlas .hero{
+  display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr);
+  gap:clamp(22px,5.1vw,68px);overflow:visible;min-height:0;align-items:center;
+  border:0;border-radius:0;background:transparent;padding:8px 0 0;
+}
+.atlas .hero-copy{padding:0;max-width:100%}
+.atlas .hero h1{
+  color:#193c31;margin:0 0 7px;font-family:var(--atlas-display);
+  font-size:clamp(2.55rem,6.12vw,5.1rem);font-weight:800;letter-spacing:-.024em;line-height:1.13;
+}
+.atlas .hero .atlas-edition{
+  margin-top:12px;font-weight:800;font-size:clamp(.92rem,1.6vw,1.05rem);color:#3b5443;
+}
+.atlas .hero .atlas-intro{
+  max-width:23em;margin-top:14px;font-size:1.02rem;line-height:1.68;color:#465b4e;
+}
+.atlas .hero .actions{margin-top:21px;gap:8px 17px}
+.atlas .hero .btn.primary{
+  border:1px solid #21483b;background:#21483b;color:#fff9e8;min-height:50px;
+  border-radius:8px;padding:11px 21px;font-size:1.02rem;
+}
+.atlas .hero .btn.primary:hover{background:#2b5a49}
+.atlas-link{
+  display:inline-flex;align-items:center;min-height:44px;
+  border:0;background:transparent;color:#28523f;padding:4px 0;font-weight:750;
+  text-underline-offset:4px;text-decoration:underline;text-decoration-color:#8ba78e;
+}
+.atlas-link:hover{text-decoration-thickness:2px}
+.atlas-figure{margin:0;min-width:0}
+.atlas .cover{
+  min-height:0;position:relative;aspect-ratio:3/2;isolation:isolate;overflow:hidden;
+  border:1px solid #2f594a;border-radius:15px;background:#133d38;
+}
+.atlas .cover img{width:100%;height:100%;display:block;object-fit:contain}
+.atlas-figure figcaption{
+  display:flex;align-items:center;gap:7px;margin-top:7px;font-size:.84rem;color:#40594a;
+}
+.atlas-caption-dot{width:8px;height:8px;border-radius:50%;background:#c88535}
+.map-pin{
+  display:grid;place-items:center;position:absolute;z-index:1;width:46px;height:46px;min-height:44px;
+  left:var(--pin-x);top:var(--pin-y);transform:translate(-50%,-50%);
+  border:2px solid #213e32;border-radius:50%;background:#f6ce77;color:#213c30;
+  box-shadow:0 3px 9px #09282055;transition:background .15s,box-shadow .15s;
+}
+.map-pin.pin-found{background:#eff4d8;border-color:#235543;color:#235543}
+.map-pin:hover{background:#fff1b5;box-shadow:0 4px 10px #0c292877;z-index:2}
+.map-pin:active{background:#e9b45a}
+.map-pin:focus-visible{outline-color:#fff4bf;outline-offset:3px;z-index:3}
+.pin-label{
+  position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);
+  border-radius:4px;padding:3px 7px;background:#183c31;color:#fff8e5;font-size:.78rem;font-weight:750;
+  line-height:1.35;white-space:nowrap;pointer-events:none;
+}
+.route-mark{position:relative;display:block;width:22px;height:22px;flex:none;color:inherit}
+.route-mark::before,.route-mark::after{content:"";display:block;position:absolute}
+.route-blocks::before{
+  left:3px;top:12px;width:7px;height:7px;border-radius:1px;background:currentColor;
+  box-shadow:9px 0 0,0 -9px 0;
+}
+.route-market::before{inset:9px 2px 3px;border:2px solid currentColor;border-radius:2px 2px 5px 5px}
+.route-market::after{inset:3px 6px 11px;border:2px solid currentColor;border-bottom:0;border-radius:7px 7px 0 0}
+.route-motion::before{
+  inset:3px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;
+  transform:rotate(25deg);
+}
+.route-motion::after{
+  top:3px;right:2px;width:7px;height:7px;
+  clip-path:polygon(100% 0,100% 100%,0 100%);background:currentColor;transform:rotate(5deg);
+}
+.route-chance::before{inset:3px;border:2px solid currentColor;border-radius:4px}
+.route-chance::after{
+  top:7px;left:7px;width:3px;height:3px;background:currentColor;border-radius:50%;
+  box-shadow:3px 3px 0,6px 6px 0;
+}
+.atlas-middle{
+  display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(25px,5vw,68px);
+  margin-top:32px;align-items:start;
+}
+.atlas-heading{
+  font-family:var(--atlas-display);font-size:1.75rem;font-weight:800;letter-spacing:0;
+  line-height:1.23;color:#213f33;
+}
+.mission-map{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:11px;border-top:1px solid var(--line)}
+.mission-card{
+  width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto 11px;gap:12px;align-items:center;
+  min-height:65px;padding:8px 6px 8px 0;border:0;border-bottom:1px solid var(--line);
+  border-radius:0;background:transparent;color:var(--ink);text-align:left;
+}
+.mission-card:hover{background:#eceddd}
+.mission-card:active{background:#e4eadc}
+.mission-card-art{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:8px;
+  background:var(--mission-tint);color:#244735;
+}
+.mission-card-copy{min-width:0}
+.mission-card-title{display:block;font-size:1rem;font-weight:820;color:#223e32;line-height:1.32}
+.mission-card-hook{display:block;margin-top:3px;color:#455a4d;font-size:.84rem;line-height:1.36}
+.mission-card-status{font-size:.76rem;font-weight:760;color:#32523e;justify-self:end}
+.mission-card-status.is-next{padding:2px 6px;background:#eee4c9;color:#5e4a26;border-radius:4px}
+.route-chevron{
+  grid-column:-2;width:8px;height:8px;justify-self:center;border-right:1.7px solid #51725f;
+  border-top:1.7px solid #51725f;transform:rotate(45deg);
+}
+.atlas-log{
+  padding:16px clamp(12px,2vw,22px) 13px;background:#ede9d9;
+  border:1px solid #d8d5c4;border-radius:11px;
+}
+.atlas-log-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.atlas-log-heading .atlas-heading{font-size:1.56rem}
+.log-tally{color:#415b4a;font-size:.82rem;white-space:nowrap}
+.log-tally strong{font-size:1.3rem;color:#234839;font-variant-numeric:tabular-nums}
+.stamp-list{margin:14px 0 13px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none}
+.stamp-list li{
+  display:flex;align-items:center;gap:3px;flex-direction:column;padding:6px 2px;
+  border-radius:6px;min-width:0;text-align:center;font-size:.76rem;font-weight:750;
+}
+.stamp-list li.unstamped{border:1px dashed #939c8b;color:#4b6152}
+.stamp-list li.stamped{border:1px solid #6c9b7d;color:#1d563d;background:var(--stamp-tint)}
+.log-ledger{margin:0;padding:0;font-variant-numeric:tabular-nums}
+.log-ledger div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:33px;padding:5px 0;border-top:1px solid #d5d6c8}
+.log-ledger dt{font-size:.9rem;color:#405849}
+.log-ledger dd{margin:0;color:#174631;font-weight:820}
+.log-ledger dd span{color:#516556;font-size:.85rem;font-weight:650}
+.log-action{margin:3px 0 -3px}
+.lesson-route{margin-top:31px}
+.lesson-route .section-head{margin-bottom:12px;align-items:baseline}
+.lesson-route .section-head p{font-size:.85rem;color:#42584a}
+.atlas .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--line)}
+.atlas .stop{
+  display:grid;width:100%;text-align:left;min-height:66px;grid-template-columns:29px minmax(0,1fr) 11px;gap:11px;align-items:center;
+  padding:8px 4px 8px 0;border:0;border-bottom:1px solid var(--line);
+  border-radius:0;background:transparent;color:var(--ink);
+}
+.atlas .stop:hover{background:#eceddd}
+.atlas .stop:active{background:#e4eadc}
+.stop-index{
+  min-width:27px;min-height:27px;display:grid;place-items:center;border:1px solid #adb9a9;
+  border-radius:50%;color:#405f4f;font-weight:780;font-size:.81rem;line-height:1;font-variant-numeric:tabular-nums;
+}
+.atlas .recommended .stop-index{background:#235543;color:#fff8e4;border-color:#235543}
+.atlas .stop-title{display:block;font-size:.96rem;font-weight:800;line-height:1.35;margin:0 0 2px}
+.stop-title small{display:inline;margin-left:6px;font-size:.72rem;font-weight:650;color:#4e6456}
+.atlas .stop-meter{display:block;font-size:.79rem;color:#465d50}
+@media(max-width:870px){
+  .atlas .hero{gap:22px}
+  .atlas .map{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+}
+@media(max-width:640px){
+  .top-inner{min-height:58px}
+  .nav{gap:3px}.nav button{font-size:.81rem;padding:7px 6px}
+  .brand{gap:6px}.brandmark{width:27px;height:27px}
+  .brandmark::before{inset:5px 9px}.brandmark::after{inset:10px 7px}
+  .atlas .hero{grid-template-columns:minmax(0,1fr);gap:13px;padding-top:0}
+  .atlas .hero h1{font-size:clamp(2.4rem,10vw,3.16rem)}
+  .atlas .hero .atlas-edition{margin-top:7px;font-size:.89rem}
+  .atlas .hero .atlas-intro{margin-top:7px;font-size:.93rem}
+  .atlas .hero .actions{margin-top:11px;gap:6px 14px}
+  .atlas .hero .btn.primary{min-height:46px;padding:9px 15px;font-size:.96rem}
+  .atlas .cover{border-radius:11px}
+  .map-pin{width:44px;height:44px}
+  .pin-label{font-size:.72rem;top:calc(100% + 3px);padding:2px 4px}
+  .atlas-middle{grid-template-columns:minmax(0,1fr);gap:21px;margin-top:22px}
+  .atlas-heading{font-size:1.5rem}
+  .mission-card{grid-template-columns:38px minmax(0,1fr) auto 10px;gap:8px;min-height:62px}
+  .mission-card-art{width:34px;height:34px}
+  .mission-card-hook{font-size:.82rem}
+  .mission-card-status{font-size:.72rem}
+  .atlas .map{grid-template-columns:minmax(0,1fr)}
+  .atlas .stop{min-height:55px}
+  .lesson-route{margin-top:23px}
+  .lesson-route .section-head p{font-size:.77rem}
+}
+@media(max-width:350px){
+  .top-inner{padding-inline:8px}
+  .nav button{padding-inline:5px}
+  .mission-card-hook{font-size:.78rem}
+}
+@media(forced-colors:active){
+  .route-mark,.brandmark{forced-color-adjust:none}
+  .brandmark{background:CanvasText}
+  .brandmark::before,.brandmark::after{background:Canvas}
+  .map-pin,.mission-card-art,.stamp-list .route-mark,.mission-icon{color:CanvasText;background:Canvas}
+  .pin-label{background:Canvas;color:CanvasText}
+}
+
+@media screen {
+  .narrow,
+  .mission-layout {
+    --field-ink: #183d34;
+    --field-muted: #4d5e50;
+    --field-paper: #fffdf5;
+    --field-rule: #d5d1bf;
+    --field-ochre: #f3cc75;
+    --field-ochre-ink: #553316;
+    --field-green: #2d6249;
+    --field-green-wash: #e8f2e6;
+    --field-red: #8f4232;
+    --field-red-wash: #faede2;
+    color: var(--field-ink);
+  }
+
+  .narrow {max-width: 790px}
+  .mission-layout {max-width: 948px}
+  :is(.narrow,.mission-layout) .view-head {
+    margin: 0 0 21px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--field-rule);
+  }
+  :is(.narrow,.mission-layout) .view-head h1 {
+    margin: 4px 0 7px;
+    color: var(--field-ink);
+    font-size: clamp(1.65rem, 4vw, 2.4rem);
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  :is(.narrow,.mission-layout) .view-head p:not(.eyebrow) {
+    max-width: 62ch;
+    color: var(--field-muted);
+    line-height: 1.55;
+  }
+  :is(.narrow,.mission-layout) .back {
+    min-height: 44px;
+    margin: 0 0 8px;
+    padding-inline: 8px;
+    border-radius: 7px;
+    color: var(--field-green);
+  }
+  :is(.narrow,.mission-layout) .back:hover {background: #efeadd}
+  :is(.narrow,.mission-layout) .btn {
+    min-height: 46px;
+    border-radius: 8px;
+    padding-block: 9px;
+    font-weight: 760;
+  }
+  :is(.narrow,.mission-layout) .btn.primary {
+    border-color: #ad7c36;
+    background: var(--field-ochre);
+    color: var(--field-ochre-ink);
+  }
+  :is(.narrow,.mission-layout) .btn.primary:hover {background: #f7d98e}
+  :is(.narrow,.mission-layout) .btn.primary:active {background: #eabd61}
+  :is(.narrow,.mission-layout) :is(button,summary,input):focus-visible,
+  .narrow .choice:has(input:focus-visible) {
+    outline: 3px solid var(--field-green);
+    outline-offset: 3px;
+  }
+  .narrow .number {caret-color: var(--field-green); font-variant-numeric: tabular-nums}
+  :is(.narrow,.mission-layout) ::selection {background: #f5d795; color: #342a14}
+
+  .mission-layout .view-head .eyebrow {display: none}
+  .mission-layout .mission-backdrop {
+    padding: clamp(13px, 3vw, 26px);
+    border: 1px solid var(--field-rule);
+    border-radius: 13px;
+    background: var(--field-paper);
+  }
+  .mission-layout .mission-top {
+    min-height: 45px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--field-rule);
+  }
+  .mission-layout .mission-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--mission-tint, var(--field-green-wash));
+    color: var(--field-green);
+    flex: 0 0 auto;
+  }
+  .mission-layout .mission-notice {
+    display: block;
+    min-height: 0;
+    padding: 5px 7px;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--field-muted);
+    line-height: 1.45;
+  }
+  .mission-layout .mission-notice.medal-pop {
+    background: #f8e5ae;
+    color: #5f431d;
+  }
+  .mission-layout .mission-next {margin-top: 16px}
+  .mission-layout .chance-mission .chance-panel {border: 0; padding: 0; background: transparent}
+  .mission-layout .market-callout {
+    padding: 0 0 14px;
+    border: 0;
+    border-bottom: 1px solid var(--field-rule);
+    border-radius: 0;
+    background: transparent;
+  }
+  .mission-layout .market-receipt {border-radius: 8px; background: #fff8e5}
+  .mission-layout :is(.blocks-workbench,.market-shelf,.motion-board) {border-radius: 10px}
+  .mission-layout .blocks-actions .btn {min-height: 44px}
+  .mission-layout .motion-primary {
+    border-color: #ad7c36;
+    background: var(--field-ochre);
+    color: var(--field-ochre-ink);
+  }
+  .mission-layout .motion-primary:hover {background: #f7d98e}
+  .mission-layout .motion-primary:active {background: #eabd61}
+
+  .narrow :is(.panel,.question,.exam-question) {
+    border-color: var(--field-rule);
+    border-radius: 12px;
+    background: var(--field-paper);
+  }
+  .narrow .unit-guide {
+    margin: 0 0 12px;
+    padding: 0 13px;
+    border-radius: 7px;
+    background: #f4efdf;
+  }
+  .narrow .unit-guide summary,
+  .narrow .hint summary {
+    min-height: 44px;
+    padding-block: 9px;
+    line-height: 1.55;
+  }
+  .narrow .unit-guide[open] summary {margin-bottom: 4px}
+  .narrow .unit-guide ul {padding: 0 4px 14px 21px}
+  .narrow .mission-prompt {
+    gap: 4px 12px;
+    padding: 0 0 7px;
+    border: 0;
+    border-bottom: 1px solid var(--field-rule);
+    border-radius: 0;
+    background: transparent;
+  }
+  .narrow .mission-prompt strong {font-weight: 650}
+  .narrow .mission-prompt .btn {
+    min-height: 44px;
+    padding: 7px 10px;
+    border-color: transparent;
+    color: var(--field-green);
+    background: transparent;
+  }
+  .narrow .mission-prompt .btn:hover {background: #e9eee2}
+  .narrow .progress-line {
+    gap: 8px;
+    color: var(--field-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .narrow progress {background: #e8e3d4; accent-color: var(--field-green)}
+  .narrow progress::-webkit-progress-bar {background: #e8e3d4}
+  .narrow progress::-webkit-progress-value {background: var(--field-green)}
+  .narrow progress::-moz-progress-bar {background: var(--field-green)}
+  .narrow .question {padding: clamp(15px, 4vw, 30px)}
+  .narrow :is(.question,.exam-question) h2 {
+    max-width: 66ch;
+    color: var(--field-ink);
+    line-height: 1.52;
+    overflow-wrap: anywhere;
+  }
+  .narrow .question h2 {font-size: clamp(1.12rem, 3vw, 1.5rem)}
+  .narrow .hint {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0 11px;
+    border: 1px solid var(--field-rule);
+    border-radius: 6px;
+    background: #f4efe1;
+  }
+  .narrow .hint[open] p {max-width: 64ch; margin: 0 0 11px; padding-inline: 4px}
+  .narrow .choice {
+    position: relative;
+    min-height: 55px;
+    padding: 8px 29px 8px 11px;
+    background: #fffcf2;
+    border: 1px solid #c9c6b4;
+    border-radius: 8px;
+    transition: border-color 160ms ease-out, background-color 160ms ease-out;
+  }
+  .narrow .choice input {width: 17px; height: 17px; accent-color: #866020}
+  .narrow .letter {background: #f3ead4; color: #654820; border-radius: 4px}
+  .narrow fieldset:not([disabled]) .choice:hover {border-color: #98783e; background: #fbf4e1}
+  .narrow fieldset:not([disabled]) .choice:active {background: #f7ebc9}
+  .narrow .choice:has(input:checked):not(.rightpick,.wrongpick) {
+    border-color: #98702c;
+    background: #faefcc;
+    box-shadow: inset 0 0 0 1px #98702c;
+  }
+  .narrow fieldset[disabled] .choice {cursor: default}
+  .narrow .choice.rightpick {
+    border-color: var(--field-green);
+    background: var(--field-green-wash);
+    box-shadow: none;
+  }
+  .narrow .choice.wrongpick {
+    border-color: var(--field-red) !important;
+    background: var(--field-red-wash) !important;
+  }
+  .narrow .choice.rightpick .letter {background: #dbead8; color: #2e583f}
+  .narrow .choice.wrongpick .letter {background: #f3dbcd; color: #723c2f}
+  .narrow .choice.rightpick::after,
+  .narrow .choice.wrongpick::after {
+    content: '';
+    position: absolute;
+    inline-size: 12px;
+    inset-inline-end: 11px;
+    inset-block-start: 50%;
+  }
+  .narrow .choice.rightpick::after {
+    block-size: 7px;
+    border-inline-start: 2px solid var(--field-green);
+    border-block-end: 2px solid var(--field-green);
+    transform: translateY(-65%) rotate(-45deg);
+  }
+  .narrow .choice.wrongpick::after {
+    block-size: 12px;
+    color: var(--field-red);
+    background: linear-gradient(45deg,transparent 43%,currentColor 43% 57%,transparent 57%),
+                linear-gradient(-45deg,transparent 43%,currentColor 43% 57%,transparent 57%);
+    transform: translateY(-50%);
+  }
+  .narrow .number {
+    min-height: 48px;
+    border-color: #aaa58f;
+    border-radius: 8px;
+    background: #fffef8;
+  }
+  .narrow .number::placeholder {color: #65685c; opacity: 1}
+  .narrow .feedback {
+    padding: 13px 15px;
+    border: 1px solid #94ae91;
+    border-radius: 8px;
+    background: var(--field-green-wash);
+    color: var(--field-ink);
+  }
+  .narrow .feedback.wrong {border-color: #ca9e89; background: var(--field-red-wash)}
+  .narrow .feedback strong {color: #1d5140}
+  .narrow .feedback.wrong strong {color: #7d3b2c}
+  .narrow .feedback:focus-visible {outline: 3px solid var(--field-green); outline-offset: 3px}
+  .narrow .error {color: var(--field-red)}
+  .narrow .exam-score {color: var(--field-ink); font-variant-numeric: tabular-nums}
+  .narrow .mistake-list,
+  .narrow .exam-list {
+    gap: 0;
+    border: 1px solid var(--field-rule);
+    border-radius: 10px;
+    background: var(--field-paper);
+  }
+  .narrow .mistake,
+  .narrow .exam-question {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .narrow .mistake + .mistake,
+  .narrow .exam-question + .exam-question {border-top: 1px solid var(--field-rule)}
+  .narrow .mistake summary {
+    position: relative;
+    min-height: 50px;
+    margin: 0;
+    padding: 11px 31px 11px 13px;
+    line-height: 1.55;
+    list-style: none;
+  }
+  .narrow .mistake summary::-webkit-details-marker {display: none}
+  .narrow .mistake summary::after {
+    content: '';
+    position: absolute;
+    inset: 20px 14px auto auto;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .narrow .mistake[open] summary {margin-bottom: 0; background: #f6f0e0}
+  .narrow .mistake[open] summary::after {transform: rotate(225deg); top: 23px}
+  .narrow .mistake > :not(summary) {padding-inline: 13px}
+  .narrow .mistake > :last-child:not(summary) {padding-bottom: 13px}
+  .narrow .tag {border-radius: 4px; background: #f3e9d4; color: #695023; white-space: nowrap}
+  .narrow .tag.good {background: var(--field-green-wash); color: #2a5d43}
+  .narrow .exam-question {padding: clamp(14px, 3vw, 22px)}
+  .narrow .exam-meta {color: var(--field-muted); font-weight: 650}
+  .narrow .exam-explanation {border-color: var(--field-rule)}
+}
+
+@media screen and (max-width: 620px) {
+  :is(.narrow,.mission-layout) .view-head {margin-bottom: 15px; padding-bottom: 11px}
+  :is(.narrow,.mission-layout) .back {margin-bottom: 4px}
+  .mission-layout .mission-top {margin-bottom: 13px; padding-bottom: 10px}
+  .narrow .options {grid-template-columns: minmax(0,1fr)}
+  .narrow .question .actions .primary,
+  .narrow #exam-form > .actions .primary {width: 100%}
+}
+
+@media screen and (forced-colors: active) {
+  .narrow .choice.rightpick {border-style: double; border-width: 3px}
+  .narrow .choice.wrongpick {border-style: dashed}
+  .narrow .choice.rightpick::after {border-color: Highlight}
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .narrow .choice {transition: none !important}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-inner">
-    <button class="brand" type="button" data-act="map"><span class="brandmark" aria-hidden="true">5×</span>五上数学</button>
+    <button class="brand" type="button" data-act="map"><span class="brandmark" aria-hidden="true"></span>五上数学</button>
     <nav id="navigation" class="nav" aria-label="游戏导航"></nav>
   </div>
 </header>
@@ -2253,7 +2699,7 @@ function missionView() {
     ${header(activeMission.title, activeMission.intro, '岛上任务')}
     <div class="mission-backdrop" style="--mission-tint:${missionDecor[activeMission.id].tint}">
       <div class="mission-top">
-        <span class="mission-icon" aria-hidden="true">${safe(activeMission.icon)}</span>
+        <span class="mission-icon">${routeMark(activeMission.id)}</span>
         <span id="mission-medal" class="mission-notice">${medal ? '✓ 探索徽章已获得' : '完成任务可获得一枚探索徽章'}</span>
       </div>
       <div id="mission-body" tabindex="-1">${activeMission.render({earned:medal})}</div>
@@ -2351,6 +2797,83 @@ function show(next) {
   render({focus:true, scroll:true});
 }
 
+const mapCoordinates = {
+  blocks:[35,35],
+  market:[76,31],
+  motion:[49,70],
+  chance:[75,75]
+};
+const routeNames = {blocks:'积木站', market:'集市', motion:'运输港', chance:'骰子船'};
+
+function routeMark(id) {
+  return `<span class="route-mark route-${id}" aria-hidden="true"></span>`;
+}
+
+function islandMap() {
+  return `<figure class="atlas-figure">
+    <div class="cover" role="group" aria-label="数学岛上的四个任务">
+      <img src="${coverImage}" alt="纸雕数学岛，小路连着森林积木塔、集市和码头。" width="1080" height="720" fetchpriority="high">
+      ${missions.map((mission) => {
+        const [x,y] = mapCoordinates[mission.id];
+        const title = safe(mission.title);
+        const earned = !!state.missionMedals[mission.id];
+        return `<button class="map-pin ${earned ? 'pin-found' : ''}" type="button" data-act="mission" data-mission="${mission.id}"
+          aria-label="${title}${earned ? '，已获得徽章' : ''}" style="--pin-x:${x}%;--pin-y:${y}%">
+          ${routeMark(mission.id)}<span class="pin-label" aria-hidden="true">${safe(routeNames[mission.id])}</span>
+        </button>`;
+      }).join('')}
+    </div>
+    <figcaption><span class="atlas-caption-dot" aria-hidden="true"></span>点地图上的地标，直接进入任务</figcaption>
+  </figure>`;
+}
+
+function missionRoute(nextMission) {
+  return `<section class="mission-route" aria-labelledby="mission-heading">
+    <h2 id="mission-heading" class="atlas-heading" tabindex="-1">岛上任务</h2>
+    <div class="mission-map">${missions.map((mission) => {
+      const done = !!state.missionMedals[mission.id];
+      const isNext = mission === nextMission;
+      const decor = missionDecor[mission.id];
+      return `<button class="mission-card ${isNext ? 'current' : ''}" data-act="mission" data-mission="${mission.id}" type="button"
+        style="--mission-tint:${decor.tint}">
+        <span class="mission-card-art">${routeMark(mission.id)}</span>
+        <span class="mission-card-copy">
+          <span class="mission-card-title">${safe(mission.title)}</span>
+          <span class="mission-card-hook">${safe(decor.hook)}</span>
+        </span>
+        ${done ? '<span class="mission-card-status is-earned">徽章已获得</span>'
+          : isNext ? '<span class="mission-card-status is-next">推荐</span>' : ''}
+        <span class="route-chevron" aria-hidden="true"></span>
+      </button>`;
+    }).join('')}</div>
+  </section>`;
+}
+
+function explorerLog(earned, completed, mastered, pending) {
+  return `<aside class="atlas-log" aria-labelledby="atlas-log-heading">
+    <div class="atlas-log-heading">
+      <h2 id="atlas-log-heading" class="atlas-heading">我的日志</h2>
+      <p class="log-tally"><strong>${earned}</strong><span> / ${missions.length} 枚徽章</span></p>
+    </div>
+    <ul class="stamp-list" aria-label="任务徽章">
+      ${missions.map((mission) => {
+        const done = !!state.missionMedals[mission.id];
+        return `<li class="${done ? 'stamped' : 'unstamped'}" style="--stamp-tint:${missionDecor[mission.id].tint}">
+          ${routeMark(mission.id)}
+          <span aria-hidden="true">${safe(routeNames[mission.id])}</span>
+          <span class="sr-only">${safe(mission.title)}徽章${done ? '已获得' : '待获得'}</span>
+        </li>`;
+      }).join('')}
+    </ul>
+    <dl class="log-ledger">
+      <div><dt>点亮站点</dt><dd>${completed}<span> / ${units.length}</span></dd></div>
+      <div><dt>已通过知识点</dt><dd>${mastered}<span> / ${topics.length}</span></dd></div>
+      <div><dt>待巩固错题</dt><dd>${pending}</dd></div>
+    </dl>
+    ${pending ? '<button class="atlas-link log-action" type="button" data-act="mistakes">打开错题本</button>' : ''}
+  </aside>`;
+}
+
 function mapView() {
   const current = state.practice && !state.practice.completed ? unitsById.get(state.practice.unitId) : null;
   const recommended = current || nextUnit() || units[0];
@@ -2364,46 +2887,42 @@ function mapView() {
   const action = current ? '继续知识闯关' : first ? '去第 1 站答题' : mastered === topics.length ? '再练一轮' : '继续知识闯关';
   const earned = missions.filter((mission) => state.missionMedals[mission.id]).length;
   const nextMission = missions.find((mission) => !state.missionMedals[mission.id]);
-  return `<section class="page">
+  return `<section class="page atlas">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">人教版 · 五年级上册</p>
         <h1 id="view-title" tabindex="-1">数学探险队</h1>
-        <p>登上数学岛，搭积木、逛集市、开船。完成 4 个动手任务收集徽章，再沿课本的 9 站练本领。</p>
+        <p class="atlas-edition">人教版五年级上册</p>
+        <p class="atlas-intro">登上数学岛，搭积木、逛集市、驾船靠岸。完成岛上的任务，收集你的探险徽章。</p>
         <div class="actions">
-          ${nextMission ? missionButton(earned ? '继续探险 →' : '开始探险 →',nextMission,'primary')
-            : '<button type="button" class="btn primary" data-act="show-missions">重玩岛上任务 →</button>'}
-          ${button(action, 'practice', {kind:'secondary',unit:recommended.id})}
+          ${nextMission ? missionButton(earned ? '继续探险' : '开始探险',nextMission,'primary')
+            : '<button type="button" class="btn primary" data-act="show-missions">重玩岛上任务</button>'}
+          <button class="atlas-link" type="button" data-act="practice" data-unit="${recommended.id}">${action}</button>
         </div>
       </div>
-      <div class="cover"><img src="${coverImage}" alt="从空中俯瞰数学岛。小路连着森林积木塔、果蔬集市和蓝色码头。" width="1080" height="720" fetchpriority="high"><span class="cover-caption" aria-hidden="true">数学岛</span></div>
+      ${islandMap()}
     </section>
-    <div class="stats" aria-label="我的进度">
-      <div class="stat"><strong>${earned} / ${missions.length}</strong><span>探索徽章</span></div>
-      <div class="stat"><strong>${completed} / ${units.length}</strong><span>点亮站点</span></div>
-      <div class="stat"><strong>${mastered} / ${topics.length}</strong><span>已通过知识点</span></div>
-      <div class="stat"><strong>${pending}</strong><span>待巩固错题</span></div>
+    <div class="atlas-middle">
+      ${missionRoute(nextMission)}
+      ${explorerLog(earned, completed, mastered, pending)}
     </div>
-    <div class="section-head">
-      <h2 id="mission-heading" tabindex="-1">岛上任务</h2><p>任选一项，动手试一试</p>
-    </div>
-    <div class="mission-map">${missions.map((mission) => {
-      const done = !!state.missionMedals[mission.id];
-      const decor = missionDecor[mission.id];
-      return `<button class="mission-card ${mission === nextMission ? 'current' : ''}" data-act="mission" data-mission="${mission.id}" type="button" style="--mission-tint:${decor.tint}">
-        <span class="mission-card-art" aria-hidden="true">${safe(mission.icon)}</span>
-        <span class="mission-card-title">${safe(mission.title)}</span><span class="mission-card-hook">${safe(decor.hook)}</span>
-        <span class="mission-card-status">${done ? '✓ 徽章已获得 · 可重玩' : '开始任务 →'}</span></button>`;
-    }).join('')}</div>
-    <div class="section-head"><h2>知识闯关</h2><p>按新版课本顺序复习</p></div>
-    <div class="map">${units.map((unit) => {
-      const {done,total} = unitProgress(unit.id);
-      const status = done === total ? '已点亮' : `${done} / ${total} 个知识点`;
-      return `<button class="stop ${unit === recommended ? 'recommended' : ''}" data-act="practice" data-unit="${unit.id}" type="button">
-        <span class="stop-symbol" style="--tone:${unit.tone}" aria-hidden="true">${unit.mark}</span>
-        <span><span class="stop-order">${unit.level}</span><span class="stop-title">${unit.title}</span><span class="stop-meter">${status}</span></span>
-        <span class="stop-arrow" aria-hidden="true">${done === total ? '✓' : '→'}</span></button>`;
-    }).join('')}</div>
+    <section class="lesson-route" aria-labelledby="lesson-route-title">
+      <div class="section-head">
+        <h2 id="lesson-route-title" class="atlas-heading">复习路线</h2>
+        <p>沿课本顺序走过 9 站</p>
+      </div>
+      <div class="map">${units.map((unit,index) => {
+        const {done,total} = unitProgress(unit.id);
+        const status = done === total ? '已点亮' : `${done} / ${total} 个知识点`;
+        return `<button class="stop ${unit === recommended ? 'recommended' : ''}" data-act="practice" data-unit="${unit.id}" type="button">
+          <span class="stop-index" aria-label="第 ${index + 1} 站">${index + 1}</span>
+          <span class="stop-copy">
+            <span class="stop-title">${unit.title}${unit.id === 'tiles' ? '<small>综合实践</small>' : ''}</span>
+            <span class="stop-meter">${status}</span>
+          </span>
+          <span class="route-chevron" aria-hidden="true"></span>
+        </button>`;
+      }).join('')}</div>
+    </section>
   </section>`;
 }
 
@@ -2676,5 +3195,101 @@ document.addEventListener('submit', (event) => {
 render();
 
 </script>
+<!-- Noto Serif SC display subset · https://github.com/google/fonts/tree/main/ofl/notoserifsc
+Copyright 2012 Google Inc. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
 </body>
 </html>
